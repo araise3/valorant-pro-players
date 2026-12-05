@@ -52,12 +52,7 @@ account; `account_index` 0 is the main account.
 
 Most accounts were matched to players through public sources: ranked
 leaderboards, team tags in Riot IDs, linked socials, and which known pros an
-account plays with most. That is strong evidence, but the players and teams have
-not confirmed it. Treat an entry as "very likely this player", not as proven.
-
-If an account is yours and you want it removed, [open a removal
-request](../../issues/new?template=remove-account.yml). It will be removed, no
-questions asked.
+account plays with most.
 
 ## Contributing
 
