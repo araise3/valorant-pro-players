@@ -625,8 +625,8 @@
   },
   {
     "handle": "bud",
-    "team": "Bilibili Gaming",
-    "teamCode": "BLG",
+    "team": null,
+    "teamCode": null,
     "region": "China",
     "baseRegion": "China",
     "countryCode": "CN",
@@ -2824,12 +2824,12 @@
     ]
   },
   {
-    "handle": "lysoar",
-    "team": null,
-    "teamCode": null,
+    "handle": "Lysoar",
+    "team": "Weibo Gaming",
+    "teamCode": "WBG",
     "region": "China",
     "baseRegion": "China",
-    "countryCode": "cn",
+    "countryCode": "CN",
     "accounts": [
       {
         "puuid": "27fd9338-d96f-5f62-b7a3-b4246768fb17"
