@@ -1,0 +1,23 @@
+name: Fix a player
+description: A team, region, country or name is wrong or out of date.
+title: "Fix: "
+labels: ["fix player"]
+body:
+  - type: input
+    id: handle
+    attributes:
+      label: Player
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      placeholder: "Moved from Team Liquid to Fnatic on 3 Dec."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Source
+      description: An announcement, vlr.gg or Liquipedia page, or similar.

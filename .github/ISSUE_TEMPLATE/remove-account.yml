@@ -1,0 +1,33 @@
+name: Remove an account
+description: An account is not the player's, or you want your own account removed.
+title: "Remove: "
+labels: ["remove account"]
+body:
+  - type: markdown
+    attributes:
+      value: If the account is yours and you want it off the list, say so. It will be removed, no proof needed.
+  - type: input
+    id: handle
+    attributes:
+      label: Player
+    validations:
+      required: true
+  - type: input
+    id: account
+    attributes:
+      label: Riot ID or PUUID of the account
+      description: Leave empty to remove every account of this player.
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - It is my account and I want it removed
+        - It is not this player's account
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details

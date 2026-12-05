@@ -1,0 +1,34 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check players.json
+        run: node scripts/check.mjs
+      - name: Run tests
+        run: npm test
+      - name: Summarize player changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --depth=1 origin "$BASE_REF"
+          git show "origin/$BASE_REF:players.json" > "$RUNNER_TEMP/before.json"
+          {
+            echo "## Player changes in this pull request"
+            echo
+            node scripts/diff.mjs "$RUNNER_TEMP/before.json" players.json
+          } | tee -a "$GITHUB_STEP_SUMMARY"

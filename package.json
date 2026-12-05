@@ -1,0 +1,13 @@
+{
+  "name": "valorant-pro-players",
+  "private": true,
+  "description": "Community-maintained list of VALORANT pro players and their account PUUIDs.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "fix": "node scripts/check.mjs --fix",
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  }
+}

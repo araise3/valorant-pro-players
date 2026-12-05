@@ -1,0 +1,78 @@
+name: Release
+
+# Every change to players.json on main becomes a dated release with
+# pro-players.json and pro-players.csv attached. Formatting-only changes are
+# skipped. Run it by hand to force a release.
+on:
+  push:
+    branches: [main]
+    paths: [players.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check players.json
+        run: node scripts/check.mjs
+
+      - name: Compare with the previous release
+        id: changes
+        run: |
+          if previous=$(gh release view --json tagName --jq .tagName 2>/dev/null); then
+            gh release download "$previous" --pattern pro-players.json --dir "$RUNNER_TEMP/previous"
+            node scripts/diff.mjs "$RUNNER_TEMP/previous/pro-players.json" players.json > "$RUNNER_TEMP/changes.md"
+            if [ "$(cat "$RUNNER_TEMP/changes.md")" = "No player changes." ] && [ "$GITHUB_EVENT_NAME" = "push" ]; then
+              echo "No player changes since $previous; not releasing."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          else
+            echo "First release." > "$RUNNER_TEMP/changes.md"
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Pick a version
+        id: version
+        if: steps.changes.outputs.skip != 'true'
+        run: |
+          base="v$(date -u +%Y.%m.%d)"
+          tag="$base"
+          n=2
+          while git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; do
+            tag="$base.$n"
+            n=$((n + 1))
+          done
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Build and publish
+        if: steps.changes.outputs.skip != 'true'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          PREVIOUS: ${{ steps.changes.outputs.previous }}
+        run: |
+          node scripts/build.mjs "$TAG"
+          players=$(node -p "require('./dist/pro-players.json').playerCount")
+          accounts=$(node -p "require('./dist/pro-players.json').accountCount")
+          {
+            echo "$players players, $accounts accounts."
+            echo
+            if [ -n "$PREVIOUS" ]; then echo "## Changes since $PREVIOUS"; echo; fi
+            cat "$RUNNER_TEMP/changes.md"
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" dist/pro-players.json dist/pro-players.csv \
+            --target "$GITHUB_SHA" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"

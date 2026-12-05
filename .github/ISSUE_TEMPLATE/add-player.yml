@@ -1,0 +1,53 @@
+name: Add a player or account
+description: A pro player, or one of their accounts, is missing.
+title: "Add: "
+labels: ["add player"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! The list stores PUUIDs, not Riot IDs, because Riot IDs change. Give whichever you have; a maintainer looks up the PUUID.
+        Only add accounts you have good reason to believe belong to the player. Say how you know below.
+  - type: input
+    id: handle
+    attributes:
+      label: Player
+      description: The name they play under, as vlr.gg or Liquipedia spells it.
+      placeholder: aspas
+    validations:
+      required: true
+  - type: input
+    id: account
+    attributes:
+      label: Riot ID or PUUID
+      placeholder: "Name#TAG or 8-4-4-4-12 PUUID"
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: VCT region
+      options:
+        - Americas
+        - EMEA
+        - Pacific
+        - China
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: team
+    attributes:
+      label: Team
+      description: Leave empty if they have none or you are not sure.
+  - type: input
+    id: country
+    attributes:
+      label: Country
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How do you know this account is theirs?
+      description: Links help most, such as a stream showing the account, a post by the player or team, or the account playing with their teammates.
+    validations:
+      required: true

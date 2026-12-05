@@ -1,0 +1,5428 @@
+[
+  {
+    "handle": "77even",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "LT",
+    "accounts": [
+      {
+        "puuid": "19e4b7ce-65a9-5bd7-a977-a1300ec0ff50"
+      }
+    ]
+  },
+  {
+    "handle": "aaaay",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "cn",
+    "accounts": [
+      {
+        "puuid": "ddbe127c-4c9f-5349-a1eb-449d59ccc286"
+      }
+    ]
+  },
+  {
+    "handle": "Aace",
+    "team": "Crazy Raccoon",
+    "teamCode": "CR",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "JP",
+    "accounts": [
+      {
+        "puuid": "17ce4631-9f6f-5d5f-a204-fb1f4d7d4be2"
+      }
+    ]
+  },
+  {
+    "handle": "Absol",
+    "team": "ZETA DIVISION",
+    "teamCode": "ZETA",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "JP",
+    "accounts": [
+      {
+        "puuid": "4af4b440-0ad0-5489-a875-72da885956a7"
+      }
+    ]
+  },
+  {
+    "handle": "Akame",
+    "team": "Crazy Raccoon",
+    "teamCode": "CR",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "66fac698-fd90-5b89-a6da-495fd0dd02cd"
+      }
+    ]
+  },
+  {
+    "handle": "al0rante",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "de",
+    "accounts": [
+      {
+        "puuid": "cc8894e2-3f2e-5d7c-b087-c7ec8f7631ff"
+      }
+    ]
+  },
+  {
+    "handle": "alca",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CL",
+    "accounts": [
+      {
+        "puuid": "5bc3ac9f-3f7b-572d-bc1c-59040f248b16"
+      }
+    ]
+  },
+  {
+    "handle": "alert",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "th",
+    "accounts": [
+      {
+        "puuid": "9b84d474-ce7c-5e8d-9360-aab9aee8e4c5"
+      }
+    ]
+  },
+  {
+    "handle": "alexiiik",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "cz",
+    "accounts": [
+      {
+        "puuid": "b7399d66-9dd8-5e1d-a753-c31de9d3beb9"
+      }
+    ]
+  },
+  {
+    "handle": "alexis",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "e1ea17c3-db4d-5b69-9be4-a5618a520675"
+      }
+    ]
+  },
+  {
+    "handle": "Alfajer",
+    "team": "Gentle Mates",
+    "teamCode": "M8",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "607de45b-964e-571a-a7f8-edf438074d23"
+      }
+    ]
+  },
+  {
+    "handle": "alvinboy",
+    "team": "Bilibili Gaming",
+    "teamCode": "BLG",
+    "region": "China",
+    "baseRegion": "Americas",
+    "countryCode": "CA",
+    "accounts": [
+      {
+        "puuid": "1d44e4fc-751f-57d0-89f6-2d3f026f67df"
+      }
+    ]
+  },
+  {
+    "handle": "Alym",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "KG",
+    "accounts": [
+      {
+        "puuid": "b64be6a4-2c10-56c2-943f-8eddb57f8702"
+      }
+    ]
+  },
+  {
+    "handle": "ange1",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "ua",
+    "accounts": [
+      {
+        "puuid": "1c8ab2a0-c329-58aa-be17-d784aef0bf5b"
+      }
+    ]
+  },
+  {
+    "handle": "ara",
+    "team": "FULL SENSE",
+    "teamCode": "FS",
+    "region": "Pacific",
+    "baseRegion": "EMEA",
+    "countryCode": "RO",
+    "accounts": [
+      {
+        "puuid": "f57c3ac7-a0f4-5e41-9489-c17cd6870b4e"
+      }
+    ]
+  },
+  {
+    "handle": "ardiis",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "lv",
+    "accounts": [
+      {
+        "puuid": "36017e13-e248-559d-8661-095dbd4d6a83"
+      }
+    ]
+  },
+  {
+    "handle": "ash",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "94c091f7-9b80-54a1-930c-85cd3604c837"
+      }
+    ]
+  },
+  {
+    "handle": "askia",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "ecbdff99-1579-5289-8afd-86f44f2dc319"
+      }
+    ]
+  },
+  {
+    "handle": "aslanm4shadow",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "44c6073c-523d-5ae8-80ca-0a2521ee632b"
+      }
+    ]
+  },
+  {
+    "handle": "aspas",
+    "team": "FUT Esports",
+    "teamCode": "FUT",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "56e7a83e-b9c0-59c9-8485-0254134dbacf"
+      }
+    ]
+  },
+  {
+    "handle": "Asuna",
+    "team": "100 Thieves",
+    "teamCode": "100T",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "f6581378-8d2c-59e3-b383-85a5f4401819"
+      }
+    ]
+  },
+  {
+    "handle": "athan",
+    "team": null,
+    "teamCode": null,
+    "region": null,
+    "baseRegion": null,
+    "countryCode": null,
+    "accounts": [
+      {
+        "puuid": "8780832e-4b63-5eb5-a049-7a80ea962280"
+      }
+    ]
+  },
+  {
+    "handle": "audaz",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "624ead1c-2b85-518c-a462-f3a81b0a65d0"
+      }
+    ]
+  },
+  {
+    "handle": "avey",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "LV",
+    "accounts": [
+      {
+        "puuid": "624f6ac3-8cc6-57d7-8403-5827e4d76e37"
+      }
+    ]
+  },
+  {
+    "handle": "avez",
+    "team": "Karmine Corp",
+    "teamCode": "KC",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "EG",
+    "accounts": [
+      {
+        "puuid": "53277fcb-e9b7-50aa-a7bb-cdea5982a2b5"
+      }
+    ]
+  },
+  {
+    "handle": "avova",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "dk",
+    "accounts": [
+      {
+        "puuid": "099f5947-9874-5300-994d-1ee209c33ac0"
+      }
+    ]
+  },
+  {
+    "handle": "azury",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "de",
+    "accounts": [
+      {
+        "puuid": "bc94d0b0-e698-5fde-846a-6bd2f58f71a4"
+      }
+    ]
+  },
+  {
+    "handle": "B1SK",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "RU",
+    "accounts": [
+      {
+        "puuid": "539368b0-6b62-5151-b37e-b04bf8b8d581"
+      }
+    ]
+  },
+  {
+    "handle": "babybay",
+    "team": "Weibo Gaming",
+    "teamCode": "WBG",
+    "region": "China",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "b2e1dd05-9c92-5027-9f61-fc1a5c324eb3"
+      }
+    ]
+  },
+  {
+    "handle": "BadreX",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "088d6d26-e52e-5649-b462-42ca736d5cf3"
+      }
+    ]
+  },
+  {
+    "handle": "baha",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "309605f5-d47c-5514-82f8-bdf0a0aa1aab"
+      }
+    ]
+  },
+  {
+    "handle": "bang",
+    "team": "100 Thieves",
+    "teamCode": "100T",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "a60e35e7-314b-5345-b83f-b813620be5cd"
+      }
+    ]
+  },
+  {
+    "handle": "bao",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "vn",
+    "accounts": [
+      {
+        "puuid": "653c4a22-8ab3-53bc-b561-537a04127649"
+      }
+    ]
+  },
+  {
+    "handle": "basic",
+    "team": "LOUD",
+    "teamCode": "LOUD",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "a9d9b499-34ce-59dc-8b3d-acea3d6aabb2"
+      }
+    ]
+  },
+  {
+    "handle": "batujnax",
+    "team": "FUT Esports",
+    "teamCode": "FUT",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "3dc599dc-cd2f-5feb-8801-af53ffe05317"
+      }
+    ]
+  },
+  {
+    "handle": "bcj",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "4ae9ac7a-9ea0-55ef-b4c5-930ba3bfe808"
+      }
+    ]
+  },
+  {
+    "handle": "bdog",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "96a40e7c-975b-5d35-b60e-ff046061301e"
+      }
+    ]
+  },
+  {
+    "handle": "benjyfishy",
+    "team": "Team Heretics",
+    "teamCode": "TH",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "GB",
+    "accounts": [
+      {
+        "puuid": "f74162df-6e66-51b6-81a9-e37dc2d793cb"
+      }
+    ]
+  },
+  {
+    "handle": "beyn",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "a5cecee8-316c-54b0-9a71-fba36554b029"
+      }
+    ]
+  },
+  {
+    "handle": "Bishepss",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "RU",
+    "accounts": [
+      {
+        "puuid": "785ed13a-d96c-51b8-bbff-4756e5813e27"
+      }
+    ]
+  },
+  {
+    "handle": "blowz",
+    "team": "Leviatán",
+    "teamCode": "LEV",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "712421ec-81ec-5654-a2eb-c6a130d1e8bd"
+      }
+    ]
+  },
+  {
+    "handle": "Boaster",
+    "team": "Gentle Mates",
+    "teamCode": "M8",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "GB",
+    "accounts": [
+      {
+        "puuid": "c3133fa9-e9a2-578c-a193-b2d3f5aa94c7"
+      }
+    ]
+  },
+  {
+    "handle": "Boni",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "2a2b2fb8-513e-54aa-860b-0456ec4b4fee"
+      }
+    ]
+  },
+  {
+    "handle": "boo",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "lt",
+    "accounts": [
+      {
+        "puuid": "fe0fc6c8-7e90-55d1-aca2-c5a356d9d627"
+      }
+    ]
+  },
+  {
+    "handle": "brave",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "9bebb783-6dff-5d1c-9cda-ed053e7a2ce1"
+      }
+    ]
+  },
+  {
+    "handle": "brawk",
+    "team": "Sentinels",
+    "teamCode": "SEN",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "ba4d7928-7d21-5e46-9730-e6c292d6c404"
+      }
+    ]
+  },
+  {
+    "handle": "brinks",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "742b9641-c312-54c4-899a-cc2e157dd0ab"
+      }
+    ]
+  },
+  {
+    "handle": "Bruxo",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "df67e244-2b70-59b1-83a9-dea894639835"
+      }
+    ]
+  },
+  {
+    "handle": "bud",
+    "team": "Bilibili Gaming",
+    "teamCode": "BLG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "03b46aaa-8836-5824-848a-d47f05c05e53"
+      }
+    ]
+  },
+  {
+    "handle": "BULD",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "PL",
+    "accounts": [
+      {
+        "puuid": "b3e87648-35fc-528b-9589-ac9eff406881"
+      }
+    ]
+  },
+  {
+    "handle": "c0m",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "705363e0-8f4d-5c2d-95eb-a0e282ce903f"
+      }
+    ]
+  },
+  {
+    "handle": "c1nder",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "0a8418c5-7de4-5b35-a4bf-b13bda9ff814"
+      }
+    ]
+  },
+  {
+    "handle": "Calamity",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "23ec335b-5774-585f-8400-10982a838f23"
+      }
+    ]
+  },
+  {
+    "handle": "canady",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "th",
+    "accounts": [
+      {
+        "puuid": "6868423a-cf4b-5f4c-b635-426ea50e18d9"
+      }
+    ]
+  },
+  {
+    "handle": "canezerra",
+    "team": "Sentinels",
+    "teamCode": "SEN",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "ecf3883b-f9ba-51de-b842-f5fd49c2fcb2"
+      }
+    ]
+  },
+  {
+    "handle": "Chadi",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "HU",
+    "accounts": [
+      {
+        "puuid": "35ea484f-c6fd-5c85-bac5-f9b62166d120"
+      }
+    ]
+  },
+  {
+    "handle": "chadu",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "12da711c-a45e-5e95-997f-69bee9940b26"
+      }
+    ]
+  },
+  {
+    "handle": "CHICHOO",
+    "team": "Trace Esports",
+    "teamCode": "TE",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "5a2b6b69-b252-50c8-b9ca-95613a72d55e"
+      }
+    ]
+  },
+  {
+    "handle": "chiwa",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "RU",
+    "accounts": [
+      {
+        "puuid": "1a0344cd-9e93-5279-b010-3476077679c5"
+      }
+    ]
+  },
+  {
+    "handle": "chloric",
+    "team": "Team Heretics",
+    "teamCode": "TH",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "9c7c4e0f-7144-5acc-8573-2e8b455fe2ea"
+      }
+    ]
+  },
+  {
+    "handle": "Chronicle",
+    "team": "Team Vitality",
+    "teamCode": "VIT",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "RU",
+    "accounts": [
+      {
+        "puuid": "5359f395-c7e8-523d-9e93-0d8528c21371"
+      }
+    ]
+  },
+  {
+    "handle": "chubizin",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "cl",
+    "accounts": [
+      {
+        "puuid": "487f3cb0-644c-5c4e-a013-0bab8c22a288"
+      }
+    ]
+  },
+  {
+    "handle": "Cloud",
+    "team": "Fnatic",
+    "teamCode": "FNC",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "RU",
+    "accounts": [
+      {
+        "puuid": "c3937c89-3c03-55c3-9a4e-59b282fef85f"
+      }
+    ]
+  },
+  {
+    "handle": "Cloudy",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "6e75a6d1-9c27-5674-9f66-e6e3d6802092"
+      }
+    ]
+  },
+  {
+    "handle": "cNed",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "68ade1bc-9dd8-5207-9c7e-c9ebe01b9f76"
+      }
+    ]
+  },
+  {
+    "handle": "coconut",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "hk",
+    "accounts": [
+      {
+        "puuid": "137337c1-028e-52f4-9282-1d4f216caff5"
+      }
+    ]
+  },
+  {
+    "handle": "ComeBack",
+    "team": "BBL Esports",
+    "teamCode": "BBL",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "3ffabd3e-e63c-5ec2-a6ab-2faa00038669"
+      }
+    ]
+  },
+  {
+    "handle": "cortezia",
+    "team": "LOUD",
+    "teamCode": "LOUD",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "64960e8d-620f-5f8d-8c9a-e53b9c74ec8f"
+      }
+    ]
+  },
+  {
+    "handle": "crashies",
+    "team": "T1",
+    "teamCode": "T1",
+    "region": "Pacific",
+    "baseRegion": "EMEA",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "6720c913-88a9-51c7-ad12-9bc230af0bd1"
+      }
+    ]
+  },
+  {
+    "handle": "Crazy NY",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CL",
+    "accounts": [
+      {
+        "puuid": "f75d2eb8-ba55-53fe-9a68-1d4afc0597a1"
+      }
+    ]
+  },
+  {
+    "handle": "crewen",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "20f0f0cc-4d4e-58cc-939c-abcb29d6ec19"
+      }
+    ]
+  },
+  {
+    "handle": "crownfisher",
+    "team": "JDG Esports",
+    "teamCode": "JDG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "c0331a2e-26ce-5c30-9086-c6ebc837a76b"
+      }
+    ]
+  },
+  {
+    "handle": "CRUNCH",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "7cafb143-141c-527a-9cca-a4f48591ef6a"
+      }
+    ]
+  },
+  {
+    "handle": "Cryocells",
+    "team": "100 Thieves",
+    "teamCode": "100T",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "01efd229-d4f2-523e-8ffe-9fd7af153223"
+      }
+    ]
+  },
+  {
+    "handle": "cuz",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "1cc5e4b7-68f8-59b9-ab3d-ae0be0d08b1d"
+      }
+    ]
+  },
+  {
+    "handle": "cyvoph",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "fr",
+    "accounts": [
+      {
+        "puuid": "c2e75ad6-ad25-553d-b7f9-0a2f775abd04"
+      }
+    ]
+  },
+  {
+    "handle": "d4v41",
+    "team": "Xi Lai Gaming",
+    "teamCode": "XLG",
+    "region": "China",
+    "baseRegion": "Pacific",
+    "countryCode": "MY",
+    "accounts": [
+      {
+        "puuid": "0b623576-b272-5fd1-bc6a-088a9fbdbb7f"
+      }
+    ]
+  },
+  {
+    "handle": "Dambi",
+    "team": "Gen.G",
+    "teamCode": "GEN",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "558fe545-214b-5fcd-9de1-de078c0c722f"
+      }
+    ]
+  },
+  {
+    "handle": "dantedeu5",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "ar",
+    "accounts": [
+      {
+        "puuid": "05341389-d239-5e8b-8ae7-f371b627bdfc"
+      }
+    ]
+  },
+  {
+    "handle": "Dark3st",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "e77f65e5-b542-5d04-b586-baf2d44e6917"
+      }
+    ]
+  },
+  {
+    "handle": "Darker",
+    "team": "KRÜ Esports",
+    "teamCode": "KRU",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CO",
+    "accounts": [
+      {
+        "puuid": "2073a9da-10f9-570c-b677-7f2e6aac72b2"
+      }
+    ]
+  },
+  {
+    "handle": "Darxcio",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "BE",
+    "accounts": [
+      {
+        "puuid": "af4b4ef6-4b5b-58c3-a490-6f41ebde5de1"
+      }
+    ]
+  },
+  {
+    "handle": "David",
+    "team": "KRÜ Esports",
+    "teamCode": "KRU",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CL",
+    "accounts": [
+      {
+        "puuid": "6dfeab9a-5de2-57ef-97dd-ec87eb3177f3"
+      }
+    ]
+  },
+  {
+    "handle": "DaviH",
+    "team": "LOUD",
+    "teamCode": "LOUD",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "PT",
+    "accounts": [
+      {
+        "puuid": "c1ae1db9-7871-5509-87c0-f73d67bc86dc"
+      }
+    ]
+  },
+  {
+    "handle": "deadink",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "77f08768-b9dd-5c88-99d7-e36a60af0fcb"
+      }
+    ]
+  },
+  {
+    "handle": "demon1",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "0216b54e-4e90-5249-969c-8ceb080da060"
+      }
+    ]
+  },
+  {
+    "handle": "derke",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "fi",
+    "accounts": [
+      {
+        "puuid": "2e64011a-3030-5657-a7c6-8c7dffa04cc9"
+      }
+    ]
+  },
+  {
+    "handle": "Derrek",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "ffcc2498-7db0-5d30-b13a-176b23c6fcc0"
+      }
+    ]
+  },
+  {
+    "handle": "deryeon",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "sg",
+    "accounts": [
+      {
+        "puuid": "7e35b39e-5dc3-51fe-b926-daca632703e2"
+      }
+    ]
+  },
+  {
+    "handle": "dgzin",
+    "team": "MIBR",
+    "teamCode": "MIBR",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "630c6bde-0c23-5bb7-9243-946ae60a09cd"
+      }
+    ]
+  },
+  {
+    "handle": "Dlasqx1",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "VE",
+    "accounts": [
+      {
+        "puuid": "9e78ee06-8069-528e-a971-db198dfdfb1b"
+      }
+    ]
+  },
+  {
+    "handle": "doffy",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "th",
+    "accounts": [
+      {
+        "puuid": "f6c6f167-f1f6-5230-a4b1-a23c4c153443"
+      }
+    ]
+  },
+  {
+    "handle": "doma",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "hr",
+    "accounts": [
+      {
+        "puuid": "235a2073-aa23-52c2-9d14-4040167c70db"
+      }
+    ]
+  },
+  {
+    "handle": "dos9",
+    "team": "Karmine Corp",
+    "teamCode": "KC",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "KZ",
+    "accounts": [
+      {
+        "puuid": "2fedf2ef-1e5b-5dca-bfe8-bfe2ba6456a8"
+      }
+    ]
+  },
+  {
+    "handle": "drakk",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CO",
+    "accounts": [
+      {
+        "puuid": "9e91b96e-f602-5f2b-8c98-dcd5203720ce"
+      }
+    ]
+  },
+  {
+    "handle": "dth",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "2d02c196-8d63-567d-a213-63e4dd7c4c6a"
+      }
+    ]
+  },
+  {
+    "handle": "dynamic",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "4cb811a9-6446-56c6-8b4c-5207dd61a277"
+      }
+    ]
+  },
+  {
+    "handle": "echo",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "6856f7ce-6ca1-524a-bed5-369f6831a219"
+      }
+    ]
+  },
+  {
+    "handle": "eeiu",
+    "team": "NRG",
+    "teamCode": "NRG",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CA",
+    "accounts": [
+      {
+        "puuid": "b0c5e027-6292-5f3f-972e-a4cb97d6eb80"
+      }
+    ]
+  },
+  {
+    "handle": "efina",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "a499d364-4bd1-57a0-a01f-c410eb41a8f2"
+      }
+    ]
+  },
+  {
+    "handle": "eggsterr",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "baf09be5-92bd-5ad0-9985-66d635e65f1a"
+      }
+    ]
+  },
+  {
+    "handle": "eKo",
+    "team": "ZETA DIVISION",
+    "teamCode": "ZETA",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "f9a2940b-cda2-5ba8-b4d3-10f26136adb7"
+      }
+    ]
+  },
+  {
+    "handle": "elite",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "6034b6c4-9235-5a7a-b09d-71c737bf00f4"
+      }
+    ]
+  },
+  {
+    "handle": "endoist",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "th",
+    "accounts": [
+      {
+        "puuid": "9bd9e5f2-8b1c-5e04-b34c-e5cecc24dbdf"
+      }
+    ]
+  },
+  {
+    "handle": "envex",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "e14b35a6-b2d3-5f5e-b531-e8e34da2a442"
+      }
+    ]
+  },
+  {
+    "handle": "erde",
+    "team": "Leviatán",
+    "teamCode": "LEV",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CL",
+    "accounts": [
+      {
+        "puuid": "158a3073-7294-5563-9602-c119cd9fff1d"
+      }
+    ]
+  },
+  {
+    "handle": "Ethan",
+    "team": "NRG",
+    "teamCode": "NRG",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "7ff76597-4864-54df-8939-bd0ba081099e"
+      }
+    ]
+  },
+  {
+    "handle": "Exa",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "8136bfd3-f949-58dc-abec-96761066b150"
+      }
+    ]
+  },
+  {
+    "handle": "exit",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "sa",
+    "accounts": [
+      {
+        "puuid": "fa0d6afb-dcd5-5af6-b38f-5f09758f4b8f"
+      }
+    ]
+  },
+  {
+    "handle": "ezznap",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CO",
+    "accounts": [
+      {
+        "puuid": "e1b4d2fd-0455-5718-8fc2-4ccfe73be7d5"
+      }
+    ]
+  },
+  {
+    "handle": "f0rsakeN",
+    "team": "Paper Rex",
+    "teamCode": "PRX",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "ID",
+    "accounts": [
+      {
+        "puuid": "9f245fd0-1813-546a-be01-08c2145c7dd2"
+      }
+    ]
+  },
+  {
+    "handle": "f4ngeer",
+    "team": "All Gamers",
+    "teamCode": "AG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "RU",
+    "accounts": [
+      {
+        "puuid": "1c4c7dea-9a1b-5de5-91e9-4698ed33a721"
+      }
+    ]
+  },
+  {
+    "handle": "famsii",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "fi",
+    "accounts": [
+      {
+        "puuid": "14a7fab3-a70f-5277-afcb-9ef38c293501"
+      }
+    ]
+  },
+  {
+    "handle": "Favian",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "006564c1-777c-530c-856f-879114785c64"
+      }
+    ]
+  },
+  {
+    "handle": "fengf",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "cn",
+    "accounts": [
+      {
+        "puuid": "fa2d1bd9-1ce9-5fd6-b785-ec0687950c53"
+      }
+    ]
+  },
+  {
+    "handle": "filu",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "pl",
+    "accounts": [
+      {
+        "puuid": "84467f01-99ac-537e-b234-8770fc925e87"
+      }
+    ]
+  },
+  {
+    "handle": "fireballops",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "df35a39f-b920-5dff-aabd-5b05a2df2648"
+      }
+    ]
+  },
+  {
+    "handle": "Fit1nho",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "ES",
+    "accounts": [
+      {
+        "puuid": "59234061-28fa-52e4-b6d6-4952af941aa8"
+      }
+    ]
+  },
+  {
+    "handle": "fizzy",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "pt",
+    "accounts": [
+      {
+        "puuid": "1497ff7b-c371-5dbf-b49f-f5ff5d64cf5e"
+      }
+    ]
+  },
+  {
+    "handle": "flickless",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "be",
+    "accounts": [
+      {
+        "puuid": "02ac429f-aad2-5a30-b85c-1f03d6889793"
+      }
+    ]
+  },
+  {
+    "handle": "florescent",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "vn",
+    "accounts": [
+      {
+        "puuid": "3127905e-a0e4-52c7-a8f1-09a12f66037c"
+      }
+    ]
+  },
+  {
+    "handle": "fns",
+    "team": null,
+    "teamCode": null,
+    "region": null,
+    "baseRegion": null,
+    "countryCode": null,
+    "accounts": [
+      {
+        "puuid": "bf89a8da-3efb-5b58-b2ee-6fb2e288fdc6"
+      }
+    ]
+  },
+  {
+    "handle": "forbanz",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "0fd4aa3e-b5d2-5059-9a9c-b87f7029203c"
+      }
+    ]
+  },
+  {
+    "handle": "foxy9",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "3c81230a-7c13-5d4f-813f-3f2e94283b07"
+      }
+    ]
+  },
+  {
+    "handle": "foxz",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "th",
+    "accounts": [
+      {
+        "puuid": "327a34e4-7bee-51f4-9a45-e6d4a1323193"
+      }
+    ]
+  },
+  {
+    "handle": "free1ng",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "97f28b25-5058-5706-a415-9771df82b393"
+      }
+    ]
+  },
+  {
+    "handle": "frz",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "189b68f5-1cef-5db6-a767-74873563ebcc"
+      }
+    ]
+  },
+  {
+    "handle": "Fw",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "665a363f-21b9-5ec8-9aca-c85b4bd1f6e2"
+      }
+    ]
+  },
+  {
+    "handle": "GeneralSteak",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "GT",
+    "accounts": [
+      {
+        "puuid": "e498be5e-b638-523b-bee2-fe0568e66211"
+      }
+    ]
+  },
+  {
+    "handle": "glacier",
+    "team": "JDG Esports",
+    "teamCode": "JDG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "TW",
+    "accounts": [
+      {
+        "puuid": "1634a55b-8d42-5100-9159-9242ca38cf2d"
+      }
+    ]
+  },
+  {
+    "handle": "globeX",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "RU",
+    "accounts": [
+      {
+        "puuid": "f06df13e-a05d-592a-a419-7f9fd63792ee"
+      }
+    ]
+  },
+  {
+    "handle": "Gloomy",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "200d285b-b573-5cf5-ad02-61481c7f9dcf"
+      }
+    ]
+  },
+  {
+    "handle": "glyph",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "ph",
+    "accounts": [
+      {
+        "puuid": "d038a355-0969-5958-b0cc-d55f6033615d"
+      }
+    ]
+  },
+  {
+    "handle": "gobera",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "92de828f-4c03-5b11-b015-b9768c1dbc86"
+      }
+    ]
+  },
+  {
+    "handle": "grubinho",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "pl",
+    "accounts": [
+      {
+        "puuid": "7eb58955-76f4-54e7-ba55-23573ed0b83b"
+      }
+    ]
+  },
+  {
+    "handle": "GSR",
+    "team": "Team Liquid",
+    "teamCode": "TL",
+    "region": "EMEA",
+    "baseRegion": null,
+    "countryCode": "RS",
+    "accounts": [
+      {
+        "puuid": "1f610d3a-2ad5-5a91-bba4-3b8d26606e96"
+      }
+    ]
+  },
+  {
+    "handle": "h1ber",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "fi",
+    "accounts": [
+      {
+        "puuid": "b5b74b7d-2465-5f48-b2e3-123250a07269"
+      }
+    ]
+  },
+  {
+    "handle": "Hada",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "MX",
+    "accounts": [
+      {
+        "puuid": "a6f036f0-59a3-5fdc-808d-dcfea8df5a69"
+      }
+    ]
+  },
+  {
+    "handle": "happywei",
+    "team": "Xi Lai Gaming",
+    "teamCode": "XLG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "TW",
+    "accounts": [
+      {
+        "puuid": "39036584-1d3e-5053-bf83-c513a8845529"
+      }
+    ]
+  },
+  {
+    "handle": "havoc",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "26417bfb-fa76-5394-b801-9e3aba035470"
+      }
+    ]
+  },
+  {
+    "handle": "heat",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "9c7ac45c-9d36-5775-89e8-80cca52457f4"
+      }
+    ]
+  },
+  {
+    "handle": "hezacoil",
+    "team": "FUT Esports",
+    "teamCode": "FUT",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "e38498c2-d8c7-5d65-9a65-d40007333111"
+      }
+    ]
+  },
+  {
+    "handle": "hiro",
+    "team": "Team Heretics",
+    "teamCode": "TH",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "fa9c52b9-ebe6-5ea8-93c0-efbdee85c6b7"
+      }
+    ]
+  },
+  {
+    "handle": "hoody",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "FI",
+    "accounts": [
+      {
+        "puuid": "f6b46126-e9c6-5b5c-9023-f415bb793b6c"
+      }
+    ]
+  },
+  {
+    "handle": "hype",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "lt",
+    "accounts": [
+      {
+        "puuid": "75230306-a6e5-5f32-8068-b1b9ec777433"
+      }
+    ]
+  },
+  {
+    "handle": "HYUNMIN",
+    "team": "G2 Esports",
+    "teamCode": "G2",
+    "region": "Americas",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "38ee87b4-4313-5e70-bc8c-1f5a7d3d161c"
+      }
+    ]
+  },
+  {
+    "handle": "iamgrq",
+    "team": "EDward Gaming",
+    "teamCode": "EDG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "4311c44a-ea00-56d8-bc4b-8b31f0a9fa72"
+      }
+    ]
+  },
+  {
+    "handle": "icy",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "f2d4da4c-1e57-582b-8a94-5d48a8086488"
+      }
+    ]
+  },
+  {
+    "handle": "iluri",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "fi",
+    "accounts": [
+      {
+        "puuid": "79fb2175-5b71-598c-91de-adc991fdbb57"
+      }
+    ]
+  },
+  {
+    "handle": "Indra",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "RU",
+    "accounts": [
+      {
+        "puuid": "0742c87c-373d-57db-9043-74f17dca95b8"
+      }
+    ]
+  },
+  {
+    "handle": "infiltrator",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "vn",
+    "accounts": [
+      {
+        "puuid": "3b5eeecf-a41c-5717-9ced-359299c00863"
+      }
+    ]
+  },
+  {
+    "handle": "influx",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "1138a3dd-b646-5981-8eaa-77f51e4b3cfc"
+      }
+    ]
+  },
+  {
+    "handle": "inspire",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "e31babdd-edf1-5b3b-af39-43d9b2dbf094"
+      }
+    ]
+  },
+  {
+    "handle": "invy",
+    "team": "Paper Rex",
+    "teamCode": "PRX",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "PH",
+    "accounts": [
+      {
+        "puuid": "1a9d2a8b-2860-5106-9789-e584f83684a2"
+      }
+    ]
+  },
+  {
+    "handle": "Ion2x",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "21ae2233-9dee-535f-849d-19ce64695a16"
+      }
+    ]
+  },
+  {
+    "handle": "ivy",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "996cc6b6-4e8e-5bfe-a6b3-38c74ff3d47a"
+      }
+    ]
+  },
+  {
+    "handle": "izana",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "FR",
+    "accounts": [
+      {
+        "puuid": "a93a8f84-7f84-5be8-b80d-564fe5292889"
+      }
+    ]
+  },
+  {
+    "handle": "jakee",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "67ededf7-cd6f-574a-b619-5f0b66359a35"
+      }
+    ]
+  },
+  {
+    "handle": "Jamelinho213",
+    "team": "Team Heretics",
+    "teamCode": "TH",
+    "region": "EMEA",
+    "baseRegion": null,
+    "countryCode": "FR",
+    "accounts": [
+      {
+        "puuid": "ef505d70-cd68-5dd5-9adb-6aa6068397ad"
+      },
+      {
+        "puuid": "f6c03ff1-47eb-56c2-9d7b-4bcd30414e74"
+      }
+    ]
+  },
+  {
+    "handle": "Jamppi",
+    "team": "Team Vitality",
+    "teamCode": "VIT",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "FI",
+    "accounts": [
+      {
+        "puuid": "372508e5-8f86-54d7-8470-1372a5eeb669"
+      }
+    ]
+  },
+  {
+    "handle": "Javelin",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "UA",
+    "accounts": [
+      {
+        "puuid": "791fd27e-3d2b-5e7c-9ff1-f0642bf98dc2"
+      }
+    ]
+  },
+  {
+    "handle": "jawgemo",
+    "team": "Team Vitality",
+    "teamCode": "VIT",
+    "region": "EMEA",
+    "baseRegion": "Americas",
+    "countryCode": "KH",
+    "accounts": [
+      {
+        "puuid": "8789814a-3843-594b-8d20-a5cf8d1100f3"
+      }
+    ]
+  },
+  {
+    "handle": "jerrwin",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "in",
+    "accounts": [
+      {
+        "puuid": "00ff6bac-025f-5296-9a1f-3d7c18ee81ff"
+      }
+    ]
+  },
+  {
+    "handle": "Jieni7",
+    "team": "EDward Gaming",
+    "teamCode": "EDG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "04b4c4d3-06be-54a6-9651-c34f82ef39b9"
+      }
+    ]
+  },
+  {
+    "handle": "Jinggg",
+    "team": "All Gamers",
+    "teamCode": "AG",
+    "region": "China",
+    "baseRegion": "Pacific",
+    "countryCode": "SG",
+    "accounts": [
+      {
+        "puuid": "9ac13b84-e393-5327-8b8b-d30998fba73d"
+      }
+    ]
+  },
+  {
+    "handle": "johnqt",
+    "team": "Sentinels",
+    "teamCode": "SEN",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "MA",
+    "accounts": [
+      {
+        "puuid": "43c9ac3f-1e8f-5a48-89cc-c4a8f4b2280d"
+      }
+    ]
+  },
+  {
+    "handle": "jonahp",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "ca",
+    "accounts": [
+      {
+        "puuid": "53235d9b-8299-5b02-b51e-5b03fa68f5dc"
+      }
+    ]
+  },
+  {
+    "handle": "Jow",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CO",
+    "accounts": [
+      {
+        "puuid": "255f2b8e-18ff-56cb-a069-134a931a35f9"
+      }
+    ]
+  },
+  {
+    "handle": "jPacheco",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "VE",
+    "accounts": [
+      {
+        "puuid": "e7022609-d17b-53aa-9548-02f63be9e790"
+      }
+    ]
+  },
+  {
+    "handle": "juicy",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "sg",
+    "accounts": [
+      {
+        "puuid": "740b1317-bfa8-5e15-a8e0-46666245124b"
+      }
+    ]
+  },
+  {
+    "handle": "jzz",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "1025e1ab-dbed-5877-99e1-4ac31faae77f"
+      }
+    ]
+  },
+  {
+    "handle": "K1ra",
+    "team": "All Gamers",
+    "teamCode": "AG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "27e6b452-f00f-50be-82fd-6e35629c1b72"
+      }
+    ]
+  },
+  {
+    "handle": "kaajak",
+    "team": "Fnatic",
+    "teamCode": "FNC",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "PL",
+    "accounts": [
+      {
+        "puuid": "14828c40-e32d-528f-9075-7ffda668dc92"
+      }
+    ]
+  },
+  {
+    "handle": "Kachoww",
+    "team": "Team Liquid",
+    "teamCode": "TL",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "644bd383-520b-517b-8d36-83366792c7f9"
+      }
+    ]
+  },
+  {
+    "handle": "kadoom",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "th",
+    "accounts": [
+      {
+        "puuid": "237a1aaf-dd60-5e33-bb65-63325432996f"
+      }
+    ]
+  },
+  {
+    "handle": "Kajuks",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "LT",
+    "accounts": [
+      {
+        "puuid": "3b0251b9-75db-5a47-bced-b95a56ebc47a"
+      }
+    ]
+  },
+  {
+    "handle": "kamo",
+    "team": "Team Liquid",
+    "teamCode": "TL",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "PL",
+    "accounts": [
+      {
+        "puuid": "9f4cd319-20c2-58e4-aed2-5086baed65c8"
+      }
+    ]
+  },
+  {
+    "handle": "kamyk",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "PL",
+    "accounts": [
+      {
+        "puuid": "732a1261-6a95-5b81-8589-8678d02cd0fd"
+      }
+    ]
+  },
+  {
+    "handle": "Karon",
+    "team": "Gen.G",
+    "teamCode": "GEN",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "0c3015b5-c323-5622-bf53-c06a510969bb"
+      }
+    ]
+  },
+  {
+    "handle": "keiko",
+    "team": "Sentinels",
+    "teamCode": "SEN",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "GB",
+    "accounts": [
+      {
+        "puuid": "75dda691-0e1d-5fdc-9dbe-0275eb6b918f"
+      }
+    ]
+  },
+  {
+    "handle": "kellys",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "ph",
+    "accounts": [
+      {
+        "puuid": "b727dbbe-98a5-5f47-a67a-e4a251bfecaa"
+      }
+    ]
+  },
+  {
+    "handle": "kess",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "efae5cf5-cf8b-5820-b28d-45035c86fb2f"
+      }
+    ]
+  },
+  {
+    "handle": "keznit",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "cl",
+    "accounts": [
+      {
+        "puuid": "3d09f31b-c940-529c-8677-f46b55212477"
+      }
+    ]
+  },
+  {
+    "handle": "kicks",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "ee",
+    "accounts": [
+      {
+        "puuid": "60645f1a-5c7c-5efe-aff0-f437faeebbe9"
+      }
+    ]
+  },
+  {
+    "handle": "kiles",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": null,
+    "accounts": [
+      {
+        "puuid": "ec421118-e199-5058-be7e-977a91af39d2"
+      }
+    ]
+  },
+  {
+    "handle": "killua",
+    "team": "FULL SENSE",
+    "teamCode": "FS",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "TH",
+    "accounts": [
+      {
+        "puuid": "dbab053d-77ec-50d4-b47e-54b27f866bf4"
+      }
+    ]
+  },
+  {
+    "handle": "kiNgg",
+    "team": "G2 Esports",
+    "teamCode": "G2",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CL",
+    "accounts": [
+      {
+        "puuid": "6b1d5917-0523-50dc-85dd-37749261275b"
+      }
+    ]
+  },
+  {
+    "handle": "kippei",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "jp",
+    "accounts": [
+      {
+        "puuid": "cfef8957-ab1f-5c82-9385-aad4e7c46b07"
+      }
+    ]
+  },
+  {
+    "handle": "kitae",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "bcb31a19-9438-5997-942d-9d3e54fd0f08"
+      }
+    ]
+  },
+  {
+    "handle": "kolosha",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "ua",
+    "accounts": [
+      {
+        "puuid": "91edbd24-95c3-5138-8d89-23ebfdec3cfc"
+      }
+    ]
+  },
+  {
+    "handle": "kon4n",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "0a226423-6185-52ca-8c21-0d83b6e25325"
+      }
+    ]
+  },
+  {
+    "handle": "koshmaras",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "lt",
+    "accounts": [
+      {
+        "puuid": "760a3a64-d1a3-5c5a-914d-697e496fd0b8"
+      }
+    ]
+  },
+  {
+    "handle": "kospa1n",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "RU",
+    "accounts": [
+      {
+        "puuid": "627ae38f-4b65-520c-a03d-28de280a1050"
+      }
+    ]
+  },
+  {
+    "handle": "kovaq",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "ch",
+    "accounts": [
+      {
+        "puuid": "a6a07b33-da0a-5867-9c2a-11cf0f86912d"
+      }
+    ]
+  },
+  {
+    "handle": "kozzy",
+    "team": "Gentle Mates",
+    "teamCode": "M8",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "RO",
+    "accounts": [
+      {
+        "puuid": "087373dc-6f8b-59dc-8068-17bbf0565d1e"
+      }
+    ]
+  },
+  {
+    "handle": "kramarick",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "26934208-3602-5e19-969f-6d47dc5617d6"
+      }
+    ]
+  },
+  {
+    "handle": "Kring",
+    "team": "MIBR",
+    "teamCode": "MIBR",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "4af4dff5-388d-502c-8100-7daf7723cecd"
+      }
+    ]
+  },
+  {
+    "handle": "krostaly",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "231bed44-cd22-50a3-8886-bc23be885d1a"
+      }
+    ]
+  },
+  {
+    "handle": "Lar0k",
+    "team": "BBL Esports",
+    "teamCode": "BBL",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "8bcfed82-0f50-51a1-ac1f-146ea2c0859f"
+      }
+    ]
+  },
+  {
+    "handle": "leaf",
+    "team": "G2 Esports",
+    "teamCode": "G2",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "1b76d5d4-b444-5b8d-90d3-9ddd49f79c30"
+      }
+    ]
+  },
+  {
+    "handle": "leo",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "se",
+    "accounts": [
+      {
+        "puuid": "071bf090-cbc0-5496-850b-1b5ae7a79f25"
+      }
+    ]
+  },
+  {
+    "handle": "Less",
+    "team": "MIBR",
+    "teamCode": "MIBR",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "905b3128-6c8e-5897-855e-8653b08150d2"
+      }
+    ]
+  },
+  {
+    "handle": "Levi",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "VE",
+    "accounts": [
+      {
+        "puuid": "9b617c42-a9a4-501f-876c-1719d66f3faa"
+      }
+    ]
+  },
+  {
+    "handle": "Leviathan",
+    "team": "FULL SENSE",
+    "teamCode": "FS",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "TH",
+    "accounts": [
+      {
+        "puuid": "36f2ad08-f87e-5f52-96d4-ba4bebbdb70e"
+      }
+    ]
+  },
+  {
+    "handle": "LêwN",
+    "team": "Karmine Corp",
+    "teamCode": "KC",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "1e4b67f2-08a5-5298-87a4-4c4f9724aaba"
+      }
+    ]
+  },
+  {
+    "handle": "liazzi",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "ff1775d7-7e91-5c63-82d4-30bcd0957cc7"
+      }
+    ]
+  },
+  {
+    "handle": "life",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "cn",
+    "accounts": [
+      {
+        "puuid": "ddf0996e-dc6b-5004-a9cf-b70071aba180"
+      }
+    ]
+  },
+  {
+    "handle": "ligasa",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CL",
+    "accounts": [
+      {
+        "puuid": "c82cf691-1e40-527e-8034-2653eafbf980"
+      }
+    ]
+  },
+  {
+    "handle": "Loita",
+    "team": "BBL Esports",
+    "teamCode": "BBL",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "2c94bfc8-48ae-5ee3-b8cf-81c4711e1977"
+      }
+    ]
+  },
+  {
+    "handle": "Lolo",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "UY",
+    "accounts": [
+      {
+        "puuid": "13b6c074-6bfb-50ba-bf36-d22b6d1a540f"
+      }
+    ]
+  },
+  {
+    "handle": "loss",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "33c683cb-c184-5b85-973b-7862ab331548"
+      }
+    ]
+  },
+  {
+    "handle": "lovers rock",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "e244540d-08f9-5ac3-bdac-09c98483af99"
+      }
+    ]
+  },
+  {
+    "handle": "lowz",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "79f13595-4c11-535e-aa63-b770725f619e"
+      }
+    ]
+  },
+  {
+    "handle": "lucas",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "cn",
+    "accounts": [
+      {
+        "puuid": "697012f9-8084-5d97-9294-3f47aae4d7aa"
+      }
+    ]
+  },
+  {
+    "handle": "lukxo",
+    "team": "Leviatán",
+    "teamCode": "LEV",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "61f455a3-80a4-5641-87e6-e6d400dffb97"
+      }
+    ]
+  },
+  {
+    "handle": "luok1ng",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "cn",
+    "accounts": [
+      {
+        "puuid": "b189a367-aeb4-5989-af05-e283bb6ed9bf"
+      }
+    ]
+  },
+  {
+    "handle": "lux9",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "FR",
+    "accounts": [
+      {
+        "puuid": "35820fac-558e-5e6b-ba25-23d57a08a6cc"
+      }
+    ]
+  },
+  {
+    "handle": "lysoar",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "cn",
+    "accounts": [
+      {
+        "puuid": "27fd9338-d96f-5f62-b7a3-b4246768fb17"
+      }
+    ]
+  },
+  {
+    "handle": "lz",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "a19a08e7-6889-51aa-bb0d-1af620636392"
+      }
+    ]
+  },
+  {
+    "handle": "mada",
+    "team": "NRG",
+    "teamCode": "NRG",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CA",
+    "accounts": [
+      {
+        "puuid": "1fd6fe52-7fbf-52b6-9b43-9885bd162498"
+      }
+    ]
+  },
+  {
+    "handle": "maestr0",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "ee39cd66-b168-5515-9cc9-54e68e69dfbb"
+      }
+    ]
+  },
+  {
+    "handle": "MAGNUM",
+    "team": "Gentle Mates",
+    "teamCode": "M8",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "CZ",
+    "accounts": [
+      {
+        "puuid": "fccb105e-4b01-5d1a-957a-d5315adee655"
+      }
+    ]
+  },
+  {
+    "handle": "MaKo",
+    "team": "Gen.G",
+    "teamCode": "GEN",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "84ee1311-4c39-5d40-8440-717461bbf29f"
+      }
+    ]
+  },
+  {
+    "handle": "margaret",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "55ab27c9-b5a6-5bcb-9b63-f39aac212cfd"
+      }
+    ]
+  },
+  {
+    "handle": "marteen",
+    "team": "Fnatic",
+    "teamCode": "FNC",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "CZ",
+    "accounts": [
+      {
+        "puuid": "4516c9bc-7cda-5b01-915f-23fce7a49ed9"
+      },
+      {
+        "puuid": "1af4daa7-97b9-5e6d-99b7-4ace50db0af8"
+      }
+    ]
+  },
+  {
+    "handle": "marved",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "ca",
+    "accounts": [
+      {
+        "puuid": "e73db076-bb91-5671-bdb3-4016a4fd637d"
+      }
+    ]
+  },
+  {
+    "handle": "mazin",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "1de63afc-86c6-58e8-b2da-65f33c264664"
+      }
+    ]
+  },
+  {
+    "handle": "mazino",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "cl",
+    "accounts": [
+      {
+        "puuid": "b59bdf43-d0dc-5425-8316-812e5df3a8da"
+      }
+    ]
+  },
+  {
+    "handle": "Meiy",
+    "team": "Crazy Raccoon",
+    "teamCode": "CR",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "JP",
+    "accounts": [
+      {
+        "puuid": "b8c0de16-869c-58a1-b542-a51987b013ab"
+      }
+    ]
+  },
+  {
+    "handle": "melya",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "PK",
+    "accounts": [
+      {
+        "puuid": "2b12a234-d8b4-511e-8afb-cc3bdb96f211"
+      }
+    ]
+  },
+  {
+    "handle": "mepeezy",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "c51437f2-94e4-5ea2-a0ed-8aeaebe91cec"
+      }
+    ]
+  },
+  {
+    "handle": "Mephisto",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "MX",
+    "accounts": [
+      {
+        "puuid": "459b68c1-ef16-553f-b54d-37690cb6f1a4"
+      }
+    ]
+  },
+  {
+    "handle": "Meteor",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "d062d4df-27e5-57cd-9eaa-237a84c5eff8"
+      }
+    ]
+  },
+  {
+    "handle": "miniboo",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "lt",
+    "accounts": [
+      {
+        "puuid": "2ba57713-c550-5861-b8c2-97ade4f06e62"
+      }
+    ]
+  },
+  {
+    "handle": "Minny",
+    "team": "Fnatic",
+    "teamCode": "FNC",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "CZ",
+    "accounts": [
+      {
+        "puuid": "4606b82c-b4b5-5c3c-bbf0-088885577db5"
+      },
+      {
+        "puuid": "7c93ae8e-6acb-5d55-a91c-83c5d6f255df"
+      }
+    ]
+  },
+  {
+    "handle": "mistic",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "gb",
+    "accounts": [
+      {
+        "puuid": "b5863339-3d96-5ee8-9945-a127f97d9050"
+      }
+    ]
+  },
+  {
+    "handle": "Mited",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CO",
+    "accounts": [
+      {
+        "puuid": "d0a1595a-0d8f-57f0-aa2f-cc1f06f949b3"
+      }
+    ]
+  },
+  {
+    "handle": "molsi",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "pl",
+    "accounts": [
+      {
+        "puuid": "7ec07d46-27d8-5af2-8779-a3f80b88e47b"
+      }
+    ]
+  },
+  {
+    "handle": "monsteerr",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "cz",
+    "accounts": [
+      {
+        "puuid": "68f2da33-c326-5da9-b500-3db82fa1a410"
+      }
+    ]
+  },
+  {
+    "handle": "moose",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "ca",
+    "accounts": [
+      {
+        "puuid": "751f2cea-d520-517b-bfdc-3f63b1829c44"
+      }
+    ]
+  },
+  {
+    "handle": "mta",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CL",
+    "accounts": [
+      {
+        "puuid": "ce1c2da6-6568-5fde-8203-fcd86657e495"
+      }
+    ]
+  },
+  {
+    "handle": "musashi",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "de",
+    "accounts": [
+      {
+        "puuid": "f300f147-4712-5ce8-8617-92d0eecb7b7a"
+      }
+    ]
+  },
+  {
+    "handle": "mwzera",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "0ab8ff3c-7bee-593a-9f27-12a1c557c73b"
+      }
+    ]
+  },
+  {
+    "handle": "Mystizip",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CL",
+    "accounts": [
+      {
+        "puuid": "da88099d-06e3-54ff-93a3-db0d94094641"
+      }
+    ]
+  },
+  {
+    "handle": "N4RRATE",
+    "team": "Karmine Corp",
+    "teamCode": "KC",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "a6742679-2267-51f9-ae2e-2dd1d2deda7f"
+      }
+    ]
+  },
+  {
+    "handle": "nataNk",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "FR",
+    "accounts": [
+      {
+        "puuid": "8fbbea9d-1366-5eab-be2e-765355452d56"
+      }
+    ]
+  },
+  {
+    "handle": "nAts",
+    "team": "Team Liquid",
+    "teamCode": "TL",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "RU",
+    "accounts": [
+      {
+        "puuid": "816b2f6e-daa6-5edb-bae1-21dd5ea8f6fa"
+      }
+    ]
+  },
+  {
+    "handle": "nature",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "bb17d870-62d9-5411-963c-90129358178c"
+      }
+    ]
+  },
+  {
+    "handle": "nayte",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "FR",
+    "accounts": [
+      {
+        "puuid": "b6fc34ef-b77a-5278-86d3-6988e50ea093"
+      }
+    ]
+  },
+  {
+    "handle": "nekky",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "faa1c5ba-5870-5c05-b317-caea79494f3f"
+      }
+    ]
+  },
+  {
+    "handle": "Neon",
+    "team": "Leviatán",
+    "teamCode": "LEV",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "AR",
+    "accounts": [
+      {
+        "puuid": "68ae99f4-552a-5b0f-a361-2662019e42a1"
+      }
+    ]
+  },
+  {
+    "handle": "nerve",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "7665bea0-a601-5de2-b4fc-a20e7942a76b"
+      }
+    ]
+  },
+  {
+    "handle": "net",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "25a06846-198b-5d43-a6fa-90c004bd6762"
+      }
+    ]
+  },
+  {
+    "handle": "Nicc",
+    "team": "Trace Esports",
+    "teamCode": "TE",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "TW",
+    "accounts": [
+      {
+        "puuid": "f6132ff0-e059-5c41-9b46-b0fc87408b1e"
+      }
+    ]
+  },
+  {
+    "handle": "nightz",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "3fac8da3-1ca7-5abe-be63-10eb0e985a3b"
+      }
+    ]
+  },
+  {
+    "handle": "ninja",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "pl",
+    "accounts": [
+      {
+        "puuid": "c7bf2fbd-9342-56c9-a59b-9fe442df7e77"
+      }
+    ]
+  },
+  {
+    "handle": "Noia",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "DK",
+    "accounts": [
+      {
+        "puuid": "4c3149ca-8ddf-5156-af4c-994e040f9081"
+      }
+    ]
+  },
+  {
+    "handle": "none",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "badd73f6-a13f-5ae6-a6c5-6e8751ad8094"
+      }
+    ]
+  },
+  {
+    "handle": "notexxd",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "bm",
+    "accounts": [
+      {
+        "puuid": "251e24e0-e2fc-5d05-a814-0387e145bc54"
+      }
+    ]
+  },
+  {
+    "handle": "oderus",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "cafdc043-720c-57cb-97b6-5886a16d7678"
+      }
+    ]
+  },
+  {
+    "handle": "okeanos",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "vn",
+    "accounts": [
+      {
+        "puuid": "d40f304b-d801-56af-8315-79cdb9d289aa"
+      }
+    ]
+  },
+  {
+    "handle": "olizera",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "pt",
+    "accounts": [
+      {
+        "puuid": "d1272690-d61c-564b-8153-fc32ea58f44e"
+      }
+    ]
+  },
+  {
+    "handle": "om3y",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "51347e96-8fb7-5ed0-8040-52f863cbdec9"
+      }
+    ]
+  },
+  {
+    "handle": "oroni",
+    "team": "BBL Esports",
+    "teamCode": "BBL",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "40573a69-1688-530c-a23f-a98891fc5f48"
+      }
+    ]
+  },
+  {
+    "handle": "OXY",
+    "team": "Sentinels",
+    "teamCode": "SEN",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "ec7185b3-1e4b-5c61-ad68-139a0445e757"
+      }
+    ]
+  },
+  {
+    "handle": "p0ppin",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "58090855-1228-53b8-9bae-d44357b4f189"
+      }
+    ]
+  },
+  {
+    "handle": "Pa1nt",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "81654a86-179a-58f5-b8c7-edc735b7baa2"
+      }
+    ]
+  },
+  {
+    "handle": "pa1ze",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "dk",
+    "accounts": [
+      {
+        "puuid": "05798cdc-0df9-544f-8732-831a1ab129c7"
+      }
+    ]
+  },
+  {
+    "handle": "paincakes",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "e77bf61e-7649-55e1-9f94-fd9a5ab9563b"
+      },
+      {
+        "puuid": "1a569d89-a683-5765-b049-204b580680dd"
+      }
+    ]
+  },
+  {
+    "handle": "Palla",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "b6cb2c53-090e-543e-9bc3-8d1d4eb62217"
+      }
+    ]
+  },
+  {
+    "handle": "patitek",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "pl",
+    "accounts": [
+      {
+        "puuid": "e223bf43-3c9a-5b94-b069-860ae32b2c0e"
+      }
+    ]
+  },
+  {
+    "handle": "paura",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "a89a9322-7cbf-5980-99b6-7f2a05f7d3ae"
+      }
+    ]
+  },
+  {
+    "handle": "payne",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "60a1d473-caaa-5d11-a0b1-46e2910c8f51"
+      }
+    ]
+  },
+  {
+    "handle": "Peloncito",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "MX",
+    "accounts": [
+      {
+        "puuid": "e2d32fae-5c95-5aa8-973d-93f54cfcb2fd"
+      }
+    ]
+  },
+  {
+    "handle": "penny",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "ca",
+    "accounts": [
+      {
+        "puuid": "488b558e-b6e8-5099-8900-60bbbdf5c5f7"
+      }
+    ]
+  },
+  {
+    "handle": "phc",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "a3d7b466-c758-5a6a-872d-d64c1509de94"
+      }
+    ]
+  },
+  {
+    "handle": "poeth",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "FR",
+    "accounts": [
+      {
+        "puuid": "0ea2ed47-153c-55dc-8bd8-f1b9ae5d0c37"
+      }
+    ]
+  },
+  {
+    "handle": "primmie",
+    "team": "Paper Rex",
+    "teamCode": "PRX",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "TH",
+    "accounts": [
+      {
+        "puuid": "ff90a205-5ac9-55dd-9f3f-0d3e7f44fbb3"
+      },
+      {
+        "puuid": "412fdc87-f6f2-5664-b0a7-59bacc1bb9e0"
+      }
+    ]
+  },
+  {
+    "handle": "PROFEK",
+    "team": "Team Vitality",
+    "teamCode": "VIT",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "PL",
+    "accounts": [
+      {
+        "puuid": "756f891a-e91b-552e-9c5a-e1b772326c49"
+      }
+    ]
+  },
+  {
+    "handle": "proxh",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "7409614f-2055-5dff-a249-c9060dabc58d"
+      }
+    ]
+  },
+  {
+    "handle": "prozin",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "4590b24c-f608-5702-bc1d-7227e9438e46"
+      }
+    ]
+  },
+  {
+    "handle": "pryze",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "e0f70503-7efa-5b74-9c5f-acc64a335bfd"
+      }
+    ]
+  },
+  {
+    "handle": "purp0",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "ru",
+    "accounts": [
+      {
+        "puuid": "6ce455ab-cc9f-5262-80a0-fffe51856c07"
+      }
+    ]
+  },
+  {
+    "handle": "pxs",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "e3dada8e-0c04-5c7f-a7f4-9f5b25ca0909"
+      }
+    ]
+  },
+  {
+    "handle": "qck",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "5d65f3be-4c01-585b-907b-07aa9f9517b2"
+      }
+    ]
+  },
+  {
+    "handle": "raised",
+    "team": "KRÜ Esports",
+    "teamCode": "KRU",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "87a6fa2e-2f15-5460-94f2-7df1d0d4a187"
+      }
+    ]
+  },
+  {
+    "handle": "Ray",
+    "team": "Gen.G",
+    "teamCode": "GEN",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "bebf7b4f-cdc5-52b7-986f-bcf957abb7a7"
+      }
+    ]
+  },
+  {
+    "handle": "Rb",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "48fc555b-5760-5b12-a04c-812c6a0dd5c3"
+      }
+    ]
+  },
+  {
+    "handle": "reazy",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "b24c394f-8967-528d-a870-e15bb5dda30f"
+      }
+    ]
+  },
+  {
+    "handle": "reblyik",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "UA",
+    "accounts": [
+      {
+        "puuid": "f1379b05-60e7-544a-94f7-98091c1ddfe2"
+      }
+    ]
+  },
+  {
+    "handle": "redgar",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "ru",
+    "accounts": [
+      {
+        "puuid": "9b6e9c5a-7675-5ebb-a5bc-888aa542c3dd"
+      }
+    ]
+  },
+  {
+    "handle": "reduxx",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "577adbec-b4db-5f2c-b2fc-6613c6e3d882"
+      }
+    ]
+  },
+  {
+    "handle": "RgLM",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "68823df7-5e6f-5380-9655-95ba36746cd8"
+      }
+    ]
+  },
+  {
+    "handle": "RieNs",
+    "team": "Team Heretics",
+    "teamCode": "TH",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "0c22deed-51bb-5345-aae3-f35dbf8654b7"
+      }
+    ]
+  },
+  {
+    "handle": "robbiebk",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "nl",
+    "accounts": [
+      {
+        "puuid": "fd12dc82-472a-551c-9708-ba46b640e99d"
+      }
+    ]
+  },
+  {
+    "handle": "Rosé",
+    "team": "BBL Esports",
+    "teamCode": "BBL",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "8f45aab5-8fac-5c50-b04e-1e9da65b4726"
+      }
+    ]
+  },
+  {
+    "handle": "Rossy",
+    "team": "EDward Gaming",
+    "teamCode": "EDG",
+    "region": "China",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "e6d93620-14a8-5983-86c4-93ceb5d1452c"
+      }
+    ]
+  },
+  {
+    "handle": "runner",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "mk",
+    "accounts": [
+      {
+        "puuid": "e6f502d1-c3a6-509d-af5d-fe358c66fc37"
+      }
+    ]
+  },
+  {
+    "handle": "ruso",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "AR",
+    "accounts": [
+      {
+        "puuid": "db9c8e1a-6832-5bbc-bc53-acbe175f07c7"
+      }
+    ]
+  },
+  {
+    "handle": "Ruxic",
+    "team": "Gentle Mates",
+    "teamCode": "M8",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "081dd4bc-db08-5645-8d21-7559db3bebd6"
+      }
+    ]
+  },
+  {
+    "handle": "Ryan",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "ce6dc08a-f6df-5244-8716-b86075933396"
+      }
+    ]
+  },
+  {
+    "handle": "s0m",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "d1f0ff26-4670-5a4e-8302-29325aadbfb0"
+      }
+    ]
+  },
+  {
+    "handle": "s0pp",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "b1106ce0-cef1-5b36-ac0b-5160444fb129"
+      }
+    ]
+  },
+  {
+    "handle": "s1mon",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "tw",
+    "accounts": [
+      {
+        "puuid": "cc1f403d-d997-50fc-8546-7e6d03f47b88"
+      }
+    ]
+  },
+  {
+    "handle": "saadhak",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "ar",
+    "accounts": [
+      {
+        "puuid": "5fcb9a26-3ce5-56a2-8d97-8d94cb38b8d1"
+      }
+    ]
+  },
+  {
+    "handle": "Sabortzz",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "MX",
+    "accounts": [
+      {
+        "puuid": "3d4bebfa-82ec-57f3-90f3-97fdd699b42e"
+      }
+    ]
+  },
+  {
+    "handle": "samed",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "AT",
+    "accounts": [
+      {
+        "puuid": "a453605e-c277-5380-b3f8-51a652a75724"
+      }
+    ]
+  },
+  {
+    "handle": "Sato",
+    "team": "G2 Esports",
+    "teamCode": "G2",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "2549cb4b-2722-5f8f-9cef-382e34293985"
+      }
+    ]
+  },
+  {
+    "handle": "sayf",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "se",
+    "accounts": [
+      {
+        "puuid": "9c2e87cb-c676-5918-92ee-1cb2ca9073ff"
+      }
+    ]
+  },
+  {
+    "handle": "Sayonara",
+    "team": "Team Vitality",
+    "teamCode": "VIT",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "MD",
+    "accounts": [
+      {
+        "puuid": "437827db-03b9-5c0d-9f9c-ee7b5265b98a"
+      }
+    ]
+  },
+  {
+    "handle": "seoldam",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "cbccc3e2-805a-5837-888f-53618335bca7"
+      }
+    ]
+  },
+  {
+    "handle": "seph1roth",
+    "team": "FULL SENSE",
+    "teamCode": "FS",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "TH",
+    "accounts": [
+      {
+        "puuid": "df2df4e4-34d1-56aa-acdd-0b40f70b0a6b"
+      }
+    ]
+  },
+  {
+    "handle": "serial",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "lv",
+    "accounts": [
+      {
+        "puuid": "9eb28a55-3969-5296-88e9-9bd6f56b912f"
+      }
+    ]
+  },
+  {
+    "handle": "setrod",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "tw",
+    "accounts": [
+      {
+        "puuid": "c7659c0d-ea49-5c2a-99f6-848533a99c1e"
+      }
+    ]
+  },
+  {
+    "handle": "Sevire",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "GB",
+    "accounts": [
+      {
+        "puuid": "3badd61c-5bbf-57f5-b52c-c09c8be672d8"
+      }
+    ]
+  },
+  {
+    "handle": "sh0ut",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "e2e9a7f4-2465-5641-bc59-3252fa4d6687"
+      }
+    ]
+  },
+  {
+    "handle": "sh1ngo",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "fdbed905-528e-5823-81b1-b9e6ad451ec5"
+      }
+    ]
+  },
+  {
+    "handle": "Sheydos",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "RS",
+    "accounts": [
+      {
+        "puuid": "fe7b0c51-a8ec-5151-a61c-3a89d9ee53bf"
+      }
+    ]
+  },
+  {
+    "handle": "shinnok",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "HU",
+    "accounts": [
+      {
+        "puuid": "73cf6eac-4530-5d22-af75-a163983cd974"
+      }
+    ]
+  },
+  {
+    "handle": "Shr1mp",
+    "team": "All Gamers",
+    "teamCode": "AG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "e4920cf2-ab9b-541d-af5b-32936c3b2e4b"
+      }
+    ]
+  },
+  {
+    "handle": "Shyy",
+    "team": "KRÜ Esports",
+    "teamCode": "KRU",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CL",
+    "accounts": [
+      {
+        "puuid": "8668ac79-7cf6-5e35-910c-c0121e9897e3"
+      }
+    ]
+  },
+  {
+    "handle": "sickrey",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "RU",
+    "accounts": [
+      {
+        "puuid": "52f7c2b4-9978-52c5-a67c-bd059db7d8b2"
+      }
+    ]
+  },
+  {
+    "handle": "Siduzord",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "7e57bec3-4336-5ef4-b93c-c1fedc1ea91c"
+      }
+    ]
+  },
+  {
+    "handle": "signed",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "nz",
+    "accounts": [
+      {
+        "puuid": "03eb78d3-2aab-5a42-b4d8-a7bce12f1a51"
+      }
+    ]
+  },
+  {
+    "handle": "Sitolui",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "VE",
+    "accounts": [
+      {
+        "puuid": "f31fedd8-ae46-5b1b-bb87-4b2acaf16150"
+      }
+    ]
+  },
+  {
+    "handle": "sizo",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "PL",
+    "accounts": [
+      {
+        "puuid": "8143b84b-905c-59aa-8277-1a3cfba356e2"
+      }
+    ]
+  },
+  {
+    "handle": "SkRossi",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "IN",
+    "accounts": [
+      {
+        "puuid": "ba7857c8-21eb-5103-996a-1df68975bb7c"
+      }
+    ]
+  },
+  {
+    "handle": "skuba",
+    "team": "NRG",
+    "teamCode": "NRG",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "df454dbd-5312-5c69-9466-43ec666e8088"
+      }
+    ]
+  },
+  {
+    "handle": "Smoke",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "a6c789eb-e61c-5d61-8073-7a201093e177"
+      }
+    ]
+  },
+  {
+    "handle": "sociablee",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "2b614024-431b-58d8-8096-983e2c96f3a8"
+      }
+    ]
+  },
+  {
+    "handle": "solada",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CA",
+    "accounts": [
+      {
+        "puuid": "7de33f03-cd78-5d06-a26f-881cf3792455"
+      }
+    ]
+  },
+  {
+    "handle": "something",
+    "team": "Paper Rex",
+    "teamCode": "PRX",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "RU",
+    "accounts": [
+      {
+        "puuid": "28bccc07-1105-5f75-9fae-3992a8661be0"
+      }
+    ]
+  },
+  {
+    "handle": "soren",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "FR",
+    "accounts": [
+      {
+        "puuid": "e907b9ff-f00d-59a3-b335-755c064acec8"
+      }
+    ]
+  },
+  {
+    "handle": "sorex",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "7abed229-2a13-56e9-bb61-d855cb67ff5a"
+      }
+    ]
+  },
+  {
+    "handle": "soulcas",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "gb",
+    "accounts": [
+      {
+        "puuid": "5a7eadb3-a8d1-51e4-9b74-accd775391e3"
+      }
+    ]
+  },
+  {
+    "handle": "Spaz",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "MA",
+    "accounts": [
+      {
+        "puuid": "1b9aecaa-cbb9-598f-8df5-e9c9386812d3"
+      }
+    ]
+  },
+  {
+    "handle": "spikeziN",
+    "team": "Leviatán",
+    "teamCode": "LEV",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "6cb5f959-0729-5e88-87a8-c27144902186"
+      }
+    ]
+  },
+  {
+    "handle": "Splash",
+    "team": "TYLOO",
+    "teamCode": "TYL",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "ID",
+    "accounts": [
+      {
+        "puuid": "76b3c483-800e-5255-b3e8-965b2ab09da4"
+      }
+    ]
+  },
+  {
+    "handle": "Spring",
+    "team": "All Gamers",
+    "teamCode": "AG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "TW",
+    "accounts": [
+      {
+        "puuid": "a82da05f-cb61-5083-9f1b-a63c772b27d5"
+      }
+    ]
+  },
+  {
+    "handle": "stellar",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "b0c8c993-b3c3-59ae-a5c0-9e401bb4a2af"
+      }
+    ]
+  },
+  {
+    "handle": "stress",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "VE",
+    "accounts": [
+      {
+        "puuid": "e1bac1db-3680-509c-9bb5-8391c9d47447"
+      }
+    ]
+  },
+  {
+    "handle": "stunna",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "b26c6c73-ce01-593f-8b20-57cce0642971"
+      }
+    ]
+  },
+  {
+    "handle": "Stwz1",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "d71b7cfd-6548-540c-9798-aa519a15744a"
+      }
+    ]
+  },
+  {
+    "handle": "SugarZ3ro",
+    "team": "Crazy Raccoon",
+    "teamCode": "CR",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "JP",
+    "accounts": [
+      {
+        "puuid": "8e799465-6290-5c0a-b67b-15c32ed0083b"
+      }
+    ]
+  },
+  {
+    "handle": "sunflower",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "UA",
+    "accounts": [
+      {
+        "puuid": "28687052-3e7f-57bd-9fdb-f9dfbffb4637"
+      }
+    ]
+  },
+  {
+    "handle": "supamen",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "9793a4e2-c3ab-5479-a4a3-6f323bde3671"
+      }
+    ]
+  },
+  {
+    "handle": "surf",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "th",
+    "accounts": [
+      {
+        "puuid": "2e93c529-e678-5069-82b4-ac05ab1325d8"
+      }
+    ]
+  },
+  {
+    "handle": "SUYGETSU",
+    "team": "Karmine Corp",
+    "teamCode": "KC",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "RU",
+    "accounts": [
+      {
+        "puuid": "7f30d7ac-2e80-509c-9d3e-06c1add4c272"
+      }
+    ]
+  },
+  {
+    "handle": "sylvan",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "41457026-d60b-5f8f-9a96-d0d39782cdd2"
+      }
+    ]
+  },
+  {
+    "handle": "SyouTa",
+    "team": "ZETA DIVISION",
+    "teamCode": "ZETA",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "JP",
+    "accounts": [
+      {
+        "puuid": "3c8214a1-b8d7-5faa-bb5a-6f5fb6afa479"
+      }
+    ]
+  },
+  {
+    "handle": "t3xture",
+    "team": "Gen.G",
+    "teamCode": "GEN",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "a43bf7f7-c60a-54b6-99fc-60517d1e13e8"
+      }
+    ]
+  },
+  {
+    "handle": "tacolilla",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "cl",
+    "accounts": [
+      {
+        "puuid": "0f7712b5-bda4-5538-8c50-cef34175239e"
+      }
+    ]
+  },
+  {
+    "handle": "taka",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "JP",
+    "accounts": [
+      {
+        "puuid": "a37d09db-9e5f-56ce-9e1c-2d0526ad7022"
+      }
+    ]
+  },
+  {
+    "handle": "TakaS",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "FR",
+    "accounts": [
+      {
+        "puuid": "9e322a2e-b6bc-5857-945a-0cca5cefc533"
+      }
+    ]
+  },
+  {
+    "handle": "TenTen",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "d19da49f-0ea4-5a23-b2b9-a84eafa4d7c4"
+      }
+    ]
+  },
+  {
+    "handle": "tex",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "de",
+    "accounts": [
+      {
+        "puuid": "58cc434f-3b75-5546-845d-c97fd5104b65"
+      }
+    ]
+  },
+  {
+    "handle": "ticey",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "GB",
+    "accounts": [
+      {
+        "puuid": "f8ebd8e1-6abf-55d2-ace1-b84a9cf45113"
+      }
+    ]
+  },
+  {
+    "handle": "Tiezzi",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "IT",
+    "accounts": [
+      {
+        "puuid": "4d8d0c51-80ae-5b5d-ad47-91eb7bbaee08"
+      }
+    ]
+  },
+  {
+    "handle": "Timotino",
+    "team": "100 Thieves",
+    "teamCode": "100T",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CA",
+    "accounts": [
+      {
+        "puuid": "548830cb-5c73-5140-8846-e51eda21bb66"
+      }
+    ]
+  },
+  {
+    "handle": "TITOUNE",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "FR",
+    "accounts": [
+      {
+        "puuid": "81e0a228-6043-593c-823b-77913d81c38b"
+      }
+    ]
+  },
+  {
+    "handle": "tkzin",
+    "team": "LOUD",
+    "teamCode": "LOUD",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "4e43fa24-834d-590f-b6e0-aa7244bf9fc7"
+      }
+    ]
+  },
+  {
+    "handle": "tok1o",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "AR",
+    "accounts": [
+      {
+        "puuid": "6bbd13d1-709a-542f-9c76-7d21eb94993e"
+      }
+    ]
+  },
+  {
+    "handle": "tonza",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BG",
+    "accounts": [
+      {
+        "puuid": "26f29a38-26ed-583b-8f40-4a1e721a6ecc"
+      }
+    ]
+  },
+  {
+    "handle": "toozy",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "d2640ba6-41ba-5188-9abb-f3d972c02be4"
+      }
+    ]
+  },
+  {
+    "handle": "trent",
+    "team": "G2 Esports",
+    "teamCode": "G2",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "54d1c735-ddd5-5cad-b1bf-f226506d4603"
+      }
+    ]
+  },
+  {
+    "handle": "turkish",
+    "team": "MIBR",
+    "teamCode": "MIBR",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "BR",
+    "accounts": [
+      {
+        "puuid": "6166c58e-072f-5bf3-8acf-09f4a5540cac"
+      }
+    ]
+  },
+  {
+    "handle": "tuyz",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "ef4fe5c9-41d7-5b1c-aef9-2f69e38c4cfd"
+      }
+    ]
+  },
+  {
+    "handle": "udotan",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "763976bf-3b63-5335-bf31-cb6f3c89011d"
+      }
+    ]
+  },
+  {
+    "handle": "v1nny",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "517ad1ae-8edd-5bf8-8dc1-e4f98716ac65"
+      }
+    ]
+  },
+  {
+    "handle": "valyn",
+    "team": "Fnatic",
+    "teamCode": "FNC",
+    "region": "EMEA",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "62c3f894-f1b4-54ea-8b79-d788674a09bc"
+      }
+    ]
+  },
+  {
+    "handle": "VdekJeNN",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "46dfb6ec-d0f5-52e3-8f54-ff8b0c146d16"
+      }
+    ]
+  },
+  {
+    "handle": "veqaj",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "fr",
+    "accounts": [
+      {
+        "puuid": "d3b511ab-1678-54db-909f-6e68e0ff85ea"
+      }
+    ]
+  },
+  {
+    "handle": "verno",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "4019f15a-a10c-5c70-93d9-f2b2370aa334"
+      }
+    ]
+  },
+  {
+    "handle": "verse",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "cn",
+    "accounts": [
+      {
+        "puuid": "5bf19d71-f4c9-58ed-9ac9-2facde72c68e"
+      }
+    ]
+  },
+  {
+    "handle": "Vince",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "DE",
+    "accounts": [
+      {
+        "puuid": "2e1e242f-8e64-5c48-866a-7f9878c1f58a"
+      }
+    ]
+  },
+  {
+    "handle": "Virtyy",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "DO",
+    "accounts": [
+      {
+        "puuid": "3f22bcdb-5695-5722-a6db-f11912befac1"
+      }
+    ]
+  },
+  {
+    "handle": "vora",
+    "team": "100 Thieves",
+    "teamCode": "100T",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CA",
+    "accounts": [
+      {
+        "puuid": "e8cddaf0-2328-5c06-bd22-1abddd4587dc"
+      }
+    ]
+  },
+  {
+    "handle": "waddle",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "GB",
+    "accounts": [
+      {
+        "puuid": "5a69322c-b8ee-57c8-9e02-48ae1815fed4"
+      }
+    ]
+  },
+  {
+    "handle": "WanZeru",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "CZ",
+    "accounts": [
+      {
+        "puuid": "d59e472c-49b6-5ad6-b5b4-b24f0f6e6fd5"
+      }
+    ]
+  },
+  {
+    "handle": "wayne",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "sg",
+    "accounts": [
+      {
+        "puuid": "defd8635-5638-5a42-b50a-39bf7c9013de"
+      }
+    ]
+  },
+  {
+    "handle": "Weegle",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "b517b2de-4b0a-586f-89fe-df86dab2fb83"
+      }
+    ]
+  },
+  {
+    "handle": "westside",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "pl",
+    "accounts": [
+      {
+        "puuid": "f79a2ba9-77dd-5137-9bb4-513a48d88c9b"
+      }
+    ]
+  },
+  {
+    "handle": "wezzy",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "09282f24-cbc2-59ff-98a3-2fadc4af5145"
+      }
+    ]
+  },
+  {
+    "handle": "will",
+    "team": null,
+    "teamCode": null,
+    "region": null,
+    "baseRegion": null,
+    "countryCode": null,
+    "accounts": [
+      {
+        "puuid": "963e249f-8f93-5fc5-b167-ea668e614b5f"
+      }
+    ]
+  },
+  {
+    "handle": "Wo0t",
+    "team": "FUT Esports",
+    "teamCode": "FUT",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "b48f11cc-6264-5ac1-bc59-70f46620f7a5"
+      }
+    ]
+  },
+  {
+    "handle": "Wolfen",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "BG",
+    "accounts": [
+      {
+        "puuid": "83cd846e-29a2-57cf-acd1-eeffa03a0636"
+      }
+    ]
+  },
+  {
+    "handle": "wolverine",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "2dfb8ea9-5c59-57ef-a1a7-6ffa0a8ee9a5"
+      }
+    ]
+  },
+  {
+    "handle": "wtex",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "2f999667-bb46-5bbd-95ed-ccb7d1293559"
+      }
+    ]
+  },
+  {
+    "handle": "xccurate",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": null,
+    "accounts": [
+      {
+        "puuid": "15035ac9-4236-5b9a-bea2-430dc6e0efe4"
+      }
+    ]
+  },
+  {
+    "handle": "xdll",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "jp",
+    "accounts": [
+      {
+        "puuid": "75565677-b76c-5476-abaa-9927faad5bfa"
+      }
+    ]
+  },
+  {
+    "handle": "xenom",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "0b13e26a-4355-5e86-aa5a-2ce7c71facaa"
+      }
+    ]
+  },
+  {
+    "handle": "Xeppaa",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "c640b75c-fb8a-52b0-b02d-2675c66977cc"
+      }
+    ]
+  },
+  {
+    "handle": "xeus",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "tr",
+    "accounts": [
+      {
+        "puuid": "e65397f2-6a22-56c8-a060-e2ca5b7803df"
+      }
+    ]
+  },
+  {
+    "handle": "xiesta",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "8d421507-3511-5901-aa1e-af38b06bb0ba"
+      }
+    ]
+  },
+  {
+    "handle": "xlele",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "cn",
+    "accounts": [
+      {
+        "puuid": "9f2464d6-807b-5cd8-a9b2-68667544a07f"
+      }
+    ]
+  },
+  {
+    "handle": "xuna",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "ac4cc93e-e8b1-5949-8fd6-051242f229e9"
+      }
+    ]
+  },
+  {
+    "handle": "yatsuka",
+    "team": "ZETA DIVISION",
+    "teamCode": "ZETA",
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "JP",
+    "accounts": [
+      {
+        "puuid": "cd3478ea-b5ed-567b-abe5-a26518d34c91"
+      }
+    ]
+  },
+  {
+    "handle": "yay",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "f92dd35a-65f3-51fe-9eeb-37585f351587"
+      }
+    ]
+  },
+  {
+    "handle": "yetujey",
+    "team": "FUT Esports",
+    "teamCode": "FUT",
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "14c0198e-ebf1-54e6-ab4c-cfd1f0e0cbfb"
+      }
+    ]
+  },
+  {
+    "handle": "Yigox",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "TR",
+    "accounts": [
+      {
+        "puuid": "ea2b8ccb-f6f4-5b93-9ade-fdd8ff982ab6"
+      }
+    ]
+  },
+  {
+    "handle": "yong",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "kr",
+    "accounts": [
+      {
+        "puuid": "97f17224-12f6-5a67-a565-91e2265786d9"
+      }
+    ]
+  },
+  {
+    "handle": "Yuicaw",
+    "team": "JDG Esports",
+    "teamCode": "JDG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "TW",
+    "accounts": [
+      {
+        "puuid": "5b4a5dba-ba25-55d1-9c02-59dd41a9fe75"
+      }
+    ]
+  },
+  {
+    "handle": "ZachKappa",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "GB",
+    "accounts": [
+      {
+        "puuid": "6a006c3a-b198-5d09-b231-f5519602b06d"
+      }
+    ]
+  },
+  {
+    "handle": "zaj",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "668ce7f6-d9d8-584e-aa56-1d26122ba7d4"
+      }
+    ]
+  },
+  {
+    "handle": "Zamal",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CA",
+    "accounts": [
+      {
+        "puuid": "caa6efce-d8ce-57e4-ba79-84c4e8f1b108"
+      }
+    ]
+  },
+  {
+    "handle": "zanatsu",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "e4f3a25f-c803-5023-a696-b051010d5dd7"
+      }
+    ]
+  },
+  {
+    "handle": "zander",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "ca",
+    "accounts": [
+      {
+        "puuid": "46831b96-eec3-528b-85b2-7c18cfce1fbe"
+      }
+    ]
+  },
+  {
+    "handle": "zap",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "br",
+    "accounts": [
+      {
+        "puuid": "087a4885-e157-5ad7-949b-2502e7c3938d"
+      }
+    ]
+  },
+  {
+    "handle": "Zayce",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "462d9d79-41d7-559e-b421-da431d4974cb"
+      }
+    ]
+  },
+  {
+    "handle": "zekken",
+    "team": "NRG",
+    "teamCode": "NRG",
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "57bf3aff-d0e2-5ef3-a446-1fcfe199853d"
+      },
+      {
+        "puuid": "452b1f8c-3913-5fa3-85a0-7ab0744b082f"
+      }
+    ]
+  },
+  {
+    "handle": "zellsis",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "954b99e3-6f09-5e12-86c1-59a701ddc09c"
+      }
+    ]
+  },
+  {
+    "handle": "zerona",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "us",
+    "accounts": [
+      {
+        "puuid": "bd85bce2-88e1-5ef6-bad9-4a562eb7e7cd"
+      }
+    ]
+  },
+  {
+    "handle": "Zeus",
+    "team": "Xi Lai Gaming",
+    "teamCode": "XLG",
+    "region": "China",
+    "baseRegion": "Pacific",
+    "countryCode": "PH",
+    "accounts": [
+      {
+        "puuid": "57101dd8-4766-52e9-b560-c024de07ee43"
+      }
+    ]
+  },
+  {
+    "handle": "ZmjjKK",
+    "team": "Xi Lai Gaming",
+    "teamCode": "XLG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "911f7b7f-5b97-558c-9b89-0f17d1650aaa"
+      }
+    ]
+  },
+  {
+    "handle": "Zoestol",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "e7ebdaa0-54ad-577d-9081-2f38c25173f2"
+      }
+    ]
+  },
+  {
+    "handle": "zyppan",
+    "team": null,
+    "teamCode": null,
+    "region": "EMEA",
+    "baseRegion": "EMEA",
+    "countryCode": "se",
+    "accounts": [
+      {
+        "puuid": "a823fe45-e374-57e8-80a8-a5aea2018a22"
+      }
+    ]
+  }
+]
