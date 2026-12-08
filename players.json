@@ -1,5 +1,18 @@
 [
   {
+    "handle": "13RD",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "PH",
+    "accounts": [
+      {
+        "puuid": "54536b12-3b06-53a4-8f68-aee0caf00ad1"
+      }
+    ]
+  },
+  {
     "handle": "77even",
     "team": null,
     "teamCode": null,
@@ -425,6 +438,19 @@
     "accounts": [
       {
         "puuid": "a60e35e7-314b-5345-b83f-b813620be5cd"
+      }
+    ]
+  },
+  {
+    "handle": "banger",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "5a20a8e7-644d-5b93-8d07-eced89ee17a0"
       }
     ]
   },
@@ -1170,6 +1196,19 @@
     ]
   },
   {
+    "handle": "deLb",
+    "team": "Trace Esports",
+    "teamCode": "TE",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "ID",
+    "accounts": [
+      {
+        "puuid": "ef6cc5cd-61d0-5d39-bf16-22c59b6782f3"
+      }
+    ]
+  },
+  {
     "handle": "demon1",
     "team": null,
     "teamCode": null,
@@ -1244,6 +1283,19 @@
     "accounts": [
       {
         "puuid": "9e78ee06-8069-528e-a971-db198dfdfb1b"
+      }
+    ]
+  },
+  {
+    "handle": "dodonut",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "TH",
+    "accounts": [
+      {
+        "puuid": "1f56bd78-66f7-5171-857d-0c26a6d3558e"
       }
     ]
   },
@@ -1716,6 +1768,19 @@
     ]
   },
   {
+    "handle": "Francis",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "115fbb95-7677-53be-be7a-c79666f4e1a2"
+      }
+    ]
+  },
+  {
     "handle": "free1ng",
     "team": null,
     "teamCode": null,
@@ -1803,6 +1868,19 @@
     "accounts": [
       {
         "puuid": "200d285b-b573-5cf5-ad02-61481c7f9dcf"
+      }
+    ]
+  },
+  {
+    "handle": "glowstick",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "2e246b2e-70c0-525f-8813-d54868ad6071"
       }
     ]
   },
@@ -1959,6 +2037,19 @@
     "accounts": [
       {
         "puuid": "f6b46126-e9c6-5b5c-9023-f415bb793b6c"
+      }
+    ]
+  },
+  {
+    "handle": "hotsauzinho",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "PH",
+    "accounts": [
+      {
+        "puuid": "3525eb9c-2c1f-5ce9-ae11-65597eca2594"
       }
     ]
   },
@@ -2746,6 +2837,19 @@
     ]
   },
   {
+    "handle": "Laz",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "TH",
+    "accounts": [
+      {
+        "puuid": "09760f0a-79b0-59a2-99af-6bbae537b31c"
+      }
+    ]
+  },
+  {
     "handle": "leaf",
     "team": "G2 Esports",
     "teamCode": "G2",
@@ -2773,8 +2877,8 @@
   },
   {
     "handle": "Less",
-    "team": "MIBR",
-    "teamCode": "MIBR",
+    "team": null,
+    "teamCode": null,
     "region": "Americas",
     "baseRegion": "Americas",
     "countryCode": "BR",
@@ -3067,6 +3171,19 @@
     "accounts": [
       {
         "puuid": "55ab27c9-b5a6-5bcb-9b63-f39aac212cfd"
+      }
+    ]
+  },
+  {
+    "handle": "marky",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "PH",
+    "accounts": [
+      {
+        "puuid": "4c9fc37d-a2f5-5040-a156-bbb11b5a9ad7"
       }
     ]
   },
@@ -3532,6 +3649,19 @@
     ]
   },
   {
+    "handle": "NIZ",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "TH",
+    "accounts": [
+      {
+        "puuid": "e2bedb69-2e5e-5bbe-bd8f-c13eb637bf31"
+      }
+    ]
+  },
+  {
     "handle": "Noia",
     "team": null,
     "teamCode": null,
@@ -3783,14 +3913,27 @@
   },
   {
     "handle": "phc",
-    "team": null,
-    "teamCode": null,
+    "team": "MIBR",
+    "teamCode": "MIBR",
     "region": "Americas",
     "baseRegion": "Americas",
     "countryCode": "BR",
     "accounts": [
       {
         "puuid": "a3d7b466-c758-5a6a-872d-d64c1509de94"
+      }
+    ]
+  },
+  {
+    "handle": "Pkm",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "be069af1-6014-569e-bb9d-137dce55e68e"
       }
     ]
   },
@@ -3872,6 +4015,19 @@
     "accounts": [
       {
         "puuid": "e0f70503-7efa-5b74-9c5f-acc64a335bfd"
+      }
+    ]
+  },
+  {
+    "handle": "PTC",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "TH",
+    "accounts": [
+      {
+        "puuid": "275dc1c5-dfac-596c-ade5-ec1784a345d1"
       }
     ]
   },
@@ -4162,6 +4318,19 @@
     ]
   },
   {
+    "handle": "s9cred",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "IN",
+    "accounts": [
+      {
+        "puuid": "2a72a114-ab1a-59de-9add-9cef8a73bf1d"
+      }
+    ]
+  },
+  {
     "handle": "saadhak",
     "team": null,
     "teamCode": null,
@@ -4366,6 +4535,19 @@
     "accounts": [
       {
         "puuid": "e4920cf2-ab9b-541d-af5b-32936c3b2e4b"
+      }
+    ]
+  },
+  {
+    "handle": "shu",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "1c0ea951-7887-59ab-9a8b-1e480ea1769b"
       }
     ]
   },
@@ -4734,10 +4916,10 @@
     ]
   },
   {
-    "handle": "sunflower",
-    "team": null,
-    "teamCode": null,
-    "region": "EMEA",
+    "handle": "sunfloweR",
+    "team": "TYLOO",
+    "teamCode": "TYL",
+    "region": "China",
     "baseRegion": "EMEA",
     "countryCode": "UA",
     "accounts": [
@@ -4890,6 +5072,19 @@
     ]
   },
   {
+    "handle": "tesseractzin",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "PH",
+    "accounts": [
+      {
+        "puuid": "8b74c88f-9c9c-5a95-bad1-2c0c050deee1"
+      }
+    ]
+  },
+  {
     "handle": "tex",
     "team": null,
     "teamCode": null,
@@ -4899,6 +5094,19 @@
     "accounts": [
       {
         "puuid": "58cc434f-3b75-5546-845d-c97fd5104b65"
+      }
+    ]
+  },
+  {
+    "handle": "thyy",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "TH",
+    "accounts": [
+      {
+        "puuid": "bad1e61c-cf39-59a5-9944-fd8290dad867"
       }
     ]
   },
@@ -5163,6 +5371,19 @@
     ]
   },
   {
+    "handle": "vita",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "US",
+    "accounts": [
+      {
+        "puuid": "a312cb1d-d0e7-5804-8688-977e8df9df84"
+      }
+    ]
+  },
+  {
     "handle": "vora",
     "team": "100 Thieves",
     "teamCode": "100T",
@@ -5228,6 +5449,19 @@
     ]
   },
   {
+    "handle": "welyy",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "NO",
+    "accounts": [
+      {
+        "puuid": "ebb8d3ed-b85c-5141-b89f-84cad4b6a167"
+      }
+    ]
+  },
+  {
     "handle": "westside",
     "team": null,
     "teamCode": null,
@@ -5250,6 +5484,32 @@
     "accounts": [
       {
         "puuid": "09282f24-cbc2-59ff-98a3-2fadc4af5145"
+      }
+    ]
+  },
+  {
+    "handle": "whitecat",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "PH",
+    "accounts": [
+      {
+        "puuid": "92434354-e61c-5de9-9bcd-bac88dcf5500"
+      }
+    ]
+  },
+  {
+    "handle": "wildoreoo",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "PH",
+    "accounts": [
+      {
+        "puuid": "e618b090-072c-5764-8452-c56e926d1c96"
       }
     ]
   },
@@ -5432,6 +5692,19 @@
     "accounts": [
       {
         "puuid": "9f2464d6-807b-5cd8-a9b2-68667544a07f"
+      }
+    ]
+  },
+  {
+    "handle": "Xross",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "0b16779a-1574-54b6-bee5-4370ad4546fa"
       }
     ]
   },
@@ -5721,6 +5994,19 @@
     "accounts": [
       {
         "puuid": "e7ebdaa0-54ad-577d-9081-2f38c25173f2"
+      }
+    ]
+  },
+  {
+    "handle": "zynx",
+    "team": null,
+    "teamCode": null,
+    "region": "Pacific",
+    "baseRegion": "Pacific",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "9fbd7dd8-0cf7-5a68-81f3-a757983a365c"
       }
     ]
   },
