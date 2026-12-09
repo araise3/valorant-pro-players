@@ -2824,6 +2824,19 @@
     ]
   },
   {
+    "handle": "Kyu",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CA",
+    "accounts": [
+      {
+        "puuid": "24270250-a5e9-5583-a34c-1506590d8e31"
+      }
+    ]
+  },
+  {
     "handle": "Lar0k",
     "team": "BBL Esports",
     "teamCode": "BBL",
@@ -3645,6 +3658,19 @@
     "accounts": [
       {
         "puuid": "c7bf2fbd-9342-56c9-a59b-9fe442df7e77"
+      }
+    ]
+  },
+  {
+    "handle": "NiSMO",
+    "team": null,
+    "teamCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CA",
+    "accounts": [
+      {
+        "puuid": "82f497e4-4ac1-546e-be02-8ecfa7fbd602"
       }
     ]
   },
