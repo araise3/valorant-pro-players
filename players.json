@@ -2080,6 +2080,19 @@
     ]
   },
   {
+    "handle": "Haodong",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "c0a658fd-e75f-5a72-a634-24b3ca4acda9"
+      }
+    ]
+  },
+  {
     "handle": "happywei",
     "team": "Xi Lai Gaming",
     "teamCode": "XLG",
