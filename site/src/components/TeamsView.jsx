@@ -13,7 +13,7 @@ export function TeamsView({ teams, query }) {
       {teams.map((t) => (
         <Card key={t.code} size="sm" className="gap-3">
           <CardHeader className="flex items-center gap-3">
-            <TeamLogo code={t.code} />
+            <TeamLogo code={t.code} size="lg" />
             <div className="grid min-w-0 flex-1 gap-0.5">
               <CardTitle className="truncate" title={t.name}>{t.name}</CardTitle>
               <CardDescription>{t.region}</CardDescription>

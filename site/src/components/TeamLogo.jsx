@@ -1,40 +1,32 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import ratios from "@/lib/logo-ratios.json";
+import sizes from "@/lib/logo-sizes.json";
 
-// Team logos are marks of different shapes (wide wordmarks like NRG's 4:1, tall crests like FUT's),
-// so they're always shown whole: object-contain, no rounding or clipping. Their size is known
-// before the image loads (logo-ratios.json), so the text next to them never moves.
-// inline: 16px tall, as wide as the logo needs up to 40px (list rows). Otherwise a 40px box (cards).
-export function TeamLogo({ code, inline = false, className }) {
+// Team logo, sized optically (scripts/normalize-logos.py, Sanity's "logo soup" method) so a
+// 4:1 wordmark and a tall crest look equally big, and centered in a slot of fixed width so
+// the team names next to it line up. The size is known before the image loads.
+// size "sm": table cells (base 18px in a 36×24 slot). "lg": team cards (base 30px in 48×40).
+const SLOTS = {
+  sm: { base: 18, w: 36, h: 24, className: "h-6 w-9" },
+  lg: { base: 30, w: 48, h: 40, className: "h-10 w-12" },
+};
+
+export function TeamLogo({ code, size = "sm", className }) {
   const [failed, setFailed] = useState(false);
   if (!code) return null;
   const key = code.toLowerCase();
-  const src = `/images/teams/${key}.png`;
-
-  if (inline) {
-    const width = Math.min(40, Math.round(16 * (ratios[key] || 1)));
-    if (failed) return <span aria-hidden="true" className={cn("h-4 shrink-0", className)} style={{ width }} />;
-    return (
-      <img
-        src={src}
-        alt=""
-        aria-hidden="true"
-        width={width}
-        height={16}
-        onError={() => setFailed(true)}
-        className={cn("h-4 shrink-0 object-contain", className)}
-        style={{ width }}
-      />
-    );
-  }
+  const slot = SLOTS[size];
+  const [kw, kh] = sizes[key] || [1, 1];
+  let w = kw * slot.base;
+  let h = kh * slot.base;
+  const fit = Math.min(1, slot.w / w, slot.h / h); // never overflow the slot
+  w = Math.round(w * fit);
+  h = Math.round(h * fit);
 
   return (
-    <span aria-hidden="true" className={cn("inline-flex size-10 shrink-0 items-center justify-center", className)}>
-      {failed ? (
-        <span className="text-[10px] font-semibold text-muted-foreground">{code}</span>
-      ) : (
-        <img src={src} alt="" onError={() => setFailed(true)} className="max-h-full max-w-full object-contain" />
+    <span aria-hidden="true" className={cn("inline-flex shrink-0 items-center justify-center", slot.className, className)}>
+      {!failed && (
+        <img src={`/images/teams/${key}.png`} alt="" width={w} height={h} onError={() => setFailed(true)} style={{ width: w, height: h }} />
       )}
     </span>
   );

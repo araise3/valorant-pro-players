@@ -1,10 +1,9 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRightIcon, GlobeIcon, ListIcon, SearchIcon, SearchXIcon, UsersIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
-import { ItemGroup, ItemSeparator } from "@/components/ui/item";
 import { Kbd } from "@/components/ui/kbd";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -16,11 +15,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CountryPicker } from "@/components/CountryPicker";
 import { Pager } from "@/components/Pager";
-import { PlayerRow } from "@/components/PlayerRow";
+import { PlayersTable, sortPlayers } from "@/components/PlayersTable";
 import { TeamsView } from "@/components/TeamsView";
 import { REGIONS, countriesOf, filterPlayers, prepare, teamsOf } from "@/lib/players";
 
-const PAGE_SIZE = 40;
+const PAGE_SIZE = 50;
 const REPO = "https://github.com/araise3/valorant-pro-players";
 const SUGGEST = `${REPO}/issues/new/choose`;
 
@@ -38,7 +37,7 @@ function initialParams() {
 function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/80 pt-[env(safe-area-inset-top)] backdrop-blur supports-backdrop-filter:bg-background/60">
-      <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-3 sm:px-6">
         <a href="/" className="flex items-center gap-2 font-heading font-semibold">
           <img src="/favicon.svg" alt="" className="size-6" />
           Pro Trackers
@@ -59,17 +58,21 @@ function SiteHeader() {
   );
 }
 
+// Same height as the table: a 40px header row, then 48px rows.
 function LoadingRows() {
-  return Array.from({ length: 8 }, (_, i) => (
-    <div key={i} className="flex items-center gap-3 border-b px-4 py-3 last:border-b-0">
-      <Skeleton className="h-3.75 w-5" />
-      <div className="flex-1 space-y-1.5">
-        <Skeleton className="h-4 w-28" />
-        <Skeleton className="h-3 w-40" />
-      </div>
-      <Skeleton className="h-7 w-32" />
+  return (
+    <div>
+      <div className="h-10 border-b" />
+      {Array.from({ length: 10 }, (_, i) => (
+        <div key={i} className="flex h-12 items-center gap-4 border-b px-3 last:border-b-0 sm:px-4">
+          <Skeleton className="h-4 w-28" />
+          <Skeleton className="h-4 w-32 max-sm:hidden" />
+          <Skeleton className="h-4 w-36" />
+          <Skeleton className="ml-auto h-7 w-14 sm:w-32" />
+        </div>
+      ))}
     </div>
-  ));
+  );
 }
 
 function NoResults({ term }) {
@@ -99,6 +102,7 @@ export default function App() {
   const [country, setCountry] = useState(init.country);
   const [partnersOnly, setPartnersOnly] = useState(false);
   const [page, setPage] = useState(1);
+  const [sort, setSort] = useState(null); // null = best match / partner players first; else { key, dir }
   const search = useRef(null);
   const listTop = useRef(null);
 
@@ -136,11 +140,14 @@ export default function App() {
     set("view", view === "teams" ? "teams" : "");
     history.replaceState(null, "", u);
     setPage(1);
-  }, [query, region, country, partnersOnly, view]);
+  }, [query, region, country, partnersOnly, view, sort]);
 
   const players = data?.players || [];
   const filters = { query, region, country, partnersOnly };
-  const results = useMemo(() => filterPlayers(players, filters), [players, query, region, country, partnersOnly]); // eslint-disable-line react-hooks/exhaustive-deps
+  const results = useMemo(() => sortPlayers(filterPlayers(players, filters), sort), [players, query, region, country, partnersOnly, sort]); // eslint-disable-line react-hooks/exhaustive-deps
+  // header click: ascending, then descending, then back to the default order
+  const onSort = (key) =>
+    setSort((s) => (s?.key !== key ? { key, dir: "asc" } : s.dir === "asc" ? { key, dir: "desc" } : null));
   const teams = useMemo(() => teamsOf(players, filters), [players, query, region, country]); // eslint-disable-line react-hooks/exhaustive-deps
   const countries = useMemo(() => countriesOf(players), [players]);
   const stats = useMemo(
@@ -163,7 +170,7 @@ export default function App() {
   return (
     <TooltipProvider>
       <SiteHeader />
-      <main className="mx-auto max-w-5xl px-4 pt-10 pb-[calc(4rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-14">
+      <main className="mx-auto max-w-5xl px-3 pt-10 pb-[calc(4rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-14">
         <section className="mb-8">
           <h1 className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Find any pro's real tracker.gg</h1>
           <p className="mt-3 max-w-[60ch] text-muted-foreground text-pretty">
@@ -267,14 +274,7 @@ export default function App() {
                 ) : results.length === 0 ? (
                   <NoResults term={term} />
                 ) : (
-                  <ItemGroup className="gap-0 has-data-[size=sm]:gap-0">
-                    {pageRows.map((p, i) => (
-                      <Fragment key={p.handle}>
-                        {i > 0 && <ItemSeparator className="my-0" />}
-                        <PlayerRow player={p} showRegion={!region} />
-                      </Fragment>
-                    ))}
-                  </ItemGroup>
+                  <PlayersTable players={pageRows} sort={sort} onSort={onSort} />
                 )}
               </CardContent>
               {pageCount > 1 && (
