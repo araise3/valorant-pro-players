@@ -5,6 +5,52 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* No focus outlines or rings anywhere, after mouse or keyboard (the owner's call). The focus
+   ring/border classes were also removed from src/components/ui; re-check after `shadcn add`.
+   Keyboard focus shows as a background tint instead: src/main.jsx sets html[data-input] to
+   "keyboard" or "mouse" from the last input, so clicks never tint. */
+*, *:focus, *:focus-visible {
+  outline: none !important;
+}
+
+/* Strong ease-out for anything entering or pressed (menus, popovers, press feedback). */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Phone basics: no grey flash on tap, no 300ms tap delay, no text selection on long-press of a
+   control, no font inflation in landscape, and content kept clear of the notch in landscape. */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+:is(a, button, [role="button"], [role="tab"], [role="combobox"], [role="switch"], label) {
+  touch-action: manipulation;
+}
+:is(button, [role="button"], [role="tab"], [role="combobox"], [role="switch"], [data-slot="badge"], [data-slot="kbd"]) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Reduced motion: menus and popovers only fade, no zoom or slide. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    --tw-enter-scale: 1 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
+    --tw-exit-translate-x: 0 !important;
+    --tw-exit-translate-y: 0 !important;
+  }
+}
+[data-input="keyboard"] :is(a, button, input):not([role="switch"]):focus-visible {
+  background-color: var(--muted);
+}
+
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Geist Variable', sans-serif;

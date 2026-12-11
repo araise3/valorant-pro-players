@@ -3,8 +3,20 @@ export const REGIONS = ["Americas", "EMEA", "Pacific", "China"];
 // accents dropped, case-insensitive (same folding as the repo's handle check)
 export const fold = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLocaleLowerCase("en");
 
+const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+export function countryName(code) {
+  if (!code) return "Unknown country";
+  try { return regionNames.of(code.toUpperCase()) || code.toUpperCase(); } catch { return code.toUpperCase(); }
+}
+
 export const prepare = (players) =>
-  players.map((p) => ({ ...p, _handle: fold(p.handle), _team: fold(p.team), _code: fold(p.teamCode) }));
+  players.map((p) => ({
+    ...p,
+    countryCode: p.countryCode ? p.countryCode.toUpperCase() : null,
+    _handle: fold(p.handle),
+    _team: fold(p.team),
+    _code: fold(p.teamCode),
+  }));
 
 // lower is better; null = no match
 function score(p, term) {
@@ -19,15 +31,44 @@ function score(p, term) {
 }
 
 // Best match first; with no search, VCT partner players first, then by handle.
-export function filterPlayers(players, { query, region, partnersOnly }) {
+export function filterPlayers(players, { query, region, country, partnersOnly }) {
   const term = fold(query.trim());
   const out = [];
   for (const p of players) {
     if (region && p.region !== region) continue;
+    if (country && p.countryCode !== country) continue;
     if (partnersOnly && !p.teamCode) continue;
     const s = score(p, term);
     if (s != null) out.push([s, p]);
   }
   out.sort((a, b) => a[0] - b[0] || (term ? 0 : !a[1].teamCode - !b[1].teamCode) || a[1]._handle.localeCompare(b[1]._handle));
   return out.map((x) => x[1]);
+}
+
+// VCT partner teams with their players, by region then name. A search matches the team or any player.
+export function teamsOf(players, { query, region, country }) {
+  const term = fold(query.trim());
+  const byCode = new Map();
+  for (const p of players) {
+    if (!p.teamCode) continue;
+    if (!byCode.has(p.teamCode)) byCode.set(p.teamCode, { code: p.teamCode, name: p.team, region: p.region, players: [] });
+    byCode.get(p.teamCode).players.push(p);
+  }
+  const teams = [];
+  for (const t of byCode.values()) {
+    if (region && t.region !== region) continue;
+    if (country) t.players = t.players.filter((p) => p.countryCode === country);
+    if (!t.players.length) continue;
+    if (term && !fold(t.name).includes(term) && fold(t.code) !== term && !t.players.some((p) => p._handle.includes(term))) continue;
+    t.players.sort((a, b) => a._handle.localeCompare(b._handle));
+    teams.push(t);
+  }
+  return teams.sort((a, b) => REGIONS.indexOf(a.region) - REGIONS.indexOf(b.region) || a.name.localeCompare(b.name));
+}
+
+// [{ code, name, count }] for the country picker, most players first
+export function countriesOf(players) {
+  const counts = new Map();
+  for (const p of players) if (p.countryCode) counts.set(p.countryCode, (counts.get(p.countryCode) || 0) + 1);
+  return [...counts].map(([code, count]) => ({ code, name: countryName(code), count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }

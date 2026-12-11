@@ -1,187 +1,309 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import { SearchIcon, SearchXIcon } from "lucide-react";
+import { ArrowUpRightIcon, GlobeIcon, ListIcon, SearchIcon, SearchXIcon, UsersIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { ItemGroup, ItemSeparator } from "@/components/ui/item";
 import { Kbd } from "@/components/ui/kbd";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { Toaster } from "@/components/ui/sonner";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { CountryPicker } from "@/components/CountryPicker";
+import { Pager } from "@/components/Pager";
 import { PlayerRow } from "@/components/PlayerRow";
-import { REGIONS, filterPlayers, prepare } from "@/lib/players";
+import { TeamsView } from "@/components/TeamsView";
+import { REGIONS, countriesOf, filterPlayers, prepare, teamsOf } from "@/lib/players";
 
-const PAGE = 60;
+const PAGE_SIZE = 40;
 const REPO = "https://github.com/araise3/valorant-pro-players";
+const SUGGEST = `${REPO}/issues/new/choose`;
 
 function initialParams() {
   const p = new URLSearchParams(location.search);
   const region = p.get("region");
-  return { query: p.get("q") || "", region: REGIONS.includes(region) ? region : "" };
+  return {
+    query: p.get("q") || "",
+    region: REGIONS.includes(region) ? region : "",
+    country: /^[A-Z]{2}$/.test(p.get("country") || "") ? p.get("country") : "",
+    view: p.get("view") === "teams" ? "teams" : "players",
+  };
+}
+
+function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-40 border-b bg-background/80 pt-[env(safe-area-inset-top)] backdrop-blur supports-backdrop-filter:bg-background/60">
+      <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4 sm:px-6">
+        <a href="/" className="flex items-center gap-2 font-heading font-semibold">
+          <img src="/favicon.svg" alt="" className="size-6" />
+          Pro Trackers
+        </a>
+        <div className="ml-auto flex items-center gap-1">
+          <Button variant="ghost" size="sm" asChild>
+            <a href={REPO}>
+              GitHub
+              <ArrowUpRightIcon className="text-muted-foreground" />
+            </a>
+          </Button>
+          <Button size="sm" asChild>
+            <a href={SUGGEST}>Suggest a pro</a>
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function LoadingRows() {
+  return Array.from({ length: 8 }, (_, i) => (
+    <div key={i} className="flex items-center gap-3 border-b px-4 py-3 last:border-b-0">
+      <Skeleton className="h-3.75 w-5" />
+      <div className="flex-1 space-y-1.5">
+        <Skeleton className="h-4 w-28" />
+        <Skeleton className="h-3 w-40" />
+      </div>
+      <Skeleton className="h-7 w-32" />
+    </div>
+  ));
+}
+
+function NoResults({ term }) {
+  return (
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia variant="icon"><SearchXIcon /></EmptyMedia>
+        <EmptyTitle>{term ? `No pro matching “${term}”` : "No pros in this filter"}</EmptyTitle>
+        <EmptyDescription>They may not be in the list yet. Know their account? Add it on GitHub.</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <Button variant="outline" size="sm" asChild>
+          <a href={SUGGEST}>Suggest a pro</a>
+        </Button>
+      </EmptyContent>
+    </Empty>
+  );
 }
 
 export default function App() {
-  const [players, setPlayers] = useState(null);
-  const [version, setVersion] = useState(null);
+  const init = useMemo(initialParams, []);
+  const [data, setData] = useState(null); // { players, version }
   const [error, setError] = useState(false);
-  const [query, setQuery] = useState(() => initialParams().query);
-  const [region, setRegion] = useState(() => initialParams().region);
+  const [view, setView] = useState(init.view);
+  const [query, setQuery] = useState(init.query);
+  const [region, setRegion] = useState(init.region);
+  const [country, setCountry] = useState(init.country);
   const [partnersOnly, setPartnersOnly] = useState(false);
-  const [shown, setShown] = useState(PAGE);
+  const [page, setPage] = useState(1);
   const search = useRef(null);
+  const listTop = useRef(null);
 
   useEffect(() => {
     fetch("/api/players")
       .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then((body) => { setPlayers(prepare(body.players)); setVersion(body.version); })
+      .then((body) => setData({ players: prepare(body.players), version: body.version }))
       .catch(() => setError(true));
   }, []);
 
-  // "/" focuses the search, Escape clears it
+  // Focus the search on load with a mouse and keyboard only: on a phone it would open the keyboard over the page.
+  useEffect(() => {
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) search.current?.focus();
+  }, []);
+
+  // "/" focuses the search
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === "/" && document.activeElement !== search.current) { e.preventDefault(); search.current?.focus(); search.current?.select(); }
+      if (e.key !== "/" || e.target.closest?.("input, textarea, [contenteditable]")) return;
+      e.preventDefault();
+      search.current?.focus();
+      search.current?.select();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  // keep the search shareable as ?q=&region=
+  // keep filters shareable in the URL; any filter change goes back to page 1
   useEffect(() => {
     const u = new URL(location.href);
-    query.trim() ? u.searchParams.set("q", query.trim()) : u.searchParams.delete("q");
-    region ? u.searchParams.set("region", region) : u.searchParams.delete("region");
+    const set = (k, v) => (v ? u.searchParams.set(k, v) : u.searchParams.delete(k));
+    set("q", query.trim());
+    set("region", region);
+    set("country", country);
+    set("view", view === "teams" ? "teams" : "");
     history.replaceState(null, "", u);
-    setShown(PAGE);
-  }, [query, region, partnersOnly]);
+    setPage(1);
+  }, [query, region, country, partnersOnly, view]);
 
-  const results = useMemo(() => (players ? filterPlayers(players, { query, region, partnersOnly }) : []), [players, query, region, partnersOnly]);
+  const players = data?.players || [];
+  const filters = { query, region, country, partnersOnly };
+  const results = useMemo(() => filterPlayers(players, filters), [players, query, region, country, partnersOnly]); // eslint-disable-line react-hooks/exhaustive-deps
+  const teams = useMemo(() => teamsOf(players, filters), [players, query, region, country]); // eslint-disable-line react-hooks/exhaustive-deps
+  const countries = useMemo(() => countriesOf(players), [players]);
+  const stats = useMemo(
+    () => ({
+      accounts: players.reduce((n, p) => n + (p.accounts?.length || 0), 0),
+      teams: new Set(players.map((p) => p.teamCode).filter(Boolean)).size,
+    }),
+    [players],
+  );
+
   const term = query.trim();
+  const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
+  const pageRows = results.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  // New page: jump (no smooth scroll, paging is frequent) back to the top of the list if it's scrolled out of view.
+  const changePage = (n) => {
+    setPage(n);
+    if (listTop.current && listTop.current.getBoundingClientRect().top < 0) listTop.current.scrollIntoView({ block: "start" });
+  };
 
   return (
     <TooltipProvider>
-      <main className="mx-auto max-w-3xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16">
-        <header className="mb-8">
-          <h1 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">Pro Trackers</h1>
-          <p className="mt-2 max-w-prose text-muted-foreground">
-            The real tracker.gg profiles of {players ? players.length : "VALORANT"} pros. Every account is matched to the player, so you
-            won't end up on a fan who borrowed their name.
+      <SiteHeader />
+      <main className="mx-auto max-w-5xl px-4 pt-10 pb-[calc(4rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-14">
+        <section className="mb-8">
+          <h1 className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Find any pro's real tracker.gg</h1>
+          <p className="mt-3 max-w-[60ch] text-muted-foreground text-pretty">
+            Fans often play under their favorite pro's name. Every account here is matched to the player, so the link takes you to
+            the real one.
           </p>
-        </header>
-
-        <div className="flex flex-col gap-3">
-          <InputGroup className="h-11">
-            <InputGroupAddon>
-              <SearchIcon />
-            </InputGroupAddon>
-            <InputGroupInput
-              ref={search}
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Escape") setQuery(""); }}
-              placeholder="Search a pro or team"
-              aria-label="Search pros or teams"
-              autoComplete="off"
-              spellCheck={false}
-              autoFocus
-              className="text-base"
-            />
-            {!query && (
-              <InputGroupAddon align="inline-end">
-                <Kbd>/</Kbd>
-              </InputGroupAddon>
-            )}
-          </InputGroup>
-
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <ToggleGroup
-              type="single"
-              variant="outline"
-              size="sm"
-              value={region || "all"}
-              onValueChange={(v) => v && setRegion(v === "all" ? "" : v)}
-              aria-label="Region"
-            >
-              <ToggleGroupItem value="all">All</ToggleGroupItem>
-              {REGIONS.map((r) => (
-                <ToggleGroupItem key={r} value={r}>{r}</ToggleGroupItem>
+          {data ? (
+            <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {[
+                [players.length, "pros"],
+                [stats.accounts, "accounts"],
+                [stats.teams, "partner teams"],
+              ].map(([n, label]) => (
+                <div key={label} className="flex items-baseline gap-1.5">
+                  <dt className="sr-only">{label}</dt>
+                  <dd className="font-semibold tabular-nums">{n}</dd>
+                  <span className="text-muted-foreground" aria-hidden="true">{label}</span>
+                </div>
               ))}
-            </ToggleGroup>
-            <div className="flex items-center gap-2">
-              <Switch id="partners" checked={partnersOnly} onCheckedChange={setPartnersOnly} />
-              <Label htmlFor="partners" className="text-muted-foreground">VCT partner teams only</Label>
+            </dl>
+          ) : (
+            <Skeleton className="mt-5 h-5 w-72" />
+          )}
+        </section>
+
+        <Tabs value={view} onValueChange={setView} className="gap-4">
+          <div ref={listTop} className="flex scroll-mt-20 flex-col gap-3">
+            <InputGroup className="h-11 bg-card">
+              <InputGroupAddon>
+                <SearchIcon />
+              </InputGroupAddon>
+              <InputGroupInput
+                ref={search}
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Escape") setQuery(""); }}
+                placeholder={view === "teams" ? "Search a team or pro" : "Search a pro or team"}
+                aria-label="Search pros or teams"
+                autoComplete="off"
+                spellCheck={false}
+                className="text-base"
+              />
+              <InputGroupAddon align="inline-end">
+                {query ? (
+                  <InputGroupButton size="xs" onClick={() => { setQuery(""); search.current?.focus(); }}>Clear</InputGroupButton>
+                ) : (
+                  <Kbd className="max-sm:hidden">/</Kbd>
+                )}
+              </InputGroupAddon>
+            </InputGroup>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <TabsList>
+                <TabsTrigger value="players"><ListIcon />Players</TabsTrigger>
+                <TabsTrigger value="teams"><UsersIcon />Teams</TabsTrigger>
+              </TabsList>
+              <Separator orientation="vertical" className="mx-1 h-5! max-sm:hidden" />
+              <Select value={region || "all"} onValueChange={(v) => setRegion(v === "all" ? "" : v)}>
+                <SelectTrigger className="w-[calc(50%-0.25rem)] text-left sm:w-40 *:data-[slot=select-value]:flex-1" aria-label="Region">
+                  <GlobeIcon className="text-muted-foreground" />
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent position="popper" align="start">
+                  <SelectGroup>
+                    <SelectItem value="all">All regions</SelectItem>
+                    {REGIONS.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+              <div className="w-[calc(50%-0.25rem)] sm:w-auto">
+                <CountryPicker countries={countries} value={country} onChange={setCountry} />
+              </div>
+              {view === "players" && (
+                <div className="flex items-center gap-2 sm:ml-auto">
+                  <Switch id="partners" checked={partnersOnly} onCheckedChange={setPartnersOnly} />
+                  <Label htmlFor="partners" className="font-normal text-muted-foreground">Partner teams only</Label>
+                </div>
+              )}
             </div>
           </div>
-        </div>
 
-        <p className="mt-6 mb-2 h-5 text-sm text-muted-foreground" aria-live="polite">
-          {players && results.length > 0 && `${results.length} ${results.length === 1 ? "pro" : "pros"}${term ? ` matching “${term}”` : ""}`}
-        </p>
+          <TabsContent value="players">
+            <Card className="gap-0 py-0">
+              <CardHeader className="flex items-center justify-between border-b py-3 [.border-b]:pb-3">
+                <CardDescription aria-live="polite">
+                  {!data ? "Loading players…" : results.length === 0 ? "No matches" : `${results.length} ${results.length === 1 ? "pro" : "pros"}${term ? ` matching “${term}”` : ""}`}
+                </CardDescription>
+                {pageCount > 1 && <CardDescription className="tabular-nums">Page {page} of {pageCount}</CardDescription>}
+              </CardHeader>
+              <CardContent className="px-0">
+                {error ? (
+                  <Empty>
+                    <EmptyHeader>
+                      <EmptyTitle>Couldn't load the player list</EmptyTitle>
+                      <EmptyDescription>Reload the page to try again.</EmptyDescription>
+                    </EmptyHeader>
+                  </Empty>
+                ) : !data ? (
+                  <LoadingRows />
+                ) : results.length === 0 ? (
+                  <NoResults term={term} />
+                ) : (
+                  <ItemGroup className="gap-0 has-data-[size=sm]:gap-0">
+                    {pageRows.map((p, i) => (
+                      <Fragment key={p.handle}>
+                        {i > 0 && <ItemSeparator className="my-0" />}
+                        <PlayerRow player={p} showRegion={!region} />
+                      </Fragment>
+                    ))}
+                  </ItemGroup>
+                )}
+              </CardContent>
+              {pageCount > 1 && (
+                <CardFooter className="justify-center border-t py-3 [.border-t]:pt-3">
+                  <Pager page={page} total={pageCount} onChange={changePage} />
+                </CardFooter>
+              )}
+            </Card>
+          </TabsContent>
 
-        {error ? (
-          <Empty className="border">
-            <EmptyHeader>
-              <EmptyTitle>Couldn't load the player list</EmptyTitle>
-              <EmptyDescription>Reload the page to try again.</EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        ) : !players ? (
-          <div className="overflow-hidden rounded-lg border">
-            {Array.from({ length: 8 }, (_, i) => (
-              <div key={i} className="flex items-center gap-3 border-b px-3 py-3 last:border-b-0">
-                <Skeleton className="h-3.75 w-5" />
-                <div className="flex-1 space-y-1.5">
-                  <Skeleton className="h-4 w-28" />
-                  <Skeleton className="h-3 w-40" />
-                </div>
-                <Skeleton className="h-8 w-28" />
+          <TabsContent value="teams">
+            {!data ? (
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {Array.from({ length: 6 }, (_, i) => <Skeleton key={i} className="h-64 rounded-xl" />)}
               </div>
-            ))}
-          </div>
-        ) : results.length === 0 ? (
-          <Empty className="border">
-            <EmptyHeader>
-              <EmptyMedia variant="icon"><SearchXIcon /></EmptyMedia>
-              <EmptyTitle>{term ? `No pro matching “${term}”` : "No pros in this filter"}</EmptyTitle>
-              <EmptyDescription>They may not be in the list yet. Know their account? Add it on GitHub.</EmptyDescription>
-            </EmptyHeader>
-            <EmptyContent>
-              <Button variant="outline" size="sm" asChild>
-                <a href={`${REPO}/issues/new/choose`}>Suggest a pro</a>
-              </Button>
-            </EmptyContent>
-          </Empty>
-        ) : (
-          <>
-            <ItemGroup className="gap-0 overflow-hidden rounded-lg border bg-card has-data-[size=sm]:gap-0">
-              {results.slice(0, shown).map((p, i) => (
-                <Fragment key={p.handle}>
-                  {i > 0 && <ItemSeparator className="my-0" />}
-                  <PlayerRow player={p} />
-                </Fragment>
-              ))}
-            </ItemGroup>
-            {results.length > shown && (
-              <Button variant="outline" className="mt-3 w-full" onClick={() => setShown((n) => n + PAGE)}>
-                Show {Math.min(PAGE, results.length - shown)} more of {results.length - shown}
-              </Button>
+            ) : teams.length === 0 ? (
+              <Card><NoResults term={term} /></Card>
+            ) : (
+              <TeamsView teams={teams} query={query} />
             )}
-          </>
-        )}
+          </TabsContent>
+        </Tabs>
 
-        <footer className="mt-12 space-y-1.5 text-sm text-muted-foreground">
-          <p>
-            Missing a pro, or an account that isn't theirs?{" "}
-            <a className="text-foreground underline" href={`${REPO}/issues/new/choose`}>Tell us on GitHub</a>.
-          </p>
+        <Separator className="mt-14 mb-6" />
+        <footer className="grid max-w-[65ch] gap-1.5 text-sm text-muted-foreground text-pretty">
           <p>Some profiles are private on tracker.gg until the player makes them public there. Riot IDs change, so links always look up the current one.</p>
           <p>
-            Data: <a className="text-foreground underline" href={REPO}>valorant-pro-players</a> (CC BY 4.0){version && `, release ${version}`}. Not
-            affiliated with Riot Games or Tracker Network.
+            Data: <a className="text-foreground underline" href={REPO}>valorant-pro-players</a> (CC BY 4.0). Not affiliated with Riot
+            Games or Tracker Network.
           </p>
         </footer>
       </main>

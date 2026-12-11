@@ -11,7 +11,12 @@ const LIVE = "https://valorant-pro-trackers.araise197.workers.dev";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
-  build: { outDir: "dist", emptyOutDir: true },
+  build: {
+    outDir: "dist",
+    emptyOutDir: true,
+    // flag-icons' SVGs stay separate files (fetched per flag shown) instead of inlined into the CSS
+    assetsInlineLimit: (file) => (file.includes("flag-icons") ? false : undefined),
+  },
   server: {
     proxy: {
       "/api": { target: LIVE, changeOrigin: true },
