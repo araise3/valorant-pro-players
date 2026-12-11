@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pro Trackers: VALORANT pro tracker.gg profiles</title>
+  <meta name="description" content="Find the real tracker.gg profile of any VALORANT pro. Every account is matched to the player, so you don't land on a fan using their name.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Pro Trackers</h1>
+      <p class="lede">The real tracker.gg profiles of <span id="count">VALORANT</span> pros. Every account is matched to the player, so you won't end up on a fan who borrowed their name.</p>
+    </header>
+
+    <div class="controls">
+      <label class="search">
+        <span class="visually-hidden">Search pros or teams</span>
+        <input id="q" type="search" placeholder="Search a pro or team" autocomplete="off" spellcheck="false" autofocus>
+        <kbd>/</kbd>
+      </label>
+      <div class="filters" role="group" aria-label="Region">
+        <button type="button" data-region="" aria-pressed="true">All</button>
+        <button type="button" data-region="Americas" aria-pressed="false">Americas</button>
+        <button type="button" data-region="EMEA" aria-pressed="false">EMEA</button>
+        <button type="button" data-region="Pacific" aria-pressed="false">Pacific</button>
+        <button type="button" data-region="China" aria-pressed="false">China</button>
+      </div>
+      <label class="toggle"><input id="partners" type="checkbox"> VCT partner teams only</label>
+    </div>
+
+    <p id="status" class="status" aria-live="polite">Loading players…</p>
+    <ol id="list" class="list"></ol>
+
+    <footer>
+      <p>Missing a pro, or an account that isn't theirs? <a href="https://github.com/araise3/valorant-pro-players/issues/new/choose">Tell us on GitHub</a>.</p>
+      <p>Some profiles are private on tracker.gg until the player makes them public there. Riot IDs change, so links always look up the current one.</p>
+      <p>Data: <a href="https://github.com/araise3/valorant-pro-players">valorant-pro-players</a> (CC BY 4.0)<span id="version"></span>. Not affiliated with Riot Games or Tracker Network.</p>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
