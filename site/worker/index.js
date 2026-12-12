@@ -13,7 +13,7 @@
 
 import bundled from "../../players.json";
 
-const RELEASE_URL = "https://github.com/araise3/valorant-pro-players/releases/latest/download/pro-players.json";
+const RELEASE_URL = "https://github.com/araise3/prodex/releases/latest/download/pro-players.json";
 const ACCOUNT_API = "https://vlravg.com/api/account-by-puuid/";
 const CACHE_SECONDS = 600;
 const PUUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;

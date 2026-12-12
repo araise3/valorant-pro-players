@@ -1,20 +1,73 @@
-# VALORANT pro players
+<div align="center">
 
-A community-maintained list of VALORANT pro players and the PUUIDs of their
-accounts: 416 players and 422 accounts at the first release. Each player has a team when
-they are on a VCT partnered roster, a VCT region and a country.
+<img src="site/public/favicon.svg" width="72" height="72" alt="">
 
-It started as the pro search index of [vlravg](https://github.com/araise3/vlravg).
+# prodex
 
-## Download
+**The open index of VALORANT pro accounts.**<br>
+Every known account of every listed pro, matched to the player by PUUID, so you always find the real one.
 
-Every change gets a dated release. These links always point to the newest one:
+[![Pros](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2Faraise3%2Fprodex%2Freleases%2Flatest%2Fdownload%2Fpro-players.json&query=%24.playerCount&label=pros&style=flat-square&labelColor=1b1b1f&color=ff4655)](https://github.com/araise3/prodex/releases/latest)
+[![Accounts](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2Faraise3%2Fprodex%2Freleases%2Flatest%2Fdownload%2Fpro-players.json&query=%24.accountCount&label=accounts&style=flat-square&labelColor=1b1b1f&color=ff4655)](https://github.com/araise3/prodex/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/araise3/prodex?label=release&style=flat-square&labelColor=1b1b1f&color=3f3f46)](https://github.com/araise3/prodex/releases)
+[![Check](https://img.shields.io/github/actions/workflow/status/araise3/prodex/check.yml?branch=main&label=check&style=flat-square&labelColor=1b1b1f)](https://github.com/araise3/prodex/actions/workflows/check.yml)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-3f3f46?style=flat-square&labelColor=1b1b1f)](LICENSE)
 
-- JSON: https://github.com/araise3/valorant-pro-players/releases/latest/download/pro-players.json
-- CSV: https://github.com/araise3/valorant-pro-players/releases/latest/download/pro-players.csv
+[**Open Pro Trackers**](https://valorant-pro-trackers.araise197.workers.dev) &nbsp;·&nbsp;
+[Download JSON](https://github.com/araise3/prodex/releases/latest/download/pro-players.json) &nbsp;·&nbsp;
+[Download CSV](https://github.com/araise3/prodex/releases/latest/download/pro-players.csv) &nbsp;·&nbsp;
+[Suggest a pro](https://github.com/araise3/prodex/issues/new?template=add-player.yml)
 
-Older versions and a list of what changed in each are on the
-[releases page](https://github.com/araise3/valorant-pro-players/releases).
+<br>
+
+<a href="https://valorant-pro-trackers.araise197.workers.dev">
+  <img src=".github/assets/site.png" width="860" alt="Pro Trackers: a searchable table of VALORANT pros with country, team, region, peak RR and a tracker.gg button for each">
+</a>
+
+</div>
+
+<br>
+
+## Why
+
+Fans often play under their favorite pro's name, so searching a handle on tracker.gg rarely lands
+on the real account. prodex keeps the accounts that actually belong to each pro, by PUUID: the one
+account identifier that never changes, even when the player renames.
+
+- **Every account**, not just the main: alts are listed in order, main first.
+- **Team, region and country** for each pro, with teams for VCT partner players.
+- **Dated releases** in JSON and CSV, with a change list for each.
+- **Checked on every change**: a CI check validates and formats the list, so the files stay clean.
+
+## Quick start
+
+The latest release always lives at the same URL.
+
+```sh
+curl -L https://github.com/araise3/prodex/releases/latest/download/pro-players.json -o pro-players.json
+```
+
+```js
+const res = await fetch("https://github.com/araise3/prodex/releases/latest/download/pro-players.json");
+const { version, players } = await res.json();
+
+const aspas = players.find((p) => p.handle === "aspas");
+console.log(version, aspas.team, aspas.accounts[0].puuid);
+```
+
+To turn a PUUID into the account's current Riot ID (`Name#TAG`), use any service that resolves
+accounts, for example the [HenrikDev API](https://docs.henrikdev.xyz).
+
+## Downloads
+
+| File | What's in it |
+| :--- | :--- |
+| [`pro-players.json`](https://github.com/araise3/prodex/releases/latest/download/pro-players.json) | The full list, wrapped with `version`, `playerCount`, `accountCount` and `partnerPlayerCount`. |
+| [`pro-players.csv`](https://github.com/araise3/prodex/releases/latest/download/pro-players.csv) | One row per account. `account_index` 0 is the player's main. |
+
+Every change to the list publishes a release named after its date (`v2026.12.05`, then
+`v2026.12.05.2` for a second one that day). Older versions and their change lists are on the
+[releases page](https://github.com/araise3/prodex/releases).
 
 ## Format
 
@@ -33,7 +86,7 @@ Older versions and a list of what changed in each are on the
 ```
 
 | Field | Meaning |
-| --- | --- |
+| :--- | :--- |
 | `handle` | The player's pro name. Unique, ignoring case and accents. |
 | `team`, `teamCode` | Their VCT partnered team, or both `null`. Players on other teams have no team here. |
 | `region` | The team's VCT region (`Americas`, `EMEA`, `Pacific`, `China`), or `baseRegion` when they have no team. |
@@ -41,26 +94,53 @@ Older versions and a list of what changed in each are on the
 | `countryCode` | Two-letter ISO 3166 code (either case), or `null`. |
 | `accounts` | One or more `{ "puuid": ... }`. The first is the main account. |
 
-Accounts are PUUIDs only. Riot IDs (`Name#TAG`) change, so they are not stored;
-look up the current Riot ID from the PUUID when you need it.
+> [!NOTE]
+> Accounts are PUUIDs only. Riot IDs change with every rename, so they are never stored here:
+> look up the current one from the PUUID when you need it.
 
-The release `pro-players.json` wraps the same array with `version`,
-`playerCount`, `accountCount` and `partnerPlayerCount`. The CSV has one row per
-account; `account_index` 0 is the main account.
+## How accounts are matched
 
-## How accurate is it?
+Most accounts were matched to players through public sources: ranked leaderboards, team tags in
+Riot IDs, linked socials, and which known pros an account plays with most. A matching name alone
+is never enough. The list started as the pro search index of
+[vlravg](https://github.com/araise3/vlravg).
 
-Most accounts were matched to players through public sources: ranked
-leaderboards, team tags in Riot IDs, linked socials, and which known pros an
-account plays with most.
+## Pro Trackers
+
+[Pro Trackers](https://valorant-pro-trackers.araise197.workers.dev) is the site built on this list:
+search any pro, filter by region, country or partner team, sort by peak RR, and open the real
+tracker.gg profile in one click. It lives in [`site/`](site), built with React, Vite and shadcn/ui,
+and runs on a Cloudflare Worker that deploys on every push to `main`.
+
+It always reads the newest release, so a merged change shows up within minutes without a redeploy.
+Tracker links need Riot IDs, so the Worker re-checks every account's current Riot ID on a schedule
+and links tracker.gg directly.
+
+## Repository
+
+```
+players.json        the list, the single source of truth
+scripts/            check, format and build the release files (Node 20+, no dependencies)
+tests/              tests for the scripts
+site/               the Pro Trackers site and its Worker
+.github/            issue forms, the check workflow and the release workflow
+```
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short: open an issue with the
-form, or edit `players.json` in a pull request.
+Corrections and new accounts are welcome. Either way works:
+
+- **Open an issue** with a form: [add a player or account](https://github.com/araise3/prodex/issues/new?template=add-player.yml),
+  [fix a player](https://github.com/araise3/prodex/issues/new?template=fix-player.yml) or
+  [remove an account](https://github.com/araise3/prodex/issues/new?template=remove-account.yml). No Git needed.
+- **Open a pull request** that edits `players.json`, then run `npm run fix` and `npm test`.
+
+Say how you know an account belongs to the player. [CONTRIBUTING.md](CONTRIBUTING.md) has the
+details, including how to find a PUUID and what counts as evidence.
 
 ## License
 
-The data is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
-the scripts are under the MIT license. See [LICENSE](LICENSE).
-VALORANT is a trademark of Riot Games. This project is not affiliated with Riot Games.
+The data is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the scripts under
+the MIT license; see [LICENSE](LICENSE).
+
+<sub>VALORANT is a trademark of Riot Games. prodex is not affiliated with Riot Games or Tracker Network.</sub>

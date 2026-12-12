@@ -20,7 +20,7 @@ import { TeamsView } from "@/components/TeamsView";
 import { REGIONS, countriesOf, filterPlayers, prepare, teamsOf } from "@/lib/players";
 
 const PAGE_SIZE = 50;
-const REPO = "https://github.com/araise3/valorant-pro-players";
+const REPO = "https://github.com/araise3/prodex";
 const SUGGEST = `${REPO}/issues/new/choose`;
 
 function initialParams() {
@@ -306,7 +306,7 @@ export default function App() {
         <footer className="grid max-w-[65ch] gap-1.5 text-sm text-muted-foreground text-pretty">
           <p>Some profiles are private on tracker.gg until the player makes them public there. Riot IDs change, so links follow each account to its current one, checked every few hours.</p>
           <p>
-            Data: <a className="text-foreground underline" href={REPO}>valorant-pro-players</a> (CC BY 4.0). Not affiliated with Riot
+            Data: <a className="text-foreground underline" href={REPO}>prodex</a> (CC BY 4.0). Not affiliated with Riot
             Games or Tracker Network.
           </p>
         </footer>
