@@ -32,7 +32,9 @@ function validate(f) {
 
 function Field({ id, label, optional, hint, error, wide, children }) {
   return (
-    <div className={cn("grid content-start gap-2", wide && "sm:col-span-2")}>
+    // Field edges already line up with the labels, but against the faint border the eye goes to the
+    // text inside, which started 11px in: 8px of padding brings it closer to its label.
+    <div className={cn("grid content-start gap-2 *:data-[slot=input]:px-2 *:data-[slot=select-trigger]:pl-2 *:data-[slot=textarea]:px-2", wide && "sm:col-span-2")}>
       <div className="flex items-baseline justify-between gap-2">
         <Label htmlFor={id}>{label}</Label>
         {optional && <span className="text-xs text-muted-foreground">Optional</span>}
