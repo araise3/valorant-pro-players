@@ -41,6 +41,7 @@ const LIQUIPEDIA_PAGES = {
   hiro: ['Hiro', 'Hiro (Dutch player)'], // Emirhan Kat (hiro#luna, EU)
   RgLM: ['RgLM', 'RgLm'], // Matheus Rodigoli
   Levi: null, // Alessandro Di Tomo
+  will: ['Will'], // William Cheng
 };
 
 const args = process.argv.slice(2);
