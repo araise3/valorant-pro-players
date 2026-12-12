@@ -5832,9 +5832,9 @@
     "handle": "will",
     "team": null,
     "teamCode": null,
-    "region": null,
-    "baseRegion": null,
-    "countryCode": null,
+    "region": "Americas",
+    "baseRegion": "Americas",
+    "countryCode": "CA",
     "accounts": [
       {
         "puuid": "963e249f-8f93-5fc5-b167-ea668e614b5f"
