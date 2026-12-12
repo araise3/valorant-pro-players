@@ -18,14 +18,16 @@ const ACCOUNT_API = "https://vlravg.com/api/account-by-puuid/";
 const CACHE_SECONDS = 600;
 const PUUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-// Scheduled refresh. vlravg answers account lookups from a HenrikDev key that allows 60 calls a
-// minute for all of vlravg, so the refresh takes a small, steady share: 20 lookups per 15-minute run,
-// 6 s apart (~80 an hour, about 2% of the key). That is 1,920 a day: ~500 accounts are each re-checked
-// about every MAX_AGE (6 h); with more, the oldest go first and a full pass takes longer. Each run
-// stays under the free plan's 50 subrequests and writes KV once (~96 writes a day).
+// Scheduled refresh. Its lookups carry X-Name-Lookup: teammate, which vlravg answers from its
+// workflow HenrikDev key (30 calls a minute, shared with vlravg's RR collector and teammate names),
+// never from the 60-a-minute key its visitors search with. 20 lookups per 15-minute run, 12 s apart:
+// ~80 an hour (about 4% of the workflow key) and at most 5 a minute while a run lasts (4 min). That
+// is 1,920 a day: ~500 accounts are each re-checked about every MAX_AGE (6 h); with more, the oldest
+// go first and a full pass takes longer. A 429 (the pool is busy, e.g. during a collector run) ends
+// the run early. Each run stays under the free plan's 50 subrequests and writes KV once.
 const KV_KEY = "riot-ids:v1";
 const BATCH = 20;
-const GAP_MS = 6000;
+const GAP_MS = 12000;
 const MAX_AGE_MS = 6 * 3600 * 1000;
 const RETRY_FAILED_MS = 3600 * 1000;
 
@@ -84,11 +86,13 @@ const storedFor = (map, puuid) => {
   return e?.name && e?.tag ? e : null;
 };
 
-// One live lookup: { name, tag } | { limited: true } | null
-async function lookup(puuid, { cache = true } = {}) {
+// One live lookup: { name, tag } | { limited: true } | null. scheduled: from the cron refresh, so it is
+// uncached and on vlravg's workflow pool; /go's fallback lookups stay ordinary visitor requests.
+async function lookup(puuid, { scheduled = false } = {}) {
+  const cache = !scheduled;
   try {
     const res = await fetch(ACCOUNT_API + puuid, {
-      headers: { Accept: "application/json" },
+      headers: { Accept: "application/json", ...(scheduled ? { "X-Name-Lookup": "teammate" } : {}) },
       ...(cache ? { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 3600, "300-599": 0 } } } : {}),
     });
     if (res.status === 429) return { limited: true };
@@ -118,7 +122,7 @@ async function refresh(env) {
 
   let resolved = 0, failed = 0, limited = false;
   for (const { id, e } of due) {
-    const r = await lookup(id, { cache: false });
+    const r = await lookup(id, { scheduled: true });
     if (r?.limited) { limited = true; break; } // back off until the next run
     if (r) { map.accounts[id] = { name: r.name, tag: r.tag, checkedAt: Date.now() }; resolved++; }
     else { map.accounts[id] = { ...e, failedAt: Date.now() }; failed++; } // keep the last known Riot ID
