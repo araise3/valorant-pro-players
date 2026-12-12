@@ -36,6 +36,12 @@ export async function copyRiotId(handle, puuid, known) {
   }
 }
 
+// The PUUID never changes, unlike the Riot ID: the stable way to refer to an account.
+export async function copyPuuid(handle, puuid) {
+  if (await copy(puuid)) toast.success("Copied PUUID", { description: `${handle}'s main account: ${puuid.slice(0, 8)}…` });
+  else toast(puuid);
+}
+
 export async function copyPlayerLink(handle) {
   const url = new URL("/", location.origin);
   url.searchParams.set("q", handle);

@@ -5,11 +5,11 @@
 // deploy time is the fallback when GitHub can't be reached.
 //
 // tracker.gg profile URLs need the account's current Riot ID (Name#TAG), which changes on every
-// rename, while the list only stores PUUIDs. A cron run every 15 minutes resolves a batch of
-// accounts through vlravg and keeps the results in KV (RIOT_IDS), so lookups cost the same no
-// matter how much traffic the site gets. /api/players hands the Riot IDs to the page, which links
-// tracker.gg directly. /go/<puuid> is the fallback for accounts not resolved yet: it reads KV and
-// only looks the account up live on a miss.
+// rename, while the list only stores PUUIDs. The repo's "Riot IDs" workflow
+// (scripts/resolve-riot-ids.mjs) resolves every account every 6 hours and writes the results to KV
+// (RIOT_IDS), so lookups cost the same no matter how much traffic the site gets. /api/players hands
+// the Riot IDs to the page, which links tracker.gg directly. /go/<puuid> is the fallback for
+// accounts not resolved yet: it reads KV and only looks the account up live on a miss.
 
 import bundled from "../../players.json";
 
@@ -18,20 +18,8 @@ const ACCOUNT_API = "https://vlravg.com/api/account-by-puuid/";
 const CACHE_SECONDS = 600;
 const PUUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-// Scheduled refresh. Its lookups carry X-Name-Lookup: teammate, which vlravg answers from its
-// workflow HenrikDev key (30 calls a minute, shared with vlravg's RR collector and teammate names),
-// never from the 60-a-minute key its visitors search with. 20 lookups per 15-minute run, 12 s apart:
-// ~80 an hour (about 4% of the workflow key) and at most 5 a minute while a run lasts (4 min). That
-// is 1,920 a day: ~500 accounts are each re-checked about every MAX_AGE (6 h); with more, the oldest
-// go first and a full pass takes longer. vlravg's RR collector holds the whole workflow key while it
-// runs (often hours), so on a 429 the rest of the run falls back to vlravg's site key: the same ~80 an
-// hour at most, about 2% of its 60 a minute, and those requests yield to its visitors. A 429 there
-// too ends the run early. Each run stays under the free plan's 50 subrequests and writes KV once.
+// written by scripts/resolve-riot-ids.mjs (the "Riot IDs" workflow)
 const KV_KEY = "riot-ids:v1";
-const BATCH = 20;
-const GAP_MS = 12000;
-const MAX_AGE_MS = 6 * 3600 * 1000;
-const RETRY_FAILED_MS = 3600 * 1000;
 
 async function loadPlayers() {
   try {
@@ -71,16 +59,16 @@ async function riotId(env, puuid) {
 // { updatedAt, accounts: { [puuid]: { name, tag, checkedAt, failedAt? } } }. KV's edge cache plus a
 // short in-memory copy keep reads low even under heavy traffic.
 let memo = null; // { at, map }
-async function storedIds(env, { fresh = false } = {}) {
-  if (!fresh && memo && Date.now() - memo.at < 60_000) return memo.map;
+async function storedIds(env) {
+  if (memo && Date.now() - memo.at < 60_000) return memo.map;
   let map = null;
   try {
-    map = await env.RIOT_IDS.get(KV_KEY, fresh ? { type: "json" } : { type: "json", cacheTtl: 300 });
+    map = await env.RIOT_IDS.get(KV_KEY, { type: "json", cacheTtl: 300 });
   } catch (err) {
     console.error("KV read failed", err);
   }
   map ||= { updatedAt: null, accounts: {} };
-  if (!fresh) memo = { at: Date.now(), map };
+  memo = { at: Date.now(), map };
   return map;
 }
 const storedFor = (map, puuid) => {
@@ -88,59 +76,19 @@ const storedFor = (map, puuid) => {
   return e?.name && e?.tag ? e : null;
 };
 
-// One live lookup: { name, tag } | { limited: true } | null. pool "workflow" or "site": from the cron
-// refresh, so uncached, on vlravg's workflow key or (as a fallback) its site key. Without a pool it is
-// /go's fallback lookup: an ordinary, cached visitor request.
-async function lookup(puuid, { pool = null } = {}) {
+// One live lookup for /go's fallback: { name, tag } | null. An ordinary, cached visitor request.
+async function lookup(puuid) {
   try {
     const res = await fetch(ACCOUNT_API + puuid, {
-      headers: { Accept: "application/json", ...(pool === "workflow" ? { "X-Name-Lookup": "teammate" } : {}) },
-      ...(pool ? {} : { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 3600, "300-599": 0 } } }),
+      headers: { Accept: "application/json" },
+      cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 3600, "300-599": 0 } },
     });
-    if (res.status === 429) return { limited: true };
     const account = res.ok ? (await res.json())?.data : null;
     if (account?.name && account?.tag && String(account.puuid || "").toLowerCase() === puuid) return { name: account.name, tag: account.tag };
   } catch (err) {
     console.error("account lookup failed", err);
   }
   return null;
-}
-
-async function refresh(env) {
-  const { players } = await loadPlayers();
-  const puuids = [...new Set(players.flatMap((p) => (p.accounts || []).map((a) => String(a.puuid).toLowerCase())))].filter((id) => PUUID_RE.test(id));
-  const map = await storedIds(env, { fresh: true });
-  const now = Date.now();
-  const listed = new Set(puuids);
-  let changed = false;
-  for (const id of Object.keys(map.accounts)) if (!listed.has(id)) { delete map.accounts[id]; changed = true; }
-
-  // never resolved first, then the stalest; failures wait an hour before another try
-  const due = puuids
-    .map((id) => ({ id, e: map.accounts[id] }))
-    .filter(({ e }) => !e || (now - (e.checkedAt || 0) > MAX_AGE_MS && now - (e.failedAt || 0) > RETRY_FAILED_MS))
-    .sort((a, b) => !!a.e?.name - !!b.e?.name || (a.e?.checkedAt || 0) - (b.e?.checkedAt || 0))
-    .slice(0, BATCH);
-
-  let resolved = 0, failed = 0, limited = false, pool = "workflow";
-  for (const { id, e } of due) {
-    let r = await lookup(id, { pool });
-    if (r?.limited && pool === "workflow") {
-      pool = "site"; // workflow key busy (collector run): finish this run on the site key
-      r = await lookup(id, { pool });
-    }
-    if (r?.limited) { limited = true; break; } // both busy: back off until the next run
-    if (r) { map.accounts[id] = { name: r.name, tag: r.tag, checkedAt: Date.now() }; resolved++; }
-    else { map.accounts[id] = { ...e, failedAt: Date.now() }; failed++; } // keep the last known Riot ID
-    changed = true;
-    await new Promise((ok) => setTimeout(ok, GAP_MS));
-  }
-  if (changed) {
-    map.updatedAt = new Date().toISOString();
-    await env.RIOT_IDS.put(KV_KEY, JSON.stringify(map));
-  }
-  const known = puuids.filter((id) => storedFor(map, id)).length;
-  console.log(`riot-id refresh: ${due.length} due, ${resolved} resolved, ${failed} failed${pool === "site" ? ", on the site key" : ""}${limited ? ", rate-limited (stopped)" : ""}; ${known}/${puuids.length} accounts known`);
 }
 
 // ---- suggestions ----
@@ -283,7 +231,4 @@ export default {
     return env.ASSETS.fetch(request);
   },
 
-  async scheduled(controller, env, ctx) {
-    ctx.waitUntil(refresh(env));
-  },
 };

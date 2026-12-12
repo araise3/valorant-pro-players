@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, ChevronDownIcon, CopyIcon, LinkIcon } from "lucide-react";
+import { ArrowUpRightIcon, ChevronDownIcon, CopyIcon, FingerprintIcon, LinkIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import {
@@ -10,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { copyPlayerLink, copyRiotId } from "@/lib/account";
+import { copyPlayerLink, copyPuuid, copyRiotId } from "@/lib/account";
 
 // tracker.gg press-kit logo (2878×512 wordmark; its left 512×512 is the square mark)
 export function TrackerLogo({ compact }) {
@@ -22,7 +22,7 @@ export function TrackerLogo({ compact }) {
 const trackerHref = (acc) =>
   acc.riotId ? `https://tracker.gg/valorant/profile/riot/${encodeURIComponent(acc.riotId)}/overview` : "/go/" + acc.puuid;
 
-// tracker.gg button for the main account, and a menu with alt accounts, Copy Riot ID and Copy link.
+// tracker.gg button for the main account, and a menu with alt accounts, Copy Riot ID, Copy PUUID and Copy link.
 // compact: the square logo only (team cards); rows switch to it on phones.
 export function AccountActions({ player, compact = false, onRiotId }) {
   const accounts = player.accounts || [];
@@ -73,6 +73,10 @@ export function AccountActions({ player, compact = false, onRiotId }) {
             >
               <CopyIcon />
               Copy Riot ID
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => copyPuuid(player.handle, main.puuid)}>
+              <FingerprintIcon />
+              Copy PUUID
             </DropdownMenuItem>
             <DropdownMenuItem onSelect={() => copyPlayerLink(player.handle)}>
               <LinkIcon />

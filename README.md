@@ -114,17 +114,18 @@ account needed: suggestions arrive here as issues. It lives in [`site/`](site), 
 and runs on a Cloudflare Worker that deploys on every push to `main`.
 
 It always reads the newest release, so a merged change shows up within minutes without a redeploy.
-Tracker links need Riot IDs, so the Worker re-checks every account's current Riot ID on a schedule
-and links tracker.gg directly.
+Tracker links need Riot IDs, so the **Riot IDs** workflow looks up every account's current Riot ID
+every 6 hours and stores it with the site's Worker, never in this repo. The site then links tracker.gg
+directly.
 
 ## Repository
 
 ```
 players.json        the list, the single source of truth
-scripts/            check, format and build the release files (Node 20+, no dependencies)
+scripts/            check, format and build the release files, resolve Riot IDs (Node 20+, no dependencies)
 tests/              tests for the scripts
 site/               the prodex site and its Worker
-.github/            issue forms, the check workflow and the release workflow
+.github/            issue forms and the check, release and Riot IDs workflows
 ```
 
 ## Contributing

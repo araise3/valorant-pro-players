@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 import { REGIONS } from "@/lib/players";
 
 // "Suggest a pro" without leaving the site: the Worker files it as a GitHub issue for the
@@ -28,9 +29,9 @@ function validate(f) {
   return errors;
 }
 
-function Field({ id, label, optional, hint, error, children }) {
+function Field({ id, label, optional, hint, error, wide, children }) {
   return (
-    <div className="grid content-start gap-2">
+    <div className={cn("grid content-start gap-2", wide && "sm:col-span-2")}>
       <div className="flex items-baseline justify-between gap-2">
         <Label htmlFor={id}>{label}</Label>
         {optional && <span className="text-xs text-muted-foreground">Optional</span>}
@@ -95,7 +96,7 @@ export function SuggestDialog({ children, initialHandle = "" }) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent
-        className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg"
+        className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg sm:p-6"
         // on a phone, focusing the first field would throw the keyboard over the form before it's read
         onOpenAutoFocus={(e) => { if (matchMedia("(pointer: coarse)").matches) e.preventDefault(); }}
       >
@@ -116,7 +117,7 @@ export function SuggestDialog({ children, initialHandle = "" }) {
             </div>
           </div>
         ) : (
-          <form onSubmit={submit} noValidate className="grid gap-5">
+          <form onSubmit={submit} noValidate className="grid gap-6">
             <DialogHeader>
               <DialogTitle>Suggest a pro</DialogTitle>
               <DialogDescription className="text-pretty">
@@ -124,39 +125,36 @@ export function SuggestDialog({ children, initialHandle = "" }) {
               </DialogDescription>
             </DialogHeader>
 
-            <div className="grid gap-4">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field id="s-handle" label="Pro" error={errors.handle}>
-                  <Input id="s-handle" className="h-9" value={form.handle} onChange={set("handle")} placeholder="aspas" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" maxLength={40} aria-invalid={!!errors.handle} />
-                </Field>
-                <Field id="s-region" label="Region" error={errors.region}>
-                  <Select value={form.region} onValueChange={set("region")}>
-                    <SelectTrigger id="s-region" className="w-full data-[size=default]:h-9" aria-invalid={!!errors.region}><SelectValue placeholder="Pick one" /></SelectTrigger>
-                    <SelectContent>
-                      {[...REGIONS, "Not sure"].map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-                </Field>
-              </div>
-
-              <Field id="s-accounts" label="Riot ID" hint="Name#TAG. Several accounts? One per line." error={errors.accounts}>
-                <Textarea id="s-accounts" value={form.accounts} onChange={set("accounts")} placeholder="Name#TAG" rows={1} className="min-h-9 resize-none py-[5px] font-mono text-sm" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} aria-invalid={!!errors.accounts} />
+            {/* one grid, so every row has the same gap and paired fields line up; only full-width rows carry a hint */}
+            <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
+              <Field id="s-handle" label="Pro" error={errors.handle}>
+                <Input id="s-handle" className="h-9" value={form.handle} onChange={set("handle")} placeholder="aspas" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" maxLength={40} aria-invalid={!!errors.handle} />
+              </Field>
+              <Field id="s-region" label="Region" error={errors.region}>
+                <Select value={form.region} onValueChange={set("region")}>
+                  <SelectTrigger id="s-region" className="w-full data-[size=default]:h-9" aria-invalid={!!errors.region}><SelectValue placeholder="Pick one" /></SelectTrigger>
+                  <SelectContent position="popper" align="start">
+                    {[...REGIONS, "Not sure"].map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}
+                  </SelectContent>
+                </Select>
               </Field>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field id="s-team" label="Team" optional>
-                  <Input id="s-team" className="h-9" value={form.team} onChange={set("team")} placeholder="FUT Esports" autoComplete="off" enterKeyHint="next" maxLength={60} />
-                </Field>
-                <Field id="s-country" label="Country" optional>
-                  <Input id="s-country" className="h-9" value={form.country} onChange={set("country")} placeholder="Brazil" autoComplete="off" enterKeyHint="next" maxLength={40} />
-                </Field>
-              </div>
+              <Field id="s-accounts" label="Riot ID" wide hint="Several accounts? Put each on its own line." error={errors.accounts}>
+                <Textarea id="s-accounts" value={form.accounts} onChange={set("accounts")} placeholder="Name#TAG" rows={1} className="min-h-9 resize-none py-[5px]" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} aria-invalid={!!errors.accounts} />
+              </Field>
 
-              <Field id="s-evidence" label="How do you know it's theirs?" hint="A link helps most: their stream, a post by them or their team, or the account playing with their teammates." error={errors.evidence}>
+              <Field id="s-team" label="Team" optional>
+                <Input id="s-team" className="h-9" value={form.team} onChange={set("team")} placeholder="FUT Esports" autoComplete="off" enterKeyHint="next" maxLength={60} />
+              </Field>
+              <Field id="s-country" label="Country" optional>
+                <Input id="s-country" className="h-9" value={form.country} onChange={set("country")} placeholder="Brazil" autoComplete="off" enterKeyHint="next" maxLength={40} />
+              </Field>
+
+              <Field id="s-evidence" label="How do you know it's theirs?" wide hint="A link helps most: their stream, a post by them or their team, or the account playing with their teammates." error={errors.evidence}>
                 <Textarea id="s-evidence" value={form.evidence} onChange={set("evidence")} placeholder="twitch.tv/… shows this account in the top left" rows={3} maxLength={2000} aria-invalid={!!errors.evidence} />
               </Field>
 
-              <Field id="s-contact" label="Your Discord or X" optional hint="In case we have a question. Everything you send is posted publicly on GitHub.">
+              <Field id="s-contact" label="Your Discord or X" optional wide hint="Only so we can ask you a question.">
                 <Input id="s-contact" className="h-9" value={form.contact} onChange={set("contact")} placeholder="@yourname" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="send" maxLength={60} />
               </Field>
 
@@ -173,8 +171,9 @@ export function SuggestDialog({ children, initialHandle = "" }) {
               </p>
             )}
 
-            <DialogFooter>
-              <Button type="submit" disabled={sending}>
+            <DialogFooter className="items-center gap-3 sm:-mx-6 sm:-mb-6 sm:justify-between sm:px-6">
+              <p className="text-xs text-muted-foreground max-sm:text-center">Suggestions are posted publicly on GitHub.</p>
+              <Button type="submit" disabled={sending} className="max-sm:w-full">
                 {sending && <Loader2Icon className="animate-spin" />}
                 {sending ? "Sending" : "Send suggestion"}
               </Button>
