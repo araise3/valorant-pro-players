@@ -4,6 +4,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { AccountActions } from "@/components/AccountActions";
 import { Flag } from "@/components/Flag";
 import { TeamLogo } from "@/components/TeamLogo";
+import { RegionLabel } from "@/components/RegionLogo";
 import { countryName } from "@/lib/players";
 
 // The player directory as a table: one fact per column, headers you can sort by, the tracker.gg
@@ -121,7 +122,7 @@ export function PlayersTable({ players, sort, onSort }) {
                   </span>
                 )}
               </TableCell>
-              <TableCell className="text-muted-foreground max-md:hidden">{p.region}</TableCell>
+              <TableCell className="text-muted-foreground max-md:hidden"><RegionLabel region={p.region} /></TableCell>
               <TableCell>
                 <PeakCell peak={p.peak} />
               </TableCell>

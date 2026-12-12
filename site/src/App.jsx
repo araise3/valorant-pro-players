@@ -17,6 +17,7 @@ import { Pager } from "@/components/Pager";
 import { PlayersTable, firstSortDir, sortPlayers } from "@/components/PlayersTable";
 import { SuggestDialog } from "@/components/SuggestDialog";
 import { TeamsView } from "@/components/TeamsView";
+import { RegionLabel } from "@/components/RegionLogo";
 import { REGIONS, countriesOf, filterPlayers, prepare, teamsOf } from "@/lib/players";
 
 const PAGE_SIZE = 50;
@@ -243,13 +244,12 @@ export default function App() {
               <Separator orientation="vertical" className="mx-1 h-5! max-sm:hidden" />
               <Select value={region || "all"} onValueChange={(v) => setRegion(v === "all" ? "" : v)}>
                 <SelectTrigger className="w-[calc(50%-0.25rem)] text-left data-[size=default]:h-9 sm:w-40 *:data-[slot=select-value]:flex-1" aria-label="Region">
-                  <GlobeIcon className="text-muted-foreground" />
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent position="popper" align="start">
                   <SelectGroup>
-                    <SelectItem value="all">All regions</SelectItem>
-                    {REGIONS.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}
+                    <SelectItem value="all"><span className="inline-flex items-center gap-2"><GlobeIcon className="text-muted-foreground" />All regions</span></SelectItem>
+                    {REGIONS.map((r) => <SelectItem key={r} value={r}><RegionLabel region={r} /></SelectItem>)}
                   </SelectGroup>
                 </SelectContent>
               </Select>

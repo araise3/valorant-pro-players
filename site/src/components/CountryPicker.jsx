@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { CheckIcon, ChevronDownIcon, FlagIcon } from "lucide-react";
+import { ChevronDownIcon, FlagIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Flag } from "@/components/Flag";
-import { cn } from "@/lib/utils";
 import { countryName } from "@/lib/players";
 
 // Combobox of the countries in the list, most players first.
@@ -27,17 +26,22 @@ export function CountryPicker({ countries, value, onChange }) {
           <CommandList>
             <CommandEmpty>No country found.</CommandEmpty>
             <CommandGroup>
-              <CommandItem value="all countries" onSelect={() => { onChange(""); setOpen(false); }}>
+              {/* the item's built-in check shows for data-checked; a second one split the free space and left the counts floating */}
+              <CommandItem value="all countries" data-checked={!value} onSelect={() => { onChange(""); setOpen(false); }}>
                 <FlagIcon />
                 All countries
-                <CheckIcon className={cn("ml-auto", value ? "opacity-0" : "opacity-100")} />
               </CommandItem>
               {countries.map((c) => (
-                <CommandItem key={c.code} value={`${c.name} ${c.code}`} onSelect={() => { onChange(c.code); setOpen(false); }}>
+                <CommandItem
+                  key={c.code}
+                  value={`${c.name} ${c.code}`}
+                  data-checked={value === c.code}
+                  className="[&>svg:last-child]:ml-0"
+                  onSelect={() => { onChange(c.code); setOpen(false); }}
+                >
                   <Flag code={c.code} />
                   <span className="truncate">{c.name}</span>
                   <span className="ml-auto text-xs text-muted-foreground tabular-nums">{c.count}</span>
-                  <CheckIcon className={cn(value === c.code ? "opacity-100" : "opacity-0")} />
                 </CommandItem>
               ))}
             </CommandGroup>

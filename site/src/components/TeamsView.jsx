@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { AccountActions } from "@/components/AccountActions";
 import { Flag } from "@/components/Flag";
 import { TeamLogo } from "@/components/TeamLogo";
+import { RegionLabel } from "@/components/RegionLogo";
 import { fold } from "@/lib/players";
 
 // One card per VCT partner team with each player's tracker links.
@@ -16,7 +17,7 @@ export function TeamsView({ teams, query }) {
             <TeamLogo code={t.code} size="lg" />
             <div className="grid min-w-0 flex-1 gap-0.5">
               <CardTitle className="truncate" title={t.name}>{t.name}</CardTitle>
-              <CardDescription>{t.region}</CardDescription>
+              <CardDescription><RegionLabel region={t.region} className="gap-1.5 [&_img]:size-3.5" /></CardDescription>
             </div>
             <Badge variant="secondary" className="tabular-nums" title={`${t.players.length} ${t.players.length === 1 ? "player" : "players"} listed`}>{t.players.length}</Badge>
           </CardHeader>

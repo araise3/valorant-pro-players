@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { RegionLabel } from "@/components/RegionLogo";
 import { REGIONS } from "@/lib/players";
 
 // "Suggest a pro" without leaving the site: the Worker files it as a GitHub issue for the
@@ -134,7 +135,7 @@ export function SuggestDialog({ children, initialHandle = "" }) {
                 <Select value={form.region} onValueChange={set("region")}>
                   <SelectTrigger id="s-region" className="w-full data-[size=default]:h-9" aria-invalid={!!errors.region}><SelectValue placeholder="Pick one" /></SelectTrigger>
                   <SelectContent position="popper" align="start">
-                    {[...REGIONS, "Not sure"].map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}
+                    {[...REGIONS, "Not sure"].map((r) => <SelectItem key={r} value={r}><RegionLabel region={r} /></SelectItem>)}
                   </SelectContent>
                 </Select>
               </Field>
