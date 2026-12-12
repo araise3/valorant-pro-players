@@ -52,6 +52,19 @@
     ]
   },
   {
+    "handle": "AAK",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "ac166e98-39ef-5033-bda4-81a4781e2d95"
+      }
+    ]
+  },
+  {
     "handle": "Absol",
     "team": "ZETA DIVISION",
     "teamCode": "ZETA",

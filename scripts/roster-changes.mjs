@@ -42,6 +42,7 @@ const LIQUIPEDIA_PAGES = {
   RgLM: ['RgLM', 'RgLm'], // Matheus Rodigoli
   Levi: null, // Alessandro Di Tomo
   will: ['Will'], // William Cheng
+  AAK: ['AakRR'], // 施叶凯 (cuba#1200)
 };
 
 const args = process.argv.slice(2);
@@ -232,7 +233,8 @@ function rowsOf(p) {
     const pages = LIQUIPEDIA_PAGES[p.handle];
     if (pages === null) return [];
     const mine = new Set([pages].flat().map(x => canonical.get(pageKey(x)) || pageKey(x)));
-    list = list.filter(m => mine.has(m.person));
+    // The page may go by another name than the handle (AAK is "AakRR"): look under both.
+    list = [...new Set([list, ...[pages].flat().map(x => moves.get(keyOf(x)) || [])].flat())].filter(m => mine.has(m.person));
     if (!list.length) pinMisses.push({ handle: p.handle, pages: [pages].flat() });
     return list;
   }
