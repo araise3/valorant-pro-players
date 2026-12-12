@@ -1,4 +1,4 @@
-// Pro Trackers: a searchable list of VALORANT pros with links to their tracker.gg profiles.
+// prodex: a searchable list of VALORANT pros with links to their tracker.gg profiles.
 //
 // The player list is this repository's latest release (pro-players.json), so a merged pull request
 // shows up on the site within CACHE_SECONDS without a redeploy. The copy of players.json bundled at
@@ -23,8 +23,10 @@ const PUUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$
 // never from the 60-a-minute key its visitors search with. 20 lookups per 15-minute run, 12 s apart:
 // ~80 an hour (about 4% of the workflow key) and at most 5 a minute while a run lasts (4 min). That
 // is 1,920 a day: ~500 accounts are each re-checked about every MAX_AGE (6 h); with more, the oldest
-// go first and a full pass takes longer. A 429 (the pool is busy, e.g. during a collector run) ends
-// the run early. Each run stays under the free plan's 50 subrequests and writes KV once.
+// go first and a full pass takes longer. vlravg's RR collector holds the whole workflow key while it
+// runs (often hours), so on a 429 the rest of the run falls back to vlravg's site key: the same ~80 an
+// hour at most, about 2% of its 60 a minute, and those requests yield to its visitors. A 429 there
+// too ends the run early. Each run stays under the free plan's 50 subrequests and writes KV once.
 const KV_KEY = "riot-ids:v1";
 const BATCH = 20;
 const GAP_MS = 12000;
@@ -50,7 +52,7 @@ const json = (body, status = 200, headers = {}) =>
 
 const page = (status, text) =>
   new Response(
-    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Pro Trackers</title><p style="font:16px system-ui;padding:2rem">${text} <a href="/">Back to Pro Trackers</a></p>`,
+    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>prodex</title><p style="font:16px system-ui;padding:2rem">${text} <a href="/">Back to prodex</a></p>`,
     { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
   );
 
@@ -86,14 +88,14 @@ const storedFor = (map, puuid) => {
   return e?.name && e?.tag ? e : null;
 };
 
-// One live lookup: { name, tag } | { limited: true } | null. scheduled: from the cron refresh, so it is
-// uncached and on vlravg's workflow pool; /go's fallback lookups stay ordinary visitor requests.
-async function lookup(puuid, { scheduled = false } = {}) {
-  const cache = !scheduled;
+// One live lookup: { name, tag } | { limited: true } | null. pool "workflow" or "site": from the cron
+// refresh, so uncached, on vlravg's workflow key or (as a fallback) its site key. Without a pool it is
+// /go's fallback lookup: an ordinary, cached visitor request.
+async function lookup(puuid, { pool = null } = {}) {
   try {
     const res = await fetch(ACCOUNT_API + puuid, {
-      headers: { Accept: "application/json", ...(scheduled ? { "X-Name-Lookup": "teammate" } : {}) },
-      ...(cache ? { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 3600, "300-599": 0 } } } : {}),
+      headers: { Accept: "application/json", ...(pool === "workflow" ? { "X-Name-Lookup": "teammate" } : {}) },
+      ...(pool ? {} : { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 3600, "300-599": 0 } } }),
     });
     if (res.status === 429) return { limited: true };
     const account = res.ok ? (await res.json())?.data : null;
@@ -120,10 +122,14 @@ async function refresh(env) {
     .sort((a, b) => !!a.e?.name - !!b.e?.name || (a.e?.checkedAt || 0) - (b.e?.checkedAt || 0))
     .slice(0, BATCH);
 
-  let resolved = 0, failed = 0, limited = false;
+  let resolved = 0, failed = 0, limited = false, pool = "workflow";
   for (const { id, e } of due) {
-    const r = await lookup(id, { scheduled: true });
-    if (r?.limited) { limited = true; break; } // back off until the next run
+    let r = await lookup(id, { pool });
+    if (r?.limited && pool === "workflow") {
+      pool = "site"; // workflow key busy (collector run): finish this run on the site key
+      r = await lookup(id, { pool });
+    }
+    if (r?.limited) { limited = true; break; } // both busy: back off until the next run
     if (r) { map.accounts[id] = { name: r.name, tag: r.tag, checkedAt: Date.now() }; resolved++; }
     else { map.accounts[id] = { ...e, failedAt: Date.now() }; failed++; } // keep the last known Riot ID
     changed = true;
@@ -134,7 +140,94 @@ async function refresh(env) {
     await env.RIOT_IDS.put(KV_KEY, JSON.stringify(map));
   }
   const known = puuids.filter((id) => storedFor(map, id)).length;
-  console.log(`riot-id refresh: ${due.length} due, ${resolved} resolved, ${failed} failed${limited ? ", rate-limited (stopped)" : ""}; ${known}/${puuids.length} accounts known`);
+  console.log(`riot-id refresh: ${due.length} due, ${resolved} resolved, ${failed} failed${pool === "site" ? ", on the site key" : ""}${limited ? ", rate-limited (stopped)" : ""}; ${known}/${puuids.length} accounts known`);
+}
+
+// ---- suggestions ----
+// POST /api/suggest files a visitor's suggestion as a GitHub issue in the same shape as the repo's
+// "Add a player or account" form, so maintainers triage both in one place. Needs the GITHUB_TOKEN
+// secret: a fine-grained token for araise3/prodex with Issues read and write, nothing else.
+// Spam: a honeypot field, a minimum time to fill the form, the SUGGEST_LIMIT rate limiter per
+// visitor and a daily cap per visitor in KV (keyed by a hash of the IP, never the IP itself).
+const ISSUES_API = "https://api.github.com/repos/araise3/prodex/issues";
+const DAILY_CAP = 8;
+const RIOT_ID = /^[^#\n]{3,16}#[^#\s]{3,5}$/;
+const SUGGEST_REGIONS = ["Americas", "EMEA", "Pacific", "China", "Not sure"];
+
+const clip = (v, n) => String(v ?? "").replace(/\r/g, "").trim().slice(0, n);
+// GitHub would notify anyone @mentioned in the issue; a zero-width space after @ prevents that.
+const quiet = (s) => s.replace(/@/g, "@\u200b");
+
+async function visitorKey(request) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const day = new Date().toISOString().slice(0, 10);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${day}:${ip}`));
+  return { day, id: [...new Uint8Array(digest)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("") };
+}
+
+async function suggest(request, env) {
+  const origin = request.headers.get("Origin");
+  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: "Forbidden" }, 403);
+  if (!(request.headers.get("Content-Type") || "").includes("application/json")) return json({ error: "Send JSON." }, 415);
+  const raw = await request.text();
+  if (raw.length > 8000) return json({ error: "That's too long." }, 413);
+  let f;
+  try { f = JSON.parse(raw); } catch { return json({ error: "Send JSON." }, 400); }
+
+  // Bots: filled the hidden field, or "filled" the form in under 4 seconds. Look like success.
+  if (clip(f.website, 200) || Number(f.elapsedMs) < 4000) return json({ ok: true, issue: null });
+
+  const handle = clip(f.handle, 40);
+  const accounts = clip(f.accounts, 400).split("\n").map((l) => l.trim()).filter(Boolean);
+  const region = SUGGEST_REGIONS.includes(f.region) ? f.region : null;
+  const evidence = clip(f.evidence, 2000);
+  if (!handle) return json({ error: "Enter the pro's name." }, 400);
+  if (!accounts.length || accounts.length > 5 || accounts.some((a) => !RIOT_ID.test(a) && !PUUID_RE.test(a.toLowerCase()))) {
+    return json({ error: "Write each account as Name#TAG, one per line." }, 400);
+  }
+  if (!region) return json({ error: "Pick a region." }, 400);
+  if (evidence.length < 15) return json({ error: "Tell us how you know the account is theirs." }, 400);
+  if (!env.GITHUB_TOKEN) return json({ error: "Suggestions are not set up." }, 503, { "Cache-Control": "no-store" });
+
+  const visitor = await visitorKey(request);
+  if (env.SUGGEST_LIMIT) {
+    const { success } = await env.SUGGEST_LIMIT.limit({ key: visitor.id });
+    if (!success) return json({ error: "Too many suggestions." }, 429);
+  }
+  const capKey = `suggest:${visitor.day}:${visitor.id}`;
+  const sent = Number((await env.RIOT_IDS.get(capKey)) || 0);
+  if (sent >= DAILY_CAP) return json({ error: "Too many suggestions." }, 429);
+
+  const section = (label, value) => `### ${label}\n\n${value || "_No response_"}`;
+  const body = [
+    section("Player", quiet(handle)),
+    section("Riot ID or PUUID", accounts.map((a) => "`" + a.replace(/`/g, "") + "`").join("\n")),
+    section("VCT region", region),
+    section("Team", quiet(clip(f.team, 60))),
+    section("Country", quiet(clip(f.country, 40))),
+    section("How do you know this account is theirs?", quiet(evidence)),
+    section("Contact", quiet(clip(f.contact, 60))),
+    "---\n<sub>Sent from the prodex site.</sub>",
+  ].join("\n\n");
+
+  const res = await fetch(ISSUES_API, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "prodex-site",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ title: `Add: ${handle}`, body, labels: ["add player"] }),
+  });
+  if (!res.ok) {
+    console.error("issue create failed", res.status, (await res.text()).slice(0, 300));
+    return json({ error: "Couldn't file the suggestion." }, 502, { "Cache-Control": "no-store" });
+  }
+  const issue = await res.json();
+  await env.RIOT_IDS.put(capKey, String(sent + 1), { expirationTtl: 2 * 86400 });
+  return json({ ok: true, issue: { number: issue.number, url: issue.html_url } }, 201);
 }
 
 const trackerUrl = (name, tag) => `https://tracker.gg/valorant/profile/riot/${encodeURIComponent(`${name}#${tag}`)}/overview`;
@@ -143,6 +236,10 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path === "/api/suggest") {
+      if (request.method !== "POST") return json({ error: "Method not allowed" }, 405, { Allow: "POST" });
+      return suggest(request, env);
+    }
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
 
     // the list, with each account's current Riot ID where the cron has resolved it

@@ -13,7 +13,7 @@ export function CountryPicker({ countries, value, onChange }) {
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button variant="outline" role="combobox" aria-expanded={open} className="w-full justify-between font-normal sm:w-48">
+        <Button variant="outline" role="combobox" aria-expanded={open} className="h-9 w-full justify-between font-normal sm:w-48">
           <span className="flex min-w-0 items-center gap-2">
             {value ? <Flag code={value} /> : <FlagIcon className="text-muted-foreground" />}
             <span className="truncate">{value ? countryName(value) : "All countries"}</span>

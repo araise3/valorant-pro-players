@@ -1,27 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRightIcon, GlobeIcon, ListIcon, SearchIcon, SearchXIcon, UsersIcon } from "lucide-react";
+import { ArrowUpRightIcon, BadgeCheckIcon, GlobeIcon, ListIcon, SearchIcon, SearchXIcon, UsersIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader } from "@/components/ui/card";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { Kbd } from "@/components/ui/kbd";
-import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Switch } from "@/components/ui/switch";
 import { Toaster } from "@/components/ui/sonner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Toggle } from "@/components/ui/toggle";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CountryPicker } from "@/components/CountryPicker";
 import { Pager } from "@/components/Pager";
 import { PlayersTable, firstSortDir, sortPlayers } from "@/components/PlayersTable";
+import { SuggestDialog } from "@/components/SuggestDialog";
 import { TeamsView } from "@/components/TeamsView";
 import { REGIONS, countriesOf, filterPlayers, prepare, teamsOf } from "@/lib/players";
 
 const PAGE_SIZE = 50;
 const REPO = "https://github.com/araise3/prodex";
-const SUGGEST = `${REPO}/issues/new/choose`;
 
 function initialParams() {
   const p = new URLSearchParams(location.search);
@@ -40,7 +39,7 @@ function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-3 sm:px-6">
         <a href="/" className="flex items-center gap-2 font-heading font-semibold">
           <img src="/favicon.svg" alt="" className="size-6" />
-          Pro Trackers
+          prodex
         </a>
         <div className="ml-auto flex items-center gap-1">
           <Button variant="ghost" size="sm" asChild>
@@ -49,9 +48,9 @@ function SiteHeader() {
               <ArrowUpRightIcon className="text-muted-foreground" />
             </a>
           </Button>
-          <Button size="sm" asChild>
-            <a href={SUGGEST}>Suggest a pro</a>
-          </Button>
+          <SuggestDialog>
+            <Button size="sm">Suggest a pro</Button>
+          </SuggestDialog>
         </div>
       </div>
     </header>
@@ -81,12 +80,12 @@ function NoResults({ term }) {
       <EmptyHeader>
         <EmptyMedia variant="icon"><SearchXIcon /></EmptyMedia>
         <EmptyTitle>{term ? `No pro matching “${term}”` : "No pros in this filter"}</EmptyTitle>
-        <EmptyDescription>They may not be in the list yet. Know their account? Add it on GitHub.</EmptyDescription>
+        <EmptyDescription>They may not be in the list yet. Know their account? Send it to us.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button variant="outline" size="sm" asChild>
-          <a href={SUGGEST}>Suggest a pro</a>
-        </Button>
+        <SuggestDialog initialHandle={term}>
+          <Button variant="outline" size="sm">Suggest a pro</Button>
+        </SuggestDialog>
       </EmptyContent>
     </Empty>
   );
@@ -182,21 +181,20 @@ export default function App() {
             the real one.
           </p>
           {data ? (
-            <dl className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <dl className="mt-6 grid w-full max-w-md grid-cols-3 divide-x rounded-xl border bg-card">
               {[
-                [players.length, "pros"],
-                [stats.accounts, "accounts"],
-                [stats.teams, "partner teams"],
+                [players.length, "Pros"],
+                [stats.accounts, "Accounts"],
+                [stats.teams, "Partner teams"],
               ].map(([n, label]) => (
-                <div key={label} className="flex items-baseline gap-1.5">
-                  <dt className="sr-only">{label}</dt>
-                  <dd className="font-semibold tabular-nums">{n}</dd>
-                  <span className="text-muted-foreground" aria-hidden="true">{label}</span>
+                <div key={label} className="flex flex-col-reverse gap-0.5 px-4 py-3">
+                  <dt className="truncate text-xs text-muted-foreground">{label}</dt>
+                  <dd className="font-heading text-2xl font-semibold tracking-tight tabular-nums">{n.toLocaleString("en")}</dd>
                 </div>
               ))}
             </dl>
           ) : (
-            <Skeleton className="mt-5 h-5 w-72" />
+            <Skeleton className="mt-6 h-[74px] w-full max-w-md rounded-xl" />
           )}
         </section>
 
@@ -215,6 +213,9 @@ export default function App() {
                 placeholder={view === "teams" ? "Search a team or pro" : "Search a pro or team"}
                 aria-label="Search pros or teams"
                 autoComplete="off"
+                autoCapitalize="none"
+                autoCorrect="off"
+                enterKeyHint="search"
                 spellCheck={false}
                 className="text-base"
               />
@@ -228,13 +229,20 @@ export default function App() {
             </InputGroup>
 
             <div className="flex flex-wrap items-center gap-2">
-              <TabsList>
-                <TabsTrigger value="players"><ListIcon />Players</TabsTrigger>
-                <TabsTrigger value="teams"><UsersIcon />Teams</TabsTrigger>
+              <TabsList className="border border-input bg-transparent p-0.5 group-data-horizontal/tabs:h-9 dark:bg-input/30">
+                {[["players", ListIcon, "Players"], ["teams", UsersIcon, "Teams"]].map(([value, Icon, label]) => (
+                  <TabsTrigger
+                    key={value}
+                    value={value}
+                    className="h-full rounded-md px-2.5 font-normal data-active:bg-muted data-active:shadow-none dark:data-active:border-transparent dark:data-active:bg-input"
+                  >
+                    <Icon />{label}
+                  </TabsTrigger>
+                ))}
               </TabsList>
               <Separator orientation="vertical" className="mx-1 h-5! max-sm:hidden" />
               <Select value={region || "all"} onValueChange={(v) => setRegion(v === "all" ? "" : v)}>
-                <SelectTrigger className="w-[calc(50%-0.25rem)] text-left sm:w-40 *:data-[slot=select-value]:flex-1" aria-label="Region">
+                <SelectTrigger className="w-[calc(50%-0.25rem)] text-left data-[size=default]:h-9 sm:w-40 *:data-[slot=select-value]:flex-1" aria-label="Region">
                   <GlobeIcon className="text-muted-foreground" />
                   <SelectValue />
                 </SelectTrigger>
@@ -249,10 +257,16 @@ export default function App() {
                 <CountryPicker countries={countries} value={country} onChange={setCountry} />
               </div>
               {view === "players" && (
-                <div className="flex items-center gap-2 sm:ml-auto">
-                  <Switch id="partners" checked={partnersOnly} onCheckedChange={setPartnersOnly} />
-                  <Label htmlFor="partners" className="font-normal text-muted-foreground">Partner teams only</Label>
-                </div>
+                <Toggle
+                  variant="outline"
+                  size="lg"
+                  pressed={partnersOnly}
+                  onPressedChange={setPartnersOnly}
+                  className="font-normal text-muted-foreground dark:bg-input/30 dark:hover:bg-input/50 data-[state=on]:border-foreground/25 data-[state=on]:bg-muted data-[state=on]:text-foreground dark:data-[state=on]:bg-input sm:ml-auto"
+                >
+                  <BadgeCheckIcon />
+                  Partner teams only
+                </Toggle>
               )}
             </div>
           </div>
@@ -311,7 +325,7 @@ export default function App() {
           </p>
         </footer>
       </main>
-      <Toaster theme="dark" position="bottom-center" />
+      <Toaster theme="dark" position="bottom-center" mobileOffset={{ bottom: "calc(16px + env(safe-area-inset-bottom, 0px))" }} />
     </TooltipProvider>
   );
 }

@@ -13,7 +13,7 @@ Every known account of every listed pro, matched to the player by PUUID, so you 
 [![Check](https://img.shields.io/github/actions/workflow/status/araise3/prodex/check.yml?branch=main&label=check&style=flat-square&labelColor=1b1b1f)](https://github.com/araise3/prodex/actions/workflows/check.yml)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-3f3f46?style=flat-square&labelColor=1b1b1f)](LICENSE)
 
-[**Open Pro Trackers**](https://valorant-pro-trackers.araise197.workers.dev) &nbsp;·&nbsp;
+[**Open the site**](https://valorant-pro-trackers.araise197.workers.dev) &nbsp;·&nbsp;
 [Download JSON](https://github.com/araise3/prodex/releases/latest/download/pro-players.json) &nbsp;·&nbsp;
 [Download CSV](https://github.com/araise3/prodex/releases/latest/download/pro-players.csv) &nbsp;·&nbsp;
 [Suggest a pro](https://github.com/araise3/prodex/issues/new?template=add-player.yml)
@@ -21,7 +21,7 @@ Every known account of every listed pro, matched to the player by PUUID, so you 
 <br>
 
 <a href="https://valorant-pro-trackers.araise197.workers.dev">
-  <img src=".github/assets/site.png" width="860" alt="Pro Trackers: a searchable table of VALORANT pros with country, team, region, peak RR and a tracker.gg button for each">
+  <img src=".github/assets/site.png" width="860" alt="The prodex site: a searchable table of VALORANT pros with country, team, region, peak RR and a tracker.gg button for each">
 </a>
 
 </div>
@@ -105,11 +105,12 @@ Riot IDs, linked socials, and which known pros an account plays with most. A mat
 is never enough. The list started as the pro search index of
 [vlravg](https://github.com/araise3/vlravg).
 
-## Pro Trackers
+## The site
 
-[Pro Trackers](https://valorant-pro-trackers.araise197.workers.dev) is the site built on this list:
+[The prodex site](https://valorant-pro-trackers.araise197.workers.dev) is built on this list:
 search any pro, filter by region, country or partner team, sort by peak RR, and open the real
-tracker.gg profile in one click. It lives in [`site/`](site), built with React, Vite and shadcn/ui,
+tracker.gg profile in one click. Anyone can suggest a missing pro right on the site, no GitHub
+account needed: suggestions arrive here as issues. It lives in [`site/`](site), built with React, Vite and shadcn/ui,
 and runs on a Cloudflare Worker that deploys on every push to `main`.
 
 It always reads the newest release, so a merged change shows up within minutes without a redeploy.
@@ -122,7 +123,7 @@ and links tracker.gg directly.
 players.json        the list, the single source of truth
 scripts/            check, format and build the release files (Node 20+, no dependencies)
 tests/              tests for the scripts
-site/               the Pro Trackers site and its Worker
+site/               the prodex site and its Worker
 .github/            issue forms, the check workflow and the release workflow
 ```
 

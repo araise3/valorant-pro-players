@@ -1,7 +1,7 @@
 {
   "name": "valorant-pro-trackers",
   "private": true,
-  "description": "Pro Trackers: search VALORANT pros and open their tracker.gg profiles.",
+  "description": "prodex: search VALORANT pros and open their real tracker.gg profiles.",
   "type": "module",
   "scripts": {
     "dev": "vite",

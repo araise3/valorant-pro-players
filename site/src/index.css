@@ -5,6 +5,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Hover styles only for a precise pointer: a tap on a phone would otherwise leave them stuck on
+   (Tailwind's default checks (hover: hover) alone, which some Android touchscreens claim). */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 /* No focus outlines or rings anywhere, after mouse or keyboard (the owner's call). The focus
    ring/border classes were also removed from src/components/ui; re-check after `shadcn add`.
    Keyboard focus shows as a background tint instead: src/main.jsx sets html[data-input] to
@@ -18,8 +28,8 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* Phone basics: no grey flash on tap, no 300ms tap delay, no text selection on long-press of a
-   control, no font inflation in landscape, and content kept clear of the notch in landscape. */
+/* Phone basics: no grey flash on tap, no 300ms tap delay, no text selection or callout on
+   long-press of a control, no font inflation in landscape, content clear of the notch. */
 html {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
@@ -34,6 +44,17 @@ body {
 :is(button, [role="button"], [role="tab"], [role="combobox"], [role="switch"], [data-slot="badge"], [data-slot="kbd"]) {
   -webkit-user-select: none;
   user-select: none;
+  -webkit-touch-callout: none;
+}
+/* iOS zooms into any field under 16px and never zooms back out; touch screens get 16px. */
+@media (pointer: coarse) {
+  :is(input, textarea, select) {
+    font-size: 16px !important;
+  }
+}
+/* Scrolling to the end of a dialog or a menu list stops there instead of moving the page behind. */
+:is([data-slot="dialog-content"], [data-slot="select-content"], [data-slot="command-list"], [data-slot="dropdown-menu-content"], [data-slot="popover-content"]) {
+  overscroll-behavior: contain;
 }
 
 /* Reduced motion: menus and popovers only fade, no zoom or slide. */
