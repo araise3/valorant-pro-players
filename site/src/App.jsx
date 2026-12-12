@@ -304,7 +304,7 @@ export default function App() {
 
         <Separator className="mt-14 mb-6" />
         <footer className="grid max-w-[65ch] gap-1.5 text-sm text-muted-foreground text-pretty">
-          <p>Some profiles are private on tracker.gg until the player makes them public there. Riot IDs change, so links always look up the current one.</p>
+          <p>Some profiles are private on tracker.gg until the player makes them public there. Riot IDs change, so links follow each account to its current one, checked every few hours.</p>
           <p>
             Data: <a className="text-foreground underline" href={REPO}>valorant-pro-players</a> (CC BY 4.0). Not affiliated with Riot
             Games or Tracker Network.

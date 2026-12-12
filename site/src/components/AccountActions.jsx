@@ -17,7 +17,10 @@ export function TrackerLogo({ compact }) {
   return <img src="/tracker-gg.svg" alt="" className={compact ? "size-3.5 object-cover object-left" : "h-3.5 w-auto"} />;
 }
 
-const go = (puuid) => "/go/" + puuid;
+// Straight to tracker.gg when the Worker sent the account's current Riot ID; otherwise /go/<puuid>,
+// which looks it up and redirects.
+const trackerHref = (acc) =>
+  acc.riotId ? `https://tracker.gg/valorant/profile/riot/${encodeURIComponent(acc.riotId)}/overview` : "/go/" + acc.puuid;
 
 // tracker.gg button for the main account, and a menu with alt accounts, Copy Riot ID and Copy link.
 // compact: the square logo only (team cards); rows switch to it on phones.
@@ -29,7 +32,7 @@ export function AccountActions({ player, compact = false, onRiotId }) {
   return (
     <ButtonGroup aria-label={`${player.handle}'s accounts`}>
       <Button variant="outline" size={compact ? "icon-sm" : "sm"} className={compact ? undefined : "max-sm:w-7 max-sm:px-0"} asChild>
-        <a href={go(main.puuid)} target="_blank" rel="noopener" aria-label={`Open ${player.handle} on Tracker.gg`} title="Open on Tracker.gg">
+        <a href={trackerHref(main)} target="_blank" rel="noopener" aria-label={`Open ${player.handle} on Tracker.gg`} title="Open on Tracker.gg">
           {compact ? (
             <TrackerLogo compact />
           ) : (
@@ -52,7 +55,7 @@ export function AccountActions({ player, compact = false, onRiotId }) {
           <DropdownMenuGroup>
             {accounts.map((acc, i) => (
               <DropdownMenuItem key={acc.puuid} asChild>
-                <a href={go(acc.puuid)} target="_blank" rel="noopener">
+                <a href={trackerHref(acc)} target="_blank" rel="noopener">
                   <TrackerLogo compact />
                   {i === 0 ? "Main account" : `Alt account ${i}`}
                   <ArrowUpRightIcon className="ml-auto" />
@@ -64,7 +67,7 @@ export function AccountActions({ player, compact = false, onRiotId }) {
           <DropdownMenuGroup>
             <DropdownMenuItem
               onSelect={async () => {
-                const id = await copyRiotId(player.handle, main.puuid);
+                const id = await copyRiotId(player.handle, main.puuid, main.riotId);
                 if (id) onRiotId?.(id);
               }}
             >

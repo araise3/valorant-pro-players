@@ -9,6 +9,9 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*", "/go/*"]
   },
+  // puuid -> current Riot ID, refreshed on a schedule (see scheduled() in worker/index.js)
+  "kv_namespaces": [{ "binding": "RIOT_IDS", "id": "92aa26adee0340058881ac4b30cd244f" }],
+  "triggers": { "crons": ["*/15 * * * *"] },
   "workers_dev": true,
   "observability": { "enabled": true }
 }

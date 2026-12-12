@@ -5,8 +5,11 @@
 // deploy time is the fallback when GitHub can't be reached.
 //
 // tracker.gg profile URLs need the account's current Riot ID (Name#TAG), which changes on every
-// rename, while the list only stores PUUIDs. So the page links /go/<puuid>, which looks up the
-// current Riot ID through vlravg and redirects.
+// rename, while the list only stores PUUIDs. A cron run every 15 minutes resolves a batch of
+// accounts through vlravg and keeps the results in KV (RIOT_IDS), so lookups cost the same no
+// matter how much traffic the site gets. /api/players hands the Riot IDs to the page, which links
+// tracker.gg directly. /go/<puuid> is the fallback for accounts not resolved yet: it reads KV and
+// only looks the account up live on a miss.
 
 import bundled from "../../players.json";
 
@@ -14,6 +17,17 @@ const RELEASE_URL = "https://github.com/araise3/valorant-pro-players/releases/la
 const ACCOUNT_API = "https://vlravg.com/api/account-by-puuid/";
 const CACHE_SECONDS = 600;
 const PUUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+// Scheduled refresh. vlravg answers account lookups from a HenrikDev key that allows 60 calls a
+// minute for all of vlravg, so the refresh takes a small, steady share: 20 lookups per 15-minute run,
+// 6 s apart (~80 an hour, about 2% of the key). That is 1,920 a day: ~500 accounts are each re-checked
+// about every MAX_AGE (6 h); with more, the oldest go first and a full pass takes longer. Each run
+// stays under the free plan's 50 subrequests and writes KV once (~96 writes a day).
+const KV_KEY = "riot-ids:v1";
+const BATCH = 20;
+const GAP_MS = 6000;
+const MAX_AGE_MS = 6 * 3600 * 1000;
+const RETRY_FAILED_MS = 3600 * 1000;
 
 async function loadPlayers() {
   try {
@@ -40,22 +54,83 @@ const page = (status, text) =>
 
 // Current Riot ID of an account in the list, or null. Only PUUIDs in the list are looked up, so the
 // site can't be used to resolve arbitrary players.
-async function riotId(puuid) {
+async function riotId(env, puuid) {
   const { players } = await loadPlayers();
   if (!players.some((p) => (p.accounts || []).some((a) => String(a.puuid).toLowerCase() === puuid))) return { known: false };
+  const stored = storedFor(await storedIds(env), puuid);
+  if (stored) return { known: true, name: stored.name, tag: stored.tag };
+  const r = await lookup(puuid); // not resolved by the cron yet
+  return r?.name ? { known: true, name: r.name, tag: r.tag } : { known: true };
+}
+
+// ---- stored Riot IDs ----
+// { updatedAt, accounts: { [puuid]: { name, tag, checkedAt, failedAt? } } }. KV's edge cache plus a
+// short in-memory copy keep reads low even under heavy traffic.
+let memo = null; // { at, map }
+async function storedIds(env, { fresh = false } = {}) {
+  if (!fresh && memo && Date.now() - memo.at < 60_000) return memo.map;
+  let map = null;
+  try {
+    map = await env.RIOT_IDS.get(KV_KEY, fresh ? { type: "json" } : { type: "json", cacheTtl: 300 });
+  } catch (err) {
+    console.error("KV read failed", err);
+  }
+  map ||= { updatedAt: null, accounts: {} };
+  if (!fresh) memo = { at: Date.now(), map };
+  return map;
+}
+const storedFor = (map, puuid) => {
+  const e = map.accounts[puuid];
+  return e?.name && e?.tag ? e : null;
+};
+
+// One live lookup: { name, tag } | { limited: true } | null
+async function lookup(puuid, { cache = true } = {}) {
   try {
     const res = await fetch(ACCOUNT_API + puuid, {
       headers: { Accept: "application/json" },
-      cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 3600, "300-599": 0 } },
+      ...(cache ? { cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 3600, "300-599": 0 } } } : {}),
     });
+    if (res.status === 429) return { limited: true };
     const account = res.ok ? (await res.json())?.data : null;
-    if (account?.name && account?.tag && String(account.puuid || "").toLowerCase() === puuid) {
-      return { known: true, name: account.name, tag: account.tag };
-    }
+    if (account?.name && account?.tag && String(account.puuid || "").toLowerCase() === puuid) return { name: account.name, tag: account.tag };
   } catch (err) {
     console.error("account lookup failed", err);
   }
-  return { known: true };
+  return null;
+}
+
+async function refresh(env) {
+  const { players } = await loadPlayers();
+  const puuids = [...new Set(players.flatMap((p) => (p.accounts || []).map((a) => String(a.puuid).toLowerCase())))].filter((id) => PUUID_RE.test(id));
+  const map = await storedIds(env, { fresh: true });
+  const now = Date.now();
+  const listed = new Set(puuids);
+  let changed = false;
+  for (const id of Object.keys(map.accounts)) if (!listed.has(id)) { delete map.accounts[id]; changed = true; }
+
+  // never resolved first, then the stalest; failures wait an hour before another try
+  const due = puuids
+    .map((id) => ({ id, e: map.accounts[id] }))
+    .filter(({ e }) => !e || (now - (e.checkedAt || 0) > MAX_AGE_MS && now - (e.failedAt || 0) > RETRY_FAILED_MS))
+    .sort((a, b) => !!a.e?.name - !!b.e?.name || (a.e?.checkedAt || 0) - (b.e?.checkedAt || 0))
+    .slice(0, BATCH);
+
+  let resolved = 0, failed = 0, limited = false;
+  for (const { id, e } of due) {
+    const r = await lookup(id, { cache: false });
+    if (r?.limited) { limited = true; break; } // back off until the next run
+    if (r) { map.accounts[id] = { name: r.name, tag: r.tag, checkedAt: Date.now() }; resolved++; }
+    else { map.accounts[id] = { ...e, failedAt: Date.now() }; failed++; } // keep the last known Riot ID
+    changed = true;
+    await new Promise((ok) => setTimeout(ok, GAP_MS));
+  }
+  if (changed) {
+    map.updatedAt = new Date().toISOString();
+    await env.RIOT_IDS.put(KV_KEY, JSON.stringify(map));
+  }
+  const known = puuids.filter((id) => storedFor(map, id)).length;
+  console.log(`riot-id refresh: ${due.length} due, ${resolved} resolved, ${failed} failed${limited ? ", rate-limited (stopped)" : ""}; ${known}/${puuids.length} accounts known`);
 }
 
 const trackerUrl = (name, tag) => `https://tracker.gg/valorant/profile/riot/${encodeURIComponent(`${name}#${tag}`)}/overview`;
@@ -66,9 +141,17 @@ export default {
     const path = url.pathname;
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
 
+    // the list, with each account's current Riot ID where the cron has resolved it
     if (path === "/api/players") {
-      const { version, players } = await loadPlayers();
-      return json({ version, players }, 200, { "Cache-Control": `public, max-age=${CACHE_SECONDS}` });
+      const [{ version, players }, map] = await Promise.all([loadPlayers(), storedIds(env)]);
+      const withIds = players.map((p) => ({
+        ...p,
+        accounts: (p.accounts || []).map((a) => {
+          const e = storedFor(map, String(a.puuid).toLowerCase());
+          return e ? { ...a, riotId: `${e.name}#${e.tag}` } : a;
+        }),
+      }));
+      return json({ version, riotIdsUpdatedAt: map.updatedAt, players: withIds }, 200, { "Cache-Control": `public, max-age=${CACHE_SECONDS}` });
     }
 
     // GET /api/account/<puuid> → { name, tag, tracker }
@@ -76,7 +159,7 @@ export default {
     if (am) {
       const puuid = am[1].toLowerCase();
       if (!PUUID_RE.test(puuid)) return json({ error: "unknown account" }, 404);
-      const r = await riotId(puuid);
+      const r = await riotId(env, puuid);
       if (!r.known) return json({ error: "unknown account" }, 404);
       if (!r.name) return json({ error: "lookup failed" }, 503, { "Cache-Control": "no-store" });
       return json({ name: r.name, tag: r.tag, tracker: trackerUrl(r.name, r.tag) }, 200, { "Cache-Control": "public, max-age=3600" });
@@ -87,15 +170,19 @@ export default {
     if (gm) {
       const puuid = gm[1].toLowerCase();
       if (!PUUID_RE.test(puuid)) return page(404, "Unknown account.");
-      const r = await riotId(puuid);
+      const r = await riotId(env, puuid);
       if (!r.known) return page(404, "Unknown account.");
       if (!r.name) return page(503, "Couldn't look up this account's Riot ID right now. Try again in a minute.");
       return new Response(null, {
         status: 302,
-        headers: { Location: trackerUrl(r.name, r.tag), "Cache-Control": "public, max-age=3600", "X-Robots-Tag": "noindex" },
+        headers: { Location: trackerUrl(r.name, r.tag), "Cache-Control": `public, max-age=${CACHE_SECONDS}`, "X-Robots-Tag": "noindex" },
       });
     }
 
     return env.ASSETS.fetch(request);
+  },
+
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(refresh(env));
   },
 };

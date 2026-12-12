@@ -17,7 +17,13 @@ async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
 }
 
-export async function copyRiotId(handle, puuid) {
+// known: the Riot ID /api/players already sent, so most copies need no lookup
+export async function copyRiotId(handle, puuid, known) {
+  if (known) {
+    if (await copy(known)) toast.success(`Copied ${known}`, { description: `${handle}'s current Riot ID` });
+    else toast(`${handle} is ${known}`);
+    return known;
+  }
   const pending = toast.loading(`Looking up ${handle}'s Riot ID…`);
   try {
     const id = await riotIdOf(puuid);
