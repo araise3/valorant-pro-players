@@ -15,7 +15,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CountryPicker } from "@/components/CountryPicker";
 import { Pager } from "@/components/Pager";
-import { PlayersTable, sortPlayers } from "@/components/PlayersTable";
+import { PlayersTable, firstSortDir, sortPlayers } from "@/components/PlayersTable";
 import { TeamsView } from "@/components/TeamsView";
 import { REGIONS, countriesOf, filterPlayers, prepare, teamsOf } from "@/lib/players";
 
@@ -145,9 +145,13 @@ export default function App() {
   const players = data?.players || [];
   const filters = { query, region, country, partnersOnly };
   const results = useMemo(() => sortPlayers(filterPlayers(players, filters), sort), [players, query, region, country, partnersOnly, sort]); // eslint-disable-line react-hooks/exhaustive-deps
-  // header click: ascending, then descending, then back to the default order
+  // header click: first direction (ascending; descending for numbers), then the other, then the default order
   const onSort = (key) =>
-    setSort((s) => (s?.key !== key ? { key, dir: "asc" } : s.dir === "asc" ? { key, dir: "desc" } : null));
+    setSort((s) => {
+      const first = firstSortDir(key);
+      if (s?.key !== key) return { key, dir: first };
+      return s.dir === first ? { key, dir: first === "asc" ? "desc" : "asc" } : null;
+    });
   const teams = useMemo(() => teamsOf(players, filters), [players, query, region, country]); // eslint-disable-line react-hooks/exhaustive-deps
   const countries = useMemo(() => countriesOf(players), [players]);
   const stats = useMemo(

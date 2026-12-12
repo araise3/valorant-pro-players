@@ -14,7 +14,11 @@ const COLUMNS = [
   { key: "country", label: "Country", className: "max-sm:hidden" },
   { key: "team", label: "Team" },
   { key: "region", label: "Region", className: "max-md:hidden" },
+  { key: "peak", label: "Peak", numeric: true },
 ];
+
+// Numbers read best highest first, so their first click sorts descending.
+export const firstSortDir = (key) => (COLUMNS.find((c) => c.key === key)?.numeric ? "desc" : "asc");
 
 const text = (s) => String(s || "");
 const VALUE = {
@@ -22,18 +26,28 @@ const VALUE = {
   country: (p) => (p.countryCode ? countryName(p.countryCode) : ""),
   team: (p) => text(p.team),
   region: (p) => text(p.region),
+  // rank first, then RR, so an Immortal peak never outranks a Radiant one with less RR
+  peak: (p) => (p.peak?.rr != null ? p.peak.tier * 1e5 + p.peak.rr : null),
 };
 
-// Sorted copy; blanks (no team, no country) always last.
+const compare = (x, y) => (typeof x === "number" ? x - y : x.localeCompare(y, "en", { sensitivity: "base" }));
+
+// Sorted copy; blanks (no team, no country, no peak) always last.
 export function sortPlayers(players, sort) {
   if (!sort) return players;
   const get = VALUE[sort.key];
   const dir = sort.dir === "desc" ? -1 : 1;
   return [...players].sort((a, b) => {
     const x = get(a), y = get(b);
-    if (!x !== !y) return x ? -1 : 1;
-    return dir * x.localeCompare(y, "en", { sensitivity: "base" }) || a._handle.localeCompare(b._handle);
+    const blankX = x == null || x === "", blankY = y == null || y === "";
+    if (blankX !== blankY) return blankX ? 1 : -1;
+    return (blankX ? 0 : dir * compare(x, y)) || a._handle.localeCompare(b._handle);
   });
+}
+
+function PeakCell({ peak }) {
+  if (peak?.rr == null) return <span className="text-muted-foreground/60" title={peak ? "No RR on record" : "No public peak on record"}>—</span>;
+  return <span className="tabular-nums">{peak.rr.toLocaleString("en")} RR</span>;
 }
 
 function SortHeader({ column, sort, onSort }) {
@@ -65,6 +79,7 @@ export function PlayersTable({ players, sort, onSort }) {
         <col className="w-44 max-sm:hidden" />
         <col className="sm:w-52" />
         <col className="w-28 max-md:hidden" />
+        <col className="w-20 sm:w-28" />
         <col className="w-17 sm:w-40" />
       </colgroup>
       <TableHeader>
@@ -106,6 +121,9 @@ export function PlayersTable({ players, sort, onSort }) {
                 )}
               </TableCell>
               <TableCell className="text-muted-foreground max-md:hidden">{p.region}</TableCell>
+              <TableCell>
+                <PeakCell peak={p.peak} />
+              </TableCell>
               <TableCell>
                 <div className="flex justify-end">
                   <AccountActions player={p} />

@@ -1,3 +1,5 @@
+import peaks from "@/lib/peaks.json";
+
 export const REGIONS = ["Americas", "EMEA", "Pacific", "China"];
 
 // accents dropped, case-insensitive (same folding as the repo's handle check)
@@ -9,10 +11,21 @@ export function countryName(code) {
   try { return regionNames.of(code.toUpperCase()) || code.toUpperCase(); } catch { return code.toUpperCase(); }
 }
 
+// Highest peak across a player's accounts: tier first, then RR. null when none is on record.
+function peakOf(p) {
+  let best = null;
+  for (const a of p.accounts || []) {
+    const pk = peaks.accounts[String(a.puuid).toLowerCase()];
+    if (pk && (!best || pk.tier > best.tier || (pk.tier === best.tier && (pk.rr ?? -1) > (best.rr ?? -1)))) best = pk;
+  }
+  return best;
+}
+
 export const prepare = (players) =>
   players.map((p) => ({
     ...p,
     countryCode: p.countryCode ? p.countryCode.toUpperCase() : null,
+    peak: peakOf(p),
     _handle: fold(p.handle),
     _team: fold(p.team),
     _code: fold(p.teamCode),
