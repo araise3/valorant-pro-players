@@ -8,11 +8,15 @@ import { RegionLabel } from "@/components/RegionLogo";
 import { countryName } from "@/lib/players";
 
 // The player directory as a table: one fact per column, headers you can sort by, the tracker.gg
-// button in a last column without a header. Narrow screens drop Country and Region (the flag
+// button in a last column without a header. Narrow screens drop Country, then Region (the flag
 // moves next to the handle) instead of squeezing every column.
+// Widths: each fixed column fits its longest value (measured from the list: "Dominican Republic",
+// "Rex Regum Qeon", "1,271 RR") plus the same 24px gap, so the space between columns is even and
+// whatever is left goes to Player. From lg the table is always 961px wide (max-w-5xl), so its spare
+// room is split evenly across the gaps instead of all landing after the handles.
 const COLUMNS = [
   { key: "player", label: "Player" },
-  { key: "country", label: "Country", className: "max-sm:hidden" },
+  { key: "country", label: "Country", className: "max-lg:hidden" },
   { key: "team", label: "Team" },
   { key: "region", label: "Region", className: "max-md:hidden" },
   { key: "peak", label: "Peak", numeric: true },
@@ -74,14 +78,14 @@ function SortHeader({ column, sort, onSort }) {
 
 export function PlayersTable({ players, sort, onSort }) {
   return (
-    <Table className="table-fixed [&_tr>:first-child]:pl-3 sm:[&_tr>:first-child]:pl-4 [&_tr>:last-child]:pr-3 sm:[&_tr>:last-child]:pr-4">
+    <Table className="table-fixed [&_tr>*]:px-2 sm:[&_tr>*]:px-3 [&_tr>:first-child]:pl-3 sm:[&_tr>:first-child]:pl-4 [&_tr>:last-child]:pr-3 sm:[&_tr>:last-child]:pr-4">
       <colgroup>
         <col />
-        <col className="w-44 max-sm:hidden" />
-        <col className="w-16 sm:w-52" />
-        <col className="w-28 max-md:hidden" />
-        <col className="w-20 sm:w-28" />
-        <col className="w-17 sm:w-40" />
+        <col className="w-49 max-lg:hidden" />
+        <col className="w-16 sm:w-44 lg:w-47" />
+        <col className="w-27 max-md:hidden lg:w-30" />
+        <col className="w-20 sm:w-21 lg:w-24" />
+        <col className="w-17 sm:w-41 lg:w-44" />
       </colgroup>
       <TableHeader>
         <TableRow className="hover:bg-transparent">
@@ -96,7 +100,7 @@ export function PlayersTable({ players, sort, onSort }) {
             <TableRow key={p.handle} className="h-12">
               <TableHead scope="row" className="h-auto font-medium">
                 <span className="flex min-w-0 items-center gap-2.5">
-                  <Flag code={p.countryCode} className="sm:hidden!" />
+                  <Flag code={p.countryCode} className="lg:hidden!" />
                   <span className="truncate" title={p.handle}>{p.handle}</span>
                   {alts > 0 && (
                     <Badge variant="secondary" className="shrink-0 tabular-nums" title={`${alts} more ${alts === 1 ? "account" : "accounts"}`}>
@@ -105,9 +109,9 @@ export function PlayersTable({ players, sort, onSort }) {
                   )}
                 </span>
               </TableHead>
-              <TableCell className="max-sm:hidden">
+              <TableCell className="max-lg:hidden">
                 {p.countryCode && (
-                  <span className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex min-w-0 items-center gap-2.5" title={countryName(p.countryCode)}>
                     <Flag code={p.countryCode} />
                     <span className="truncate text-muted-foreground">{countryName(p.countryCode)}</span>
                   </span>
