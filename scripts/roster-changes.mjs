@@ -43,6 +43,7 @@ const LIQUIPEDIA_PAGES = {
   Levi: null, // Alessandro Di Tomo
   will: ['Will'], // William Cheng
   AAK: ['AakRR'], // 施叶凯 (cuba#1200)
+  hfmi0dzjc9: ['Zjc'], // Zjc on Liquipedia (SEMIFORMALPLAYER#noob)
 };
 
 const args = process.argv.slice(2);

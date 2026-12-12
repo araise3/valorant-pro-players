@@ -845,6 +845,19 @@
     ]
   },
   {
+    "handle": "cb",
+    "team": "Nova Esports",
+    "teamCode": "NOVA",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "22d23163-21f8-5999-afb4-8b82523f3368"
+      }
+    ]
+  },
+  {
     "handle": "Chadi",
     "team": "Pixel Lumina",
     "teamCode": "PXL",
@@ -1794,6 +1807,19 @@
     ]
   },
   {
+    "handle": "Flex1n",
+    "team": "Dragon Ranger Gaming",
+    "teamCode": "DRG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "580079fb-b682-571b-a5e0-728663ee264f"
+      }
+    ]
+  },
+  {
     "handle": "Flicker",
     "team": "DRX",
     "teamCode": "DRX",
@@ -2154,6 +2180,19 @@
     "accounts": [
       {
         "puuid": "e38498c2-d8c7-5d65-9a65-d40007333111"
+      }
+    ]
+  },
+  {
+    "handle": "hfmi0dzjc9",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "69b6fdb4-8f54-590a-85b5-f931e602035c"
       }
     ]
   },
@@ -2694,6 +2733,19 @@
     ]
   },
   {
+    "handle": "Kai",
+    "team": "Trace Esports",
+    "teamCode": "TE",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "ee204c5d-591e-5ba6-82d2-a841f825e26e"
+      }
+    ]
+  },
+  {
     "handle": "Kajuks",
     "team": "F9 EICAR",
     "teamCode": "F9",
@@ -3158,6 +3210,19 @@
     "accounts": [
       {
         "puuid": "36f2ad08-f87e-5f52-96d4-ba4bebbdb70e"
+      }
+    ]
+  },
+  {
+    "handle": "Levius",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "a1ddefbd-9d20-55fd-b4e1-277b520abf5b"
       }
     ]
   },
@@ -3961,6 +4026,19 @@
     ]
   },
   {
+    "handle": "nobody",
+    "team": "Trace Esports",
+    "teamCode": "TE",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "921060ad-b714-50a4-8586-1a6bc37526c3"
+      }
+    ]
+  },
+  {
     "handle": "Noia",
     "team": "Shopify Rebellion Gold",
     "teamCode": "SRG",
@@ -4565,6 +4643,19 @@
     ]
   },
   {
+    "handle": "rushia",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "8f5b7f52-4974-5ca5-a9b6-30c3936a5083"
+      }
+    ]
+  },
+  {
     "handle": "ruso",
     "team": null,
     "teamCode": null,
@@ -4734,6 +4825,19 @@
     ]
   },
   {
+    "handle": "Scales",
+    "team": "Any Questions Gaming",
+    "teamCode": "AQG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "412a0cac-bc8b-5317-b7f5-bd27956e0d46"
+      }
+    ]
+  },
+  {
     "handle": "seoldam",
     "team": "Murash Gaming",
     "teamCode": "MRG",
@@ -4821,6 +4925,19 @@
     "accounts": [
       {
         "puuid": "fdbed905-528e-5823-81b1-b9e6ad451ec5"
+      }
+    ]
+  },
+  {
+    "handle": "Sharks",
+    "team": "TYLOO",
+    "teamCode": "TYL",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "43835372-de1f-5c08-a5c3-62f615874610"
       }
     ]
   },
@@ -4955,6 +5072,19 @@
     ]
   },
   {
+    "handle": "SiuFatBB",
+    "team": "TYLOO",
+    "teamCode": "TYL",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "HK",
+    "accounts": [
+      {
+        "puuid": "b033af39-c518-5d0b-82fd-3a781afb75a7"
+      }
+    ]
+  },
+  {
     "handle": "sizo",
     "team": "NAVI Junior",
     "teamCode": "NAVI",
@@ -4993,6 +5123,19 @@
       },
       {
         "puuid": "00904b25-8b37-56cf-b257-ca1b656b9c50"
+      }
+    ]
+  },
+  {
+    "handle": "slowly",
+    "team": "TYLOO",
+    "teamCode": "TYL",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "d386d74b-260e-5c51-bd05-c35e65d6885f"
       }
     ]
   },
@@ -5201,6 +5344,19 @@
     "accounts": [
       {
         "puuid": "b0c8c993-b3c3-59ae-a5c0-9e401bb4a2af"
+      }
+    ]
+  },
+  {
+    "handle": "stew",
+    "team": "EDward Gaming",
+    "teamCode": "EDG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "KR",
+    "accounts": [
+      {
+        "puuid": "4673746b-aa0c-5074-b5af-aa0994a3e06e"
       }
     ]
   },
@@ -6202,6 +6358,19 @@
     "accounts": [
       {
         "puuid": "97f17224-12f6-5a67-a565-91e2265786d9"
+      }
+    ]
+  },
+  {
+    "handle": "YoungX",
+    "team": null,
+    "teamCode": null,
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "075cb43c-e68a-5d34-9a3b-d567dc2ef3bf"
       }
     ]
   },
