@@ -35,7 +35,7 @@ on the real account. prodex keeps the accounts that actually belong to each pro,
 account identifier that never changes, even when the player renames.
 
 - **Every account**, not just the main: alts are listed in order, main first.
-- **Team, region and country** for each pro, with VCT partner teams marked, kept current from Liquipedia every week.
+- **Team, region and country** for each pro, with VCT partner teams marked, kept current every week from Rostermania and Liquipedia.
 - **Dated releases** in JSON and CSV, with a change list for each.
 - **Checked on every change**: a CI check validates and formats the list, so the files stay clean.
 
@@ -120,11 +120,20 @@ directly.
 
 ## Rosters
 
-Every Monday the **Rosters** workflow compares each pro's team with the teams' current lineups on
-[Liquipedia](https://liquipedia.net/valorant/) and opens one pull request, "Roster changes", with
-every move and its source. A person looks it over and merges it; pros in a lineup who aren't on the
-list yet are named in the pull request so their accounts can be added. Roster data comes from
-Liquipedia under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+Every Monday the **Rosters** workflow brings each pro's team up to date and opens one pull request,
+"Roster changes", with every move and its source. A person looks it over and merges it.
+
+- [Rostermania](https://vctrostermania.com) decides for every team it tracks (the partner teams and
+  more), rumours included, as the list does.
+- [Liquipedia](https://liquipedia.net/valorant/)'s transfers fill in everyone else, and never put a
+  pro on, or take one off, a team Rostermania tracks. Its data is under
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- Pros on a partner roster who aren't on the list yet are named in the pull request, so their
+  accounts can be added.
+- Where several Liquipedia players share a handle, `LIQUIPEDIA_PAGES` in
+  `scripts/roster-changes.mjs` pins the right page.
+
+The workflow reads Rostermania's private repository with the `ROSTERMANIA_TOKEN` secret.
 
 ## Repository
 

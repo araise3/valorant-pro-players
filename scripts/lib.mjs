@@ -10,7 +10,7 @@ const TEAM_CODE_RE = /^[A-Za-z0-9]{1,6}$/;
 // list is what marks the partners (the release files carry it as "partner" on each player, and the
 // site's partner filter and Teams view use it). Add a code here when a partner team joins the list.
 export const PARTNER_TEAMS = new Set([
-  '100T', 'AG', 'BBL', 'BLG', 'CR', 'EDG', 'FNC', 'FS', 'FUT', 'G2', 'GEN', 'JDG', 'KC', 'KRU', 'LEV', 'LOUD',
+  '100T', 'AG', 'BBL', 'BLG', 'CR', 'EDG', 'FNC', 'FS', 'FUT', 'G2', 'GAM', 'GEN', 'JDG', 'KC', 'KRU', 'LEV', 'LOUD',
   'M8', 'MIBR', 'NRG', 'PRX', 'RRQ', 'SEN', 'T1', 'TE', 'TH', 'TL', 'TYL', 'VIT', 'WBG', 'XLG', 'ZETA',
 ]);
 export const isPartner = player => PARTNER_TEAMS.has(String(player?.teamCode ?? '').toUpperCase());

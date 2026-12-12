@@ -1,6 +1,6 @@
 name: Rosters
 
-# Checks every listed pro's team against the partner teams' current lineups on Liquipedia
+# Checks every listed pro's team against Rostermania and Liquipedia
 # (scripts/roster-changes.mjs) and puts the changes in one pull request, "Roster changes", for a
 # person to look over and merge. Nothing changes on main until then. Runs every Monday and by hand.
 #
@@ -29,13 +29,22 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      # Rostermania's rosters win over Liquipedia's. Its repository is private: ROSTERMANIA_TOKEN is a
+      # fine-grained token with read access to araise3/rostermania's contents.
+      - uses: actions/checkout@v4
+        with:
+          repository: araise3/rostermania
+          token: ${{ secrets.ROSTERMANIA_TOKEN }}
+          path: rostermania
+          sparse-checkout: data/rostermania.json
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
 
-      - name: Compare with Liquipedia
+      - name: Compare with Rostermania and Liquipedia
         id: compare
-        run: node scripts/roster-changes.mjs --write --report "$RUNNER_TEMP/report.md"
+        run: node scripts/roster-changes.mjs --write --rostermania rostermania/data/rostermania.json --report "$RUNNER_TEMP/report.md"
 
       - name: Summary
         if: always()
@@ -47,7 +56,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$BRANCH"
-          git commit -am "Roster changes from Liquipedia ($(date -u +%Y-%m-%d))"
+          git commit -am "Roster changes ($(date -u +%Y-%m-%d))"
           git push --force origin "$BRANCH"
           title="Roster changes ($(date -u +%Y-%m-%d))"
           if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
@@ -56,10 +65,10 @@ jobs:
             gh pr create --head "$BRANCH" --base main --title "$title" --body-file "$RUNNER_TEMP/report.md"
           fi
 
-      # Liquipedia caught up with the list (someone fixed it by hand): the open PR is stale.
+      # The sources caught up with the list (someone fixed it by hand): the open PR is stale.
       - name: Close a stale pull request
         if: steps.compare.outputs.changes == '0'
         run: |
           if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
-            gh pr close "$BRANCH" --delete-branch --comment "No roster changes left: the list matches Liquipedia."
+            gh pr close "$BRANCH" --delete-branch --comment "No roster changes left: the list matches Rostermania and Liquipedia."
           fi
