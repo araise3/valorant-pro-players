@@ -15,7 +15,11 @@ import { readFileSync, appendFileSync } from "node:fs";
 const ACCOUNT_ID = "93c06b602c99e1f2aff33315515de690";
 const NAMESPACE_ID = "92aa26adee0340058881ac4b30cd244f"; // RIOT_IDS in site/wrangler.jsonc
 const KV_KEY = "riot-ids:v1";
-const ACCOUNT_API = "https://vlravg.com/api/account-by-puuid/";
+// vlravg's pages.dev address, not vlravg.com: the vlravg.com zone runs Bot Fight Mode, which
+// challenges every request from GitHub's runners (Microsoft's network, AS8075). Same deployment,
+// same API and pacing; the pages.dev host is outside the zone.
+const ACCOUNT_API = "https://vlravg1.pages.dev/api/account-by-puuid/";
+const ABORT_AFTER = 10; // this many failures before the first success means the API is refusing us
 const GAP_MS = { workflow: 2200, site: 3000 };
 const MAX_WAITS = 6; // 429 waits per account before giving up on it for this run
 const PUUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -47,6 +51,7 @@ async function writeStore(map) {
 }
 
 // { name, tag } | { limited: retryAfterMs } | null
+let lastProblem = "";
 async function lookup(puuid, pool) {
   try {
     const res = await fetch(ACCOUNT_API + puuid, {
@@ -57,9 +62,16 @@ async function lookup(puuid, pool) {
       const body = await res.json().catch(() => ({}));
       return { limited: Math.min(Math.max(Number(body.retryAfterMs) || 5000, 1000), 60000) };
     }
-    const account = res.ok ? (await res.json())?.data : null;
+    if (!res.ok) {
+      lastProblem = `HTTP ${res.status} ${res.headers.get("content-type") || ""}`.trim();
+      if (res.status !== 404) console.warn(`lookup ${puuid}: ${lastProblem}`);
+      return null;
+    }
+    const account = (await res.json().catch(() => null))?.data;
     if (account?.name && account?.tag && String(account.puuid || "").toLowerCase() === puuid) return { name: account.name, tag: account.tag };
+    lastProblem = "no Riot ID in the answer";
   } catch (err) {
+    lastProblem = err.message;
     console.warn(`lookup ${puuid}: ${err.message}`);
   }
   return null;
@@ -95,6 +107,9 @@ for (const [i, id] of order.entries()) {
   } else {
     map.accounts[id] = { ...before, failedAt: Date.now() }; // keep the last known Riot ID
     failed++;
+    // Stop before writing anything if vlravg refuses every request (a block, an outage): the
+    // stored IDs stay as they were and the run shows as failed instead of "success, 0 resolved".
+    if (!resolved && failed >= ABORT_AFTER) throw new Error(`vlravg refused the first ${failed} lookups (last: ${lastProblem}); nothing written`);
   }
   if ((i + 1) % 50 === 0) console.log(`${i + 1}/${order.length} looked up`);
   await sleep(GAP_MS[pool]);
@@ -107,3 +122,5 @@ if (dryRun) console.log("dry run, not written");
 else await writeStore(map);
 console.log(summary);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
+// Most lookups failing is worth a red run, even though what did resolve was saved.
+if (failed > resolved) { console.error(`More lookups failed than resolved (last: ${lastProblem})`); process.exitCode = 1; }
