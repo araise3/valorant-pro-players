@@ -75,9 +75,9 @@ export function PlayersTable({ players, sort, onSort }) {
   return (
     <Table className="table-fixed [&_tr>:first-child]:pl-3 sm:[&_tr>:first-child]:pl-4 [&_tr>:last-child]:pr-3 sm:[&_tr>:last-child]:pr-4">
       <colgroup>
-        <col className="max-sm:w-[36%]" />
+        <col />
         <col className="w-44 max-sm:hidden" />
-        <col className="sm:w-52" />
+        <col className="w-16 sm:w-52" />
         <col className="w-28 max-md:hidden" />
         <col className="w-20 sm:w-28" />
         <col className="w-17 sm:w-40" />
@@ -114,9 +114,10 @@ export function PlayersTable({ players, sort, onSort }) {
               </TableCell>
               <TableCell>
                 {p.teamCode && (
-                  <span className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+                  <span className="flex min-w-0 items-center gap-2" title={p.team}>
                     <TeamLogo code={p.teamCode} className="-ml-2 sm:-ml-1.5" />
-                    <span className="truncate" title={p.team}>{p.team}</span>
+                    {/* phones show the logo alone; the name stays for screen readers */}
+                    <span className="truncate max-sm:sr-only">{p.team}</span>
                   </span>
                 )}
               </TableCell>

@@ -28,10 +28,13 @@ function validate(f) {
   return errors;
 }
 
-function Field({ id, label, hint, error, children }) {
+function Field({ id, label, optional, hint, error, children }) {
   return (
-    <div className="grid gap-1.5">
-      <Label htmlFor={id}>{label}</Label>
+    <div className="grid content-start gap-2">
+      <div className="flex items-baseline justify-between gap-2">
+        <Label htmlFor={id}>{label}</Label>
+        {optional && <span className="text-xs text-muted-foreground">Optional</span>}
+      </div>
       {children}
       {error ? <p id={`${id}-error`} className="text-xs text-destructive">{error}</p> : hint && <p className="text-xs text-muted-foreground">{hint}</p>}
     </div>
@@ -124,11 +127,11 @@ export function SuggestDialog({ children, initialHandle = "" }) {
             <div className="grid gap-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field id="s-handle" label="Pro" error={errors.handle}>
-                  <Input id="s-handle" value={form.handle} onChange={set("handle")} placeholder="aspas" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" maxLength={40} aria-invalid={!!errors.handle} />
+                  <Input id="s-handle" className="h-9" value={form.handle} onChange={set("handle")} placeholder="aspas" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="next" maxLength={40} aria-invalid={!!errors.handle} />
                 </Field>
                 <Field id="s-region" label="Region" error={errors.region}>
                   <Select value={form.region} onValueChange={set("region")}>
-                    <SelectTrigger id="s-region" className="w-full" aria-invalid={!!errors.region}><SelectValue placeholder="Pick one" /></SelectTrigger>
+                    <SelectTrigger id="s-region" className="w-full data-[size=default]:h-9" aria-invalid={!!errors.region}><SelectValue placeholder="Pick one" /></SelectTrigger>
                     <SelectContent>
                       {[...REGIONS, "Not sure"].map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}
                     </SelectContent>
@@ -137,15 +140,15 @@ export function SuggestDialog({ children, initialHandle = "" }) {
               </div>
 
               <Field id="s-accounts" label="Riot ID" hint="Name#TAG. Several accounts? One per line." error={errors.accounts}>
-                <Textarea id="s-accounts" value={form.accounts} onChange={set("accounts")} placeholder="Name#TAG" rows={2} className="min-h-0 font-mono text-sm" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} aria-invalid={!!errors.accounts} />
+                <Textarea id="s-accounts" value={form.accounts} onChange={set("accounts")} placeholder="Name#TAG" rows={1} className="min-h-9 resize-none py-[5px] font-mono text-sm" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} aria-invalid={!!errors.accounts} />
               </Field>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <Field id="s-team" label="Team" hint="Optional">
-                  <Input id="s-team" value={form.team} onChange={set("team")} placeholder="FUT Esports" autoComplete="off" enterKeyHint="next" maxLength={60} />
+                <Field id="s-team" label="Team" optional>
+                  <Input id="s-team" className="h-9" value={form.team} onChange={set("team")} placeholder="FUT Esports" autoComplete="off" enterKeyHint="next" maxLength={60} />
                 </Field>
-                <Field id="s-country" label="Country" hint="Optional">
-                  <Input id="s-country" value={form.country} onChange={set("country")} placeholder="Brazil" autoComplete="off" enterKeyHint="next" maxLength={40} />
+                <Field id="s-country" label="Country" optional>
+                  <Input id="s-country" className="h-9" value={form.country} onChange={set("country")} placeholder="Brazil" autoComplete="off" enterKeyHint="next" maxLength={40} />
                 </Field>
               </div>
 
@@ -153,8 +156,8 @@ export function SuggestDialog({ children, initialHandle = "" }) {
                 <Textarea id="s-evidence" value={form.evidence} onChange={set("evidence")} placeholder="twitch.tv/… shows this account in the top left" rows={3} maxLength={2000} aria-invalid={!!errors.evidence} />
               </Field>
 
-              <Field id="s-contact" label="Your Discord or X" hint="Optional, in case we have a question. Everything you send is posted publicly on GitHub.">
-                <Input id="s-contact" value={form.contact} onChange={set("contact")} placeholder="@yourname" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="send" maxLength={60} />
+              <Field id="s-contact" label="Your Discord or X" optional hint="In case we have a question. Everything you send is posted publicly on GitHub.">
+                <Input id="s-contact" className="h-9" value={form.contact} onChange={set("contact")} placeholder="@yourname" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} enterKeyHint="send" maxLength={60} />
               </Field>
 
               {/* left empty by people; bots that fill every field get dropped */}

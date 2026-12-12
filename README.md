@@ -7,8 +7,8 @@
 **The open index of VALORANT pro accounts.**<br>
 Every known account of every listed pro, matched to the player by PUUID, so you always find the real one.
 
-[![Pros](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2Faraise3%2Fprodex%2Freleases%2Flatest%2Fdownload%2Fpro-players.json&query=%24.playerCount&label=pros&style=flat-square&labelColor=1b1b1f&color=ff4655)](https://github.com/araise3/prodex/releases/latest)
-[![Accounts](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2Faraise3%2Fprodex%2Freleases%2Flatest%2Fdownload%2Fpro-players.json&query=%24.accountCount&label=accounts&style=flat-square&labelColor=1b1b1f&color=ff4655)](https://github.com/araise3/prodex/releases/latest)
+[![Pros](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2Faraise3%2Fprodex%2Freleases%2Flatest%2Fdownload%2Fpro-players.json&query=%24.playerCount&label=pros&style=flat-square&labelColor=1b1b1f&color=c6f432)](https://github.com/araise3/prodex/releases/latest)
+[![Accounts](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2Faraise3%2Fprodex%2Freleases%2Flatest%2Fdownload%2Fpro-players.json&query=%24.accountCount&label=accounts&style=flat-square&labelColor=1b1b1f&color=c6f432)](https://github.com/araise3/prodex/releases/latest)
 [![Latest release](https://img.shields.io/github/v/release/araise3/prodex?label=release&style=flat-square&labelColor=1b1b1f&color=3f3f46)](https://github.com/araise3/prodex/releases)
 [![Check](https://img.shields.io/github/actions/workflow/status/araise3/prodex/check.yml?branch=main&label=check&style=flat-square&labelColor=1b1b1f)](https://github.com/araise3/prodex/actions/workflows/check.yml)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-3f3f46?style=flat-square&labelColor=1b1b1f)](LICENSE)

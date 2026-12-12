@@ -68,7 +68,9 @@ body {
     --tw-exit-translate-y: 0 !important;
   }
 }
-[data-input="keyboard"] :is(a, button, input):not([role="switch"]):focus-visible {
+/* Text fields are left out: the caret already shows focus, and typing on a phone keyboard counts
+   as keyboard input, which painted a grey box inside the search field. */
+[data-input="keyboard"] :is(a, button):not([role="switch"]):focus-visible {
   background-color: var(--muted);
 }
 
