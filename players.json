@@ -2876,6 +2876,19 @@
     ]
   },
   {
+    "handle": "Knight",
+    "team": "Bilibili Gaming",
+    "teamCode": "BLG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "a1f1c4a7-3959-5f4f-a007-e7be367877f0"
+      }
+    ]
+  },
+  {
     "handle": "kodeth",
     "team": "Nova Esports",
     "teamCode": "NOVA",
@@ -3814,6 +3827,19 @@
     "accounts": [
       {
         "puuid": "68ae99f4-552a-5b0f-a361-2662019e42a1"
+      }
+    ]
+  },
+  {
+    "handle": "nephh",
+    "team": "Bilibili Gaming",
+    "teamCode": "BLG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "SG",
+    "accounts": [
+      {
+        "puuid": "b6948b7f-0913-575e-a89b-a7c1b095af66"
       }
     ]
   },
@@ -4958,6 +4984,19 @@
     ]
   },
   {
+    "handle": "Smoggy",
+    "team": "Bilibili Gaming",
+    "teamCode": "BLG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "2b7111a2-6164-5e98-87b7-fcf37478fef6"
+      }
+    ]
+  },
+  {
     "handle": "Smoke",
     "team": "Shopify Rebellion",
     "teamCode": "SR",
@@ -5812,6 +5851,19 @@
     "accounts": [
       {
         "puuid": "92434354-e61c-5de9-9bcd-bac88dcf5500"
+      }
+    ]
+  },
+  {
+    "handle": "whzy",
+    "team": "Bilibili Gaming",
+    "teamCode": "BLG",
+    "region": "China",
+    "baseRegion": "China",
+    "countryCode": "CN",
+    "accounts": [
+      {
+        "puuid": "6773c376-874c-53fc-b15c-72c812835e7b"
       }
     ]
   },
