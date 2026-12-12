@@ -1,0 +1,65 @@
+name: Rosters
+
+# Checks every listed pro's team against the partner teams' current lineups on Liquipedia
+# (scripts/roster-changes.mjs) and puts the changes in one pull request, "Roster changes", for a
+# person to look over and merge. Nothing changes on main until then. Runs every Monday and by hand.
+#
+# Needs Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+# A PR opened by this workflow does not start the Check workflow (GitHub's rule for its own token);
+# the script validates players.json itself before writing it.
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: rosters
+  cancel-in-progress: false
+
+jobs:
+  rosters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BRANCH: rosters/update
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Compare with Liquipedia
+        id: compare
+        run: node scripts/roster-changes.mjs --write --report "$RUNNER_TEMP/report.md"
+
+      - name: Summary
+        if: always()
+        run: test -f "$RUNNER_TEMP/report.md" && cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Open or update the pull request
+        if: steps.compare.outputs.changes != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git commit -am "Roster changes from Liquipedia ($(date -u +%Y-%m-%d))"
+          git push --force origin "$BRANCH"
+          title="Roster changes ($(date -u +%Y-%m-%d))"
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
+            gh pr edit "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh pr create --head "$BRANCH" --base main --title "$title" --body-file "$RUNNER_TEMP/report.md"
+          fi
+
+      # Liquipedia caught up with the list (someone fixed it by hand): the open PR is stale.
+      - name: Close a stale pull request
+        if: steps.compare.outputs.changes == '0'
+        run: |
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')" ]; then
+            gh pr close "$BRANCH" --delete-branch --comment "No roster changes left: the list matches Liquipedia."
+          fi

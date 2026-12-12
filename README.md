@@ -35,7 +35,7 @@ on the real account. prodex keeps the accounts that actually belong to each pro,
 account identifier that never changes, even when the player renames.
 
 - **Every account**, not just the main: alts are listed in order, main first.
-- **Team, region and country** for each pro, with teams for VCT partner players.
+- **Team, region and country** for each pro, with VCT partner teams marked, kept current from Liquipedia every week.
 - **Dated releases** in JSON and CSV, with a change list for each.
 - **Checked on every change**: a CI check validates and formats the list, so the files stay clean.
 
@@ -62,8 +62,8 @@ accounts, for example the [HenrikDev API](https://docs.henrikdev.xyz).
 
 | File | What's in it |
 | :--- | :--- |
-| [`pro-players.json`](https://github.com/araise3/prodex/releases/latest/download/pro-players.json) | The full list, wrapped with `version`, `playerCount`, `accountCount` and `partnerPlayerCount`. |
-| [`pro-players.csv`](https://github.com/araise3/prodex/releases/latest/download/pro-players.csv) | One row per account. `account_index` 0 is the player's main. |
+| [`pro-players.json`](https://github.com/araise3/prodex/releases/latest/download/pro-players.json) | The full list, wrapped with `version`, `playerCount`, `accountCount` and `partnerPlayerCount`. Each player also has `partner`: `true` when their team is a VCT partner team. |
+| [`pro-players.csv`](https://github.com/araise3/prodex/releases/latest/download/pro-players.csv) | One row per account. `account_index` 0 is the player's main; `partner` as in the JSON. |
 
 Every change to the list publishes a release named after its date (`v2026.12.05`, then
 `v2026.12.05.2` for a second one that day). Older versions and their change lists are on the
@@ -88,7 +88,7 @@ Every change to the list publishes a release named after its date (`v2026.12.05`
 | Field | Meaning |
 | :--- | :--- |
 | `handle` | The player's pro name. Unique, ignoring case and accents. |
-| `team`, `teamCode` | Their VCT partnered team, or both `null`. Players on other teams have no team here. |
+| `team`, `teamCode` | Their current team, or both `null` without one. The VCT partner teams are listed by code in [`scripts/lib.mjs`](scripts/lib.mjs) (`PARTNER_TEAMS`). |
 | `region` | The team's VCT region (`Americas`, `EMEA`, `Pacific`, `China`), or `baseRegion` when they have no team. |
 | `baseRegion` | The region they played in during 2026. `null` when unknown. |
 | `countryCode` | Two-letter ISO 3166 code (either case), or `null`. |
@@ -118,14 +118,22 @@ Tracker links need Riot IDs, so the **Riot IDs** workflow looks up every account
 every 6 hours and stores it with the site's Worker, never in this repo. The site then links tracker.gg
 directly.
 
+## Rosters
+
+Every Monday the **Rosters** workflow compares each pro's team with the teams' current lineups on
+[Liquipedia](https://liquipedia.net/valorant/) and opens one pull request, "Roster changes", with
+every move and its source. A person looks it over and merges it; pros in a lineup who aren't on the
+list yet are named in the pull request so their accounts can be added. Roster data comes from
+Liquipedia under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
 ## Repository
 
 ```
 players.json        the list, the single source of truth
-scripts/            check, format and build the release files, resolve Riot IDs (Node 20+, no dependencies)
+scripts/            check, format and build the release files, resolve Riot IDs, compare rosters (Node 20+, no dependencies)
 tests/              tests for the scripts
 site/               the prodex site and its Worker
-.github/            issue forms and the check, release and Riot IDs workflows
+.github/            issue forms and the check, release, Riot IDs and Rosters workflows
 ```
 
 ## Contributing

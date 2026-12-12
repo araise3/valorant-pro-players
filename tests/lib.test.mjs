@@ -70,11 +70,18 @@ test('the index and CSV carry every account', () => {
   const index = buildIndex(players, { version: 'v2026.12.05' });
   assert.equal(index.version, 'v2026.12.05');
   assert.equal(index.accountCount, 2);
-  assert.equal(index.partnerPlayerCount, 1);
+  assert.equal(index.partnerPlayerCount, 0); // Q is not a partner team
+  assert.equal(index.players[0].partner, false);
   const csv = toCsv(players).trim().split('\n');
   assert.equal(csv.length, 3);
-  assert.equal(csv[1], `alpha,0,${A},"Team, ""Q""",Q,EMEA,EMEA,DE`);
+  assert.equal(csv[1], `alpha,0,${A},"Team, ""Q""",Q,EMEA,EMEA,DE,false`);
   assert.equal(csv[2].split(',')[1], '1');
+});
+
+test('partner teams are marked by code, other teams are not', () => {
+  const index = buildIndex([player('alpha', [A], { team: 'Fnatic', teamCode: 'FNC' }), player('beta', [B], { team: 'Team Q', teamCode: 'Q' }), player('gamma', [C])]);
+  assert.deepEqual(index.players.map(entry => entry.partner), [true, false, false]);
+  assert.equal(index.partnerPlayerCount, 1);
 });
 
 test('the release diff names added, removed, changed and moved entries', () => {

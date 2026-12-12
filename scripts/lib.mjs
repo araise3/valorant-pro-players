@@ -5,6 +5,15 @@ export const PUUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-
 export const REGIONS = ['Americas', 'EMEA', 'Pacific', 'China'];
 export const PLAYER_KEYS = ['handle', 'team', 'teamCode', 'region', 'baseRegion', 'countryCode', 'accounts'];
 const TEAM_CODE_RE = /^[A-Za-z0-9]{1,6}$/;
+
+// The VCT partner teams, by teamCode. `team` holds every pro's current team, partner or not; this
+// list is what marks the partners (the release files carry it as "partner" on each player, and the
+// site's partner filter and Teams view use it). Add a code here when a partner team joins the list.
+export const PARTNER_TEAMS = new Set([
+  '100T', 'AG', 'BBL', 'BLG', 'CR', 'EDG', 'FNC', 'FS', 'FUT', 'G2', 'GEN', 'JDG', 'KC', 'KRU', 'LEV', 'LOUD',
+  'M8', 'MIBR', 'NRG', 'PRX', 'RRQ', 'SEN', 'T1', 'TE', 'TH', 'TL', 'TYL', 'VIT', 'WBG', 'XLG', 'ZETA',
+]);
+export const isPartner = player => PARTNER_TEAMS.has(String(player?.teamCode ?? '').toUpperCase());
 const COUNTRY_RE = /^[A-Za-z]{2}$/;
 
 // Case- and accent-insensitive key, the same fold vlravg uses for search.
@@ -110,15 +119,17 @@ export function validate(players) {
   return errors;
 }
 
-// The published index. Same shape vlravg serves, so it is a drop-in file.
+// The published index: the players.json entries, each with "partner" added (true when their team
+// is a VCT partner team), so consumers need not keep their own list of partners.
 export function buildIndex(players, { version = null } = {}) {
   const accountCount = players.reduce((total, player) => total + player.accounts.length, 0);
+  const withPartner = players.map(player => ({ ...player, partner: isPartner(player) }));
   return {
     version,
     playerCount: players.length,
     accountCount,
-    partnerPlayerCount: players.filter(player => player.teamCode).length,
-    players,
+    partnerPlayerCount: withPartner.filter(player => player.partner).length,
+    players: withPartner,
   };
 }
 
@@ -129,10 +140,10 @@ const csvCell = value => {
 
 // One row per account. account_index 0 is the main account.
 export function toCsv(players) {
-  const header = ['handle', 'account_index', 'puuid', 'team', 'team_code', 'region', 'base_region', 'country_code'];
+  const header = ['handle', 'account_index', 'puuid', 'team', 'team_code', 'region', 'base_region', 'country_code', 'partner'];
   const rows = players.flatMap(player => player.accounts.map((account, index) => [
     player.handle, index, account.puuid, player.team, player.teamCode, player.region, player.baseRegion,
-    player.countryCode ? player.countryCode.toUpperCase() : null,
+    player.countryCode ? player.countryCode.toUpperCase() : null, isPartner(player),
   ]));
   return `${[header, ...rows].map(row => row.map(csvCell).join(',')).join('\n')}\n`;
 }

@@ -157,7 +157,7 @@ export default function App() {
   const stats = useMemo(
     () => ({
       accounts: players.reduce((n, p) => n + (p.accounts?.length || 0), 0),
-      teams: new Set(players.map((p) => p.teamCode).filter(Boolean)).size,
+      teams: new Set(players.filter((p) => p.partner).map((p) => p.teamCode)).size,
     }),
     [players],
   );

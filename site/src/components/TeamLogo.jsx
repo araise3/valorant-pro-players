@@ -11,6 +11,9 @@ const SLOTS = {
   lg: { base: 30, w: 48, h: 40, className: "h-10 w-12" },
 };
 
+// Only the VCT partner teams have a logo here (public/images/teams, sized in logo-sizes.json).
+export const hasTeamLogo = (code) => !!code && code.toLowerCase() in sizes;
+
 export function TeamLogo({ code, size = "sm", className }) {
   const [failed, setFailed] = useState(false);
   if (!code) return null;

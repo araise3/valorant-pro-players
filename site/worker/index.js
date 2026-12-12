@@ -12,6 +12,7 @@
 // accounts not resolved yet: it reads KV and only looks the account up live on a miss.
 
 import bundled from "../../players.json";
+import { isPartner } from "../../scripts/lib.mjs";
 
 const RELEASE_URL = "https://github.com/araise3/prodex/releases/latest/download/pro-players.json";
 const ACCOUNT_API = "https://vlravg.com/api/account-by-puuid/";
@@ -190,11 +191,13 @@ export default {
     }
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
 
-    // the list, with each account's current Riot ID where the cron has resolved it
+    // the list, with each account's current Riot ID where the workflow has resolved it, and
+    // "partner" set here too, so the bundled fallback (no release yet) carries it like a release
     if (path === "/api/players") {
       const [{ version, players }, map] = await Promise.all([loadPlayers(), storedIds(env)]);
       const withIds = players.map((p) => ({
         ...p,
+        partner: isPartner(p),
         accounts: (p.accounts || []).map((a) => {
           const e = storedFor(map, String(a.puuid).toLowerCase());
           return e ? { ...a, riotId: `${e.name}#${e.tag}` } : a;

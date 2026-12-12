@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AccountActions } from "@/components/AccountActions";
 import { Flag } from "@/components/Flag";
-import { TeamLogo } from "@/components/TeamLogo";
+import { TeamLogo, hasTeamLogo } from "@/components/TeamLogo";
 import { RegionLabel } from "@/components/RegionLogo";
 import { countryName } from "@/lib/players";
 
@@ -118,11 +118,20 @@ export function PlayersTable({ players, sort, onSort }) {
                 )}
               </TableCell>
               <TableCell>
-                {p.teamCode && (
+                {p.teamCode && hasTeamLogo(p.teamCode) && (
                   <span className="flex min-w-0 items-center gap-2" title={p.team}>
                     <TeamLogo code={p.teamCode} className="-ml-2 sm:-ml-1.5" />
                     {/* phones show the logo alone; the name stays for screen readers */}
                     <span className="truncate max-sm:sr-only">{p.team}</span>
+                  </span>
+                )}
+                {p.teamCode && !hasTeamLogo(p.teamCode) && (
+                  // No logo (not a partner team): an empty logo slot keeps the names in line on wider
+                  // screens; phones, which show logos alone, show the team's code instead.
+                  <span className="flex min-w-0 items-center gap-2" title={p.team}>
+                    <span aria-hidden="true" className="-ml-1.5 h-6 w-9 shrink-0 max-sm:hidden" />
+                    <span className="truncate max-sm:sr-only">{p.team}</span>
+                    <span aria-hidden="true" className="truncate text-xs font-medium text-muted-foreground sm:hidden">{p.teamCode}</span>
                   </span>
                 )}
               </TableCell>

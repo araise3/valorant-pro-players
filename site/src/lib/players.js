@@ -50,20 +50,21 @@ export function filterPlayers(players, { query, region, country, partnersOnly })
   for (const p of players) {
     if (region && p.region !== region) continue;
     if (country && p.countryCode !== country) continue;
-    if (partnersOnly && !p.teamCode) continue;
+    if (partnersOnly && !p.partner) continue;
     const s = score(p, term);
     if (s != null) out.push([s, p]);
   }
-  out.sort((a, b) => a[0] - b[0] || (term ? 0 : !a[1].teamCode - !b[1].teamCode) || a[1]._handle.localeCompare(b[1]._handle));
+  out.sort((a, b) => a[0] - b[0] || (term ? 0 : !a[1].partner - !b[1].partner) || a[1]._handle.localeCompare(b[1]._handle));
   return out.map((x) => x[1]);
 }
 
 // VCT partner teams with their players, by region then name. A search matches the team or any player.
+// Other teams show in the players table only: there are too many to make a useful page of cards.
 export function teamsOf(players, { query, region, country }) {
   const term = fold(query.trim());
   const byCode = new Map();
   for (const p of players) {
-    if (!p.teamCode) continue;
+    if (!p.partner) continue;
     if (!byCode.has(p.teamCode)) byCode.set(p.teamCode, { code: p.teamCode, name: p.team, region: p.region, players: [] });
     byCode.get(p.teamCode).players.push(p);
   }
